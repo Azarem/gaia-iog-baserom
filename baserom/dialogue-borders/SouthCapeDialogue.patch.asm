@@ -28,14 +28,14 @@ sc01_guard.dialogstring_048647! `[BOR:3][PRT:@CapeLower4][PRT:@CapeResident]Be c
 ?INCLUDE 'sc01_house_intro'
 sc01_house_intro.dialogstring_04BD5F! `[PRT:@CapeLower4]This is Lance's house.[N]He lives here with his[N]frail mother, just the two[N]of them.[END]`
 sc01_house_intro.dialogstring_04BD1B! `[PRT:@CapeLower4]This is Will's house.[N]A nice smell wafts by.[N]His grandma Lola must be[N]baking one of her pies.[END]`
-sc01_house_intro.dialogstring_04BD9B! `[PRT:@CapeLower3]This is Erik's house.[N]It's the biggest house in[N]South Cape.[FIN]Will can't help feeling a[N]little jealous that Erik[N]was born into money[AD][END]`
+sc01_house_intro.dialogstring_04BD9B! `[PRT:@CapeLower3]This is Erik's house.[N]It's the biggest house in[N]South Cape.[WAI][N]Will can't help feeling a[N]little jealous that Erik[N]was born into money[AD][END]`
 sc01_house_intro.dialogstring_04BE05! `[DEF]Will leaves the cave as[N]dusk paints the sky.[END]`
 
 ?INCLUDE 'sc01_jar_door'
 sc01_jar_door.dialogstring_048A48! `[CLD][BOR:3][PRT:@CapeUpper1][PRT:@CapeWill]Will: Whoa! Watch it![END]`
 
 ?INCLUDE 'sc01_roof_man'
-sc01_roof_man.dialogstring_0484B7! `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]Come on, Will. How many[N]times do I have to tell[N]you not to come up here?[FIN][CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident][AD]Well, since you're here,[N]could you do me a favor?[WAI][N]The bell sounds strange[N]lately. I think something[N]may be stuck inside it.[WAI][N]Would you take a look?[WAI][N]And please don't go[N]jumping off anything up[N]here.[END]`
+sc01_roof_man.dialogstring_0484B7! `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]Come on, Will. How many[N]times do I have to tell[N]you not to come up here?[WAI][N][AD]Well, since you're here,[N]could you do me a favor?[WAI][N]The bell sounds strange[N]lately. I think something[N]may be stuck inside it.[WAI][N]Would you take a look?[WAI][N]And please don't go[N]jumping off anything up[N]here.[END]`
 
 ?INCLUDE 'sc01_salesman'
 sc01_salesman.dialogstring_0482D7! `[BOR:3][PRT:@CapeLower4][PRT:@CapeResident]Salesman: I go around to[N]everyone's houses selling[N]weapons, so they can fight[N]those monsters.[WAI][N]It's a dangerous world out[N]there these days. Still, I[N]can't justify selling a[N]weapon to a kid like you.[END]`
@@ -69,7 +69,7 @@ sc02_erik.dialogstring_04B9F2! `[BOR:2][PRT:@CapeUpper4][PRT:@CapeErik]Erik: *hu
 sc02_erik.dialogstring_04BB59! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeErik]Erik: Dang, I thought[N]everyone was gonna be so[N]amazed[AD][END]`
 sc02_erik.dialogstring_04BB89! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeErik]Erik: You moved the statue[N]without going near it the[N]other day, right?[END]`
 sc02_erik.dialogstring_04BBB6! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeErik]Erik: If only I could do[N]that too[AD][END]`
-sc02_erik.dialogstring_04BC16! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeErik]Erik: Phew. I'm[N]speechless[AD][FIN][CLD][BOR:3][PRT:@CapeUpper4][PRT:@CapeErik]Hey, Seth.[WAI][N]This sort of thing is[N]called extrasensory[N]perception, right?[END]`
+sc02_erik.dialogstring_04BC16! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeErik]Erik: Phew. I'm[N]speechless[AD][WAI][N]Hey, Seth.[WAI][N]This sort of thing is[N]called extrasensory[N]perception, right?[END]`
 
 ?INCLUDE 'sc02_lance'
 sc02_lance.dialogstring_04B1CB! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeLance]Lance: What gives, Will?[N]You're pretty late, man.[WAI][N]I'm in the middle of a[N]game of War with Seth.[N]Wait a sec.[END]`
@@ -119,13 +119,13 @@ CapeSethGiveGlasses {
     JML $@f_inventory_full.InventoryFullMessage
 }
 
-CapeSethGlassesOffer `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Ha, I just won these[N]cool sunglasses from[N]Lance, but I already wear[N]glasses,[WAI][N]so I can't use them.[FIN][CLD][BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Here, Will. I owe you for[N]helping me find my shark's[N]tooth necklace.[WAI][N]They're yours.[END]`
+CapeSethGlassesOffer `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Ha, I just won these[N]cool sunglasses from[N]Lance, but I already wear[N]glasses,[WAI][N]so I can't use them.[WAI][N]Here, Will. I owe you for[N]helping me find my shark's[N]tooth necklace.[WAI][N]They're yours.[END]`
 CapeGlassesReceived `[DEF]Will receives the Black[N]Crystal Glasses![END]`
 
 sc02_seth.dialogstring_04B612! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Girls are lame.[N]Adventure stories in[N]books are more fun.[END]`
 sc02_seth.dialogstring_04B72B! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Come on![N]What are you waiting for?[END]`
 sc02_seth.dialogstring_04B77C! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: No matter how many[N]times I see it, it's still[N]amazing.[WAI][N]Characteristically, Will[N]can move only that statue.[N]But why can't you move[N]anything else[AD]?[END]`
-sc02_seth.dialogstring_04B7DE! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Characteristically,[N]people rely on five[N]senses: sight, hearing,[N]taste, smell, and touch.[WAI][N]But Will seems to have a[N]sixth sense. The way he[N]interacts with the world[N]is different.[WAI][N]Moving things, knowing[N]which card to pick, and[N]dreams that come true[AD][FIN][CLD][BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Whatever happened last[N]year[AD] it changed Will.[END]`
+sc02_seth.dialogstring_04B7DE! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Characteristically,[N]people rely on five[N]senses: sight, hearing,[N]taste, smell, and touch.[WAI][N]But Will seems to have a[N]sixth sense. The way he[N]interacts with the world[N]is different.[WAI][N]Moving things, knowing[N]which card to pick, and[N]dreams that come true[AD][WAI][N]Whatever happened last[N]year[AD] it changed Will.[END]`
 sc02_seth.dialogstring_04B5B6! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Ahaha! I'm sure to[N]win again.[END]`
 sc02_seth.dialogstring_04B652! `[BOR:3][PRT:@CapeUpper4][PRT:@CapeSeth]Seth: Alright, since[N]everyone's here, what's[N]the plan for today?[FIN][CLD][PAU:1E][BOR:3][PRT:@CapeUpper4][PRT:@CapeErik]Erik: Hey, I wanna see[N]Will's mysterious power.[WAI][N]Come on, didn't you show[N]us the other day? You can[N]move things without using[N]your hands.[END]`
 sc02_seth.dialogstring_04B75D! `[BOR:3][PRT:@CapeUpper1][PRT:@CapeLance]Lance: Aah! It moooooved![PAU:28][END]`
@@ -210,7 +210,7 @@ sc08_lance.dialogstring_048D3A! `[CLD][BOR:3][PRT:@CapeUpper4][PRT:@CapeLance]La
 sc08_priest.dialogstring_048AE9! `[CLD][DEF][DLY:0]A year has passed since[N]Will and his father set[N]out for the Tower of[N]Babel.[FIN][DEF]The expedition ended in[N]disaster.[FIN][DEF]A few months after they[N]left, Will returned to[N]South Cape with no memory[N]of how he survived.[FIN][CLD][BOR:3][PRT:@CapeUpper4][PRT:@CapeThought](Everyone says I was[N]lucky[AD][N]But Dad isn't gone. I[N]won't believe that.[WAI][N]Someday I'll become an[N]explorer and travel the[N]world.[WAI][N]Somewhere out there, I'll[N]find him.)[END]`
 sc08_priest.dialogstring_048C98! `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]Priest: Come now, Will.[N]Please pray with me.[FIN][CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]May the world[N]continue to shine on for[N]all eternity[AD][END]`
 sc08_priest.dialogstring_048C01! `[BOR:3][PRT:@CapeLower4][PRT:@CapeResident]Priest: Let's go ahead and[N]end today's lesson here.[WAI][N]Going forward, I'd like[N]the four of you to do your[N]best not to fall behind.[WAI][N]Furthermore, demons have[N]been sighted outside of[N]town. If you must go far,[N]please bring a parent.[END]`
-sc08_priest.dialogstring_048CDB! `[CLD][BOR:3][PRT:@CapeLower3][PRT:@CapeResident]Will[AD] you seem troubled.[FIN][CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]I won't ask you to explain[N]what happened.[FIN][CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]But whatever lies ahead,[N]don't forget that South[N]Cape is your home.[END]`
+sc08_priest.dialogstring_048CDB! `[CLD][BOR:3][PRT:@CapeLower3][PRT:@CapeResident]Will[AD] you seem troubled.[FIN][CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]I won't ask you to explain[N]what happened.[WAI][N]But whatever lies ahead,[N]don't forget that South[N]Cape is your home.[END]`
 
 ; The bell uses hidden-jewel spawn type $03: ($03 >> 1) + $80.
 sc01_roof_man.code_0484B2! {

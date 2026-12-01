@@ -4,6 +4,7 @@ EquippedIcon.item_icon_list+= [
   &CustomItemNegativeArcHudIcon ;2A
   &CustomItemShirasGiftHudIcon   ;2B
   &CustomItemEmblemHudIcon      ;2C
+  &item_icon_crystal_ring      ;2D
 ]
 
 CustomItemShirasGiftHudIcon {

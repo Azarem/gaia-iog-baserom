@@ -33,7 +33,7 @@ snake_panic_inventory_full {
     LDA $jewelsCollected
     CLC 
     ADC #$0002
-    STA $jewelsCollected
+    JSL $@StoreCreditedRedJewels
     CLD 
     COP [PrintDialogString] ( &daC6_snake_panic_full_str )
     BRA loc_08AFFF

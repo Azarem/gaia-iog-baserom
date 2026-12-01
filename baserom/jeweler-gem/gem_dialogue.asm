@@ -4,7 +4,10 @@
 GemText08D094 `[BOR:3][PRT:@CapeLower4][PRT:@CapeResident]I am Gem, a jeweler who[N]travels the seven seas.[FIN]`
 GemText08D0C8 `[BOR:3][PRT:@CapeLower4][PRT:@CapeResident]Right now, the number of[N]red jewels I'm holding for[N]you is [PAL:0][BCD:2,AB0][PAL:4].[FIN]`
 GemMenuOpen `[PAL:0]`
-GemBusinessMenu `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]What is it that you want?[N][PAL:0] Buy back an Herb[N] Deposit Red Jewels[N] See rewards`
+GemBusinessMenu `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]What is it that you want?[N][PAL:0] Buy back an Herb[N] Deposit Red Jewels[N] Check rewards`
+GemSecretMenu `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]What is it that you want?[N][PAL:0] Buy back an Herb[N] Deposit Red Jewels[N] Learn Gem's secret`
+GemDebugRingReward `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]I see that I am not the[N]only one who has seen[N]beyond the veil of this[N]reality.[FIN][CLD][DEF]Will receives the[N]Debug Ring![FIN]`
+GemDebugRingFull `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]I have something for you.[N]Make room and come back.[FIN]`
 GemText08D139 `[CLD][BOR:3][PRT:@CapeLower4][PRT:@CapeResident]See you in another time[N]and place.[END]`
 GemText08D1E0 `[CLR]You don't have any Red[N]Jewels to deposit.[END]`
 GemText08D20F `[CLR]Much obliged![N]I'm holding [PAL:0][BCD:2,AB0][PAL:4] Red Jewels[N]for you now.[FIN]`
@@ -21,11 +24,11 @@ GemText08D4E3 `[CLR]At 30 Red Jewels, your[N]Dark Flare grows stronger.[FIN]Pres
 GemText08D5AE `[CLR]All fifty.[N]I suppose it's time I[N]showed you what they[N]were for.[FIN]Come with me, Will.[END]`
 GemText08D611 `[PAL:4]`
 GemText08D614 `[PAL:0]`
-GemText08D617 `[CLD][DLG:3,B][SIZ:A,5][SFX:0][PAL:0]`
+GemText08D617 `[CLD][DLG:3,5][SIZ:A,9][SFX:0][PAL:0]`
 GemText08D621 `Herb           3[N][PAL:0]`
 GemText08D636 `Negative Arc   5[N][PAL:0]`
 GemText08D64A `Max HP         8[N][PAL:0]`
-GemText08D65E `Attack        12[PAL:0]`
+GemText08D65E `Attack        12[N][PAL:0]`
 GemText08D672 `Psycho Dash   20[N][PAL:0]`
 GemText08D67D `Dark Flare    30[N][PAL:0]`
 GemText08D68A `My secrets    50[END]`
@@ -39,5 +42,4 @@ GemDeclined `[CLD]`
 GemLedgerReward `[CLR]Your first Red Jewel earns[N]you my Ledger.[FIN]It tells you how many Red[N]Jewels you've given me[N]and how many each region[N]has in all.[FIN][CLD][DEF]Will receives Gem's[N]Ledger![FIN]`
 GemArcReward `[CLR]Five Red Jewels! This is[N]the Negative Arc.[FIN][CLD][DEF]Will receives the[N]Negative Arc![FIN]`
 GemLedgerRow `Gem's Ledger   1[N][PAL:0]`
-GemListNextPage `[FIN][CLD][DLG:3,D][SIZ:A,4][SFX:0][PAL:0]`
 GemDefenseRow `Defense       15[N][PAL:0]`

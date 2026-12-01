@@ -24,7 +24,14 @@ fr39_kara.dialogstring_05C571! `[CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@Retranslatio
 fr39_lance.dialogstring_05C7FA! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Lance: They tell me I[N]don't remember who I am.[WAI][N]If I don't even know that,[N]how am I supposed to know[N]why I'm here?[END]`
 
 ?INCLUDE 'fr39_lily'
-fr39_lily.dialogstring_05C67C! `[CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: When the ship broke[N]apart, Lance made sure[N]Erik and I were safe.[FIN]He rigged up a sail and[N]rowed constantly.[FIN]I'd wake up and he'd still[N]be going. Whenever we[N]told him to rest, he'd say[N]he was fine.[FIN]Then, once we reached[N]shore, he collapsed.[WAI][N]He didn't wake up for an[N]entire week.[FIN]I stayed beside him every[N]day, wondering if he'd[N]ever open his eyes again.[FIN]When he finally did[AD] he[N]didn't know who I was.[FIN]He didn't even remember[N]his own name.[WAI][N]The doctor says his[N]memory should return.[FIN][::][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]So I'm staying here until[N]it does.[END]`
+fr39_lily.dialogstring_05C67C! `[CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: When the ship broke[N]apart, Lance made sure[N]Erik and I were safe.[WAI][N]He rigged up a sail and[N]rowed constantly.[WAI][N]I'd wake up and he'd still[N]be going. Whenever we[N]told him to rest, he'd say[N]he was fine.[WAI][N]Then, once we reached[N]shore, he collapsed.[WAI][N]He didn't wake up for an[N]entire week.[WAI][N]I stayed beside him every[N]day, wondering if he'd[N]ever open his eyes again.[WAI][N]When he finally did[AD] he[N]didn't know who I was.[WAI][N]He didn't even remember[N]his own name.[WAI][N]The doctor says his[N]memory should return.[FIN][::][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]So I'm staying here until[N]it does.[END]`
+fr39_lily.code_05C64A! {
+    COP [PrintDialogString] ( &FreejiaLillyLanceMemoryRepeat )
+    RTL
+}
+
+FreejiaLillyLanceMemoryRepeat `[CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: The doctor says[N]Lance's memory should[N]come back.[WAI][N]I'm staying here with him[N]until it does.[END]`
+
 fr39_lily.dialogstring_05C70B! `[CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: And that's not all.[N]I haven't seen any sign of[N]Erik since yesterday[N]evening.[WAI][N]I don't know what happened[N]to him[AD][END]`
 
 ?INCLUDE 'fr3B_tornado'
@@ -57,8 +64,8 @@ FreejiaGlassesAlreadyOwned {
     RTL
 }
 
-FreejiaGlassesOffer `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]I got these sunglasses[N]so the couple upstairs[N]wouldn't catch me staring.[FIN]Then I started seeing[N]weird sparkles around[N]pots whenever I wore them.[FIN]Here, take them.[WAI][N]I don't want to be called[N]a peeping tom anyway.[END]`
-FreejiaGlassesAdvice `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]Sunglasses won't make you[N]look cooler or make you[N]more popular with the[N]ladies.[FIN]They just make certain[N]things stand out more.[END]`
+FreejiaGlassesOffer `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]I got these sunglasses[N]so the couple upstairs[N]wouldn't catch me staring.[WAI][N]Then I started seeing[N]weird sparkles around[N]pots whenever I wore them.[WAI][N]Here, take them.[WAI][N]I don't want to be called[N]a peeping tom anyway.[END]`
+FreejiaGlassesAdvice `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]Sunglasses won't make you[N]look cooler or make you[N]more popular with the[N]ladies.[WAI][N]They just make certain[N]things stand out more.[END]`
 FreejiaGlassesReceived `[CLD][DEF]Will receives the Black[N]Crystal Glasses![END]`
 
 ?INCLUDE 'fr38_boyfriend'
@@ -71,14 +78,14 @@ fr38_girlfriend.dialogstring_05BAC2! `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@Retran
 fr32_fragrance.dialogstring_05BA1D! `[CLD][BOR:A][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme20]Flowers have become the[N]symbol of Freejia.[WAI][N]The whole town smells[N]wonderful, doesn't it?[END]`
 
 ?INCLUDE 'fr37_caution'
-fr37_caution.dialogstring_05BD10! `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]Stay out of the back[N]streets, for your own sake.[WAI][N]Even the prettiest rose[N]has thorns.[END]`
+fr37_caution.dialogstring_05BD10! `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]Stay out of the back[N]streets, for your own[N]sake.[WAI][N]Even the prettiest rose[N]has thorns.[END]`
 
 ?INCLUDE 'fr32_slap'
 fr32_slap.dialogstring_05B59B! `[BOR:A][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme20]That dive gave me[N]goosebumps! Here, take[N]this as a reward for the[N]show.[END]`
 fr32_slap.dialogstring_05B60C! `[BOR:2][SEP:11,673F][SEP:12,24FF][PAL:4][BOR:2][DLG:8,9][SIZ:4,1][PAL:4]Thwack!![FIN][CLD][BOR:A][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme20]You brat[AD]! Pull a[N]dangerous stunt like that[N]again and I'll make you[N]regret it[AD]!![END]`
 
 ?INCLUDE 'fr36_mother'
-fr36_mother.dialogstring_05BB6F! `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]When my children are late,[N]I worry they've been hurt[N]or someone's taken them.[FIN]I used to laugh when my[N]mother worried like that.[WAI][N]Now I do the same thing.[END]`
+fr36_mother.dialogstring_05BB6F! `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]When my children are late,[N]I worry they've been hurt[N]or someone's taken them.[WAI][N]I used to laugh when my[N]mother worried like that.[WAI][N]Now I do the same thing.[END]`
 
 ?INCLUDE 'fr32_kidnapper'
 fr32_kidnapper.dialogstring_05B42E! `[BOR:A][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme20]Man's voice: If you value[N]your life, go home…!![END]`
@@ -132,7 +139,7 @@ fr32_slaver2.dialogstring_05B94D! `[CLD][DLG:3,13][SIZ:D,3]Will tells them where
 fr32_doomsday.dialogstring_05BE6B! `[CLD][BOR:A][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme20]"They say a great terror[N]will come from the sky,[N]and humanity will perish."[WAI][N]I don't know where that[N]prophecy started, but[N]I won't waste my life[N]fearing some story. *Hic*[END]`
 
 ?INCLUDE 'fr3C_man1'
-fr3C_man1.dialogstring_05C23F! `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]Sometimes I look at them[N]and think, "What if that[N]were me?"[FIN]Then I get scared and tell[N]myself I have enough[N]problems of my own.[FIN]Maybe that's cowardly,[N]but it's the truth.[END]`
+fr3C_man1.dialogstring_05C23F! `[CLD][BOR:A][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme20]Sometimes I look at them[N]and think, "What if that[N]were me?"[WAI][N]Then I get scared and tell[N]myself I have enough[N]problems of my own.[WAI][N]Maybe that's cowardly,[N]but it's the truth.[END]`
 
 ?INCLUDE 'fr3C_man2'
 fr3C_man2.dialogstring_05C2BE! `[CLD][BOR:A][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme20]These slaves are about the[N]same age as you.[WAI][N]Don't forget what you're[N]seeing.[WAI][N]Kids your age are living[N]like this too.[END]`

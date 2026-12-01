@@ -5,7 +5,7 @@ na49_neil.dialogstring_05D984! `[PAU:1E][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@Retr
 na49_neil.dialogstring_05D9C1! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: Will! Wow![WAI][N]You've really grown since[N]I last saw you.[WAI][N]That longer hair really[N]suits you, too.[END]`
 
 ?INCLUDE 'na49_lily'
-na49_lily.dialogstring_05DDC0! `[CLD][BOR:7][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme1]Kara: Hello. We're Will's[N]friends. My name[AD][WAI][N]What's that horrible smell?[END]`
+na49_lily.dialogstring_05DDC0! `[CLD][BOR:7][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme1]Kara: Hello. We're Will's[N]friends. My name[AD][WAI][N]What's that horrible[N]smell?[END]`
 na49_lily.dialogstring_05DDDF! `[CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: Kara! You can't[N]just say that![WAI][N]Try something nicer,[N]like...[WAI][N]"The room has a very[N]powerful smell."[END]`
 
 ?INCLUDE 'na49_neil'
@@ -14,9 +14,15 @@ na49_neil.dialogstring_05DA04! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@Retranslatio
 ?INCLUDE 'na49_lance'
 na49_lance.dialogstring_05E1EE! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Lance: I've only had[N]mine on for three weeks.[N]Guess I lose![WAI][N]Of course... I did forget[N]a lot during that time.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Lance: Wait a minute...[N]When I came to, I was in[N]fresh clothes.[N]Who changed me?![END]`
 
+na49_lance.code_05E1E9! {
+    COP [PrintDialogString] ( &NeilCottageLanceMessReply )
+    RTL
+}
+NeilCottageLanceMessReply `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Lance: It's a new thing,[N]not being the messiest[N]person[AD][PAU:18] It actually makes[N]me want to be cleaner.[END]`
+
 ?INCLUDE 'na49_kara'
 ; During the introduction, Will brings up the raft. Kara has a separate reply when spoken to.
-na49_kara.dialogstring_05E086! `[CLD][BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationTheme1]Kara: This can't just[N]be normal for you boys![FIN]Will, please tell me[N]you're not like this![FIN][CLD][BOR:3][DLG:3,4][SIZ:D,3][PRT:@CastleV051Will]Will: I seem to[N]remember on the raft,[N]that[AD][FIN][CLD][BOR:2][DLG:3,6][SIZ:A,2][PRT:@RetranslationTheme1]Kara: THAT DOESN'T[N]COUNT![END]`
+na49_kara.dialogstring_05E086! `[CLD][BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationTheme1]Kara: This can't just[N]be normal for you boys![WAI][N]Will, please tell me[N]you're not like this![FIN][CLD][BOR:3][DLG:3,4][SIZ:D,3][PRT:@CastleV051Will]Will: I seem to[N]remember on the raft,[N]that[AD][FIN][CLD][BOR:2][DLG:3,6][SIZ:A,2][PRT:@RetranslationTheme1]Kara: THAT DOESN'T[N]COUNT![END]`
 
 na49_kara.code_05E081! {
     COP [PrintDialogString] ( &NeilCottageKaraMuskReply )
@@ -64,7 +70,7 @@ na49_neil.loc_05D97C! {
 NeilCottageGlassesOffer `[CLD][BOR:D][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme6]Neil: Oh, and check out[N]these polarized lenses[N]I made![END]`
 NeilCottageGlassesReceived `[CLD][DEF]Will receives the Black[N]Crystal Glasses![END]`
 
-na49_neil.dialogstring_05DB9C! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: You're a long way[N]from South Cape. What[N]brings you out here?[FIN][CLD][DEF]Will tells Neil about his[N]father's voice, the ruins,[N]and the scattered Mystic[N]Statues.[FIN][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: Hm. Now that's[N]interesting. I've studied[N]ancient ruins a little[N]myself.[FIN]These ruins belong to[N]different peoples and[N]different ages.[FIN]Yet their legends keep[N]circling the same stars.[FIN]There's a theory that if[N]you draw lines between[N]the ruins on a map, they[N]form Cygnus, the swan.[END]`
+na49_neil.dialogstring_05DB9C! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: You're a long way[N]from South Cape. What[N]brings you out here?[FIN][CLD][DEF]Will tells Neil about his[N]father's voice, the ruins,[N]and the scattered Mystic[N]Statues.[FIN][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: Hm. Now that's[N]interesting. I've studied[N]ancient ruins a little[N]myself.[WAI][N]These ruins belong to[N]different peoples and[N]different ages.[WAI][N]Yet their legends keep[N]circling the same stars.[WAI][N]There's a theory that if[N]you draw lines between[N]the ruins on a map, they[N]form Cygnus, the swan.[END]`
 
 ?INCLUDE 'na49_kara'
 na49_kara.dialogstring_05E0C1! `[CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: Cygnus?![FIN][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: Exactly. And the[N]Tower of Babel, where[N]Will's father vanished,[WAI][N]lies almost perfectly in[N]the center of that giant[N]swan.[END]`

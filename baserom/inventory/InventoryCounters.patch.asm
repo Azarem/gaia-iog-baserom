@@ -22,6 +22,7 @@
 !inventory_slots                0AB4
 !herb_count                     0B55
 !herb_capacity                  0B5C  ; saved byte after the four relic flag bytes
+!herb_refill_pending            0B5D  ; saved while an empty Herb stack has no free slot
 !jewel_count                    0B56
 !crystal_count                  0B57
 
@@ -449,5 +450,25 @@ StoreOneHerb {
     INC $herb_count
     CLC
   herb_store_done:
+    RTL
+}
+
+TryPendingHerbRefill {
+    PHP
+    SEP #$20
+    PHA
+    LDA $herb_refill_pending
+    BEQ herb_refill_done
+    LDA $herb_count
+    BNE herb_refill_fill_stack
+    JSL $@StoreOneHerb
+    BCS herb_refill_done
+  herb_refill_fill_stack:
+    LDA $herb_capacity
+    STA $herb_count
+    STZ $herb_refill_pending
+  herb_refill_done:
+    PLA
+    PLP
     RTL
 }

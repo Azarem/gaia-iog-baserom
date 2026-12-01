@@ -4,6 +4,7 @@
 inventory_spritemap.inventory_spritemap#52: &sprite_set_108232   ;29
 inventory_spritemap.inventory_spritemap#54: &sprite_set_108238   ;2A
 inventory_spritemap.inventory_spritemap#56: &CustomItemShirasGiftMenuIcon ;2B
+inventory_spritemap.inventory_spritemap#5A: &sprite_set_108220 ;2D, ring art
 
 ; Gem's Ledger: tiles $1E2/$1E3/$1F2/$1F3, donor inventory palette 6.
 inventory_spritemap.sprite_group_1089C8! [

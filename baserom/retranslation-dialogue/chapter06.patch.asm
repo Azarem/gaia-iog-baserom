@@ -42,7 +42,7 @@ sc06_kara_return.dialogstring_04A81F! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@Cast
 sc06_lily.dialogstring_04AC0C! `[CLD][BOR:6][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: You don't have to[N]worry, you two.[FIN][CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@CastleV051Will]Will: You're the girl from[N]the castle basement[AD][END]`
 
 ?INCLUDE 'sc06_kara_return'
-sc06_kara_return.dialogstring_04A945! `[BOR:7][DLG:3,17][SIZ:D,1][PRT:@RetranslationTheme1]Kara: Who are youuu!?[FIN][CLD][BOR:6][DLG:3,17][SIZ:D,1][PRT:@RetranslationTheme2]Lilly: I'm Will's friend.[FIN][CLD][BOR:3][DLG:3,15][SIZ:D,2][PRT:@CastleV051Will]Will: Lilly, do you know[N]something?[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: It's okay. Grandpa[N]Bill and Grandma Lola are[N]safe too.[FIN]They're hiding in my[N]village.[FIN][CLD][BOR:7][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme1]Kara: Your village?[END]`
+sc06_kara_return.dialogstring_04A945! `[BOR:7][DLG:3,17][SIZ:D,1][PRT:@RetranslationTheme1]Kara: Who are youuu!?[FIN][CLD][BOR:6][DLG:3,17][SIZ:D,1][PRT:@RetranslationTheme2]Lilly: I'm Will's friend.[FIN][CLD][BOR:3][DLG:3,15][SIZ:D,2][PRT:@CastleV051Will]Will: Lilly, do you know[N]something?[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: It's okay. Grandpa[N]Bill and Grandma Lola are[N]safe too.[WAI][N]They're hiding in my[N]village.[FIN][CLD][BOR:7][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme1]Kara: Your village?[END]`
 
 ?INCLUDE 'sc06_lily'
 sc06_lily.dialogstring_04AC45! `[BOR:6][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme2]Lilly: The village of the[N]Itory clan.[FIN][CLD][BOR:7][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme1]Kara: I haven't even[N]heard of a village like[N]that![END]`

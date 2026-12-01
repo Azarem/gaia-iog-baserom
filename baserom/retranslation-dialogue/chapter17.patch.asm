@@ -35,7 +35,7 @@ na4B_erik.dialogstring_05F29F! `[BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationThe
 na4B_erik.dialogstring_05F2C7! `[BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme3]Erik: What's going to[N]happen…? I'm getting[N]excited.[END]`
 
 ?INCLUDE 'na4B_neil'
-na4B_neil.dialogstring_05EA25! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme6]Neil: Alright. Now that[N]everyone's back, let's get[N]to the real question.[FIN]If another Mystic Statue[N]is hidden here, where[N]would the ancient Nazca[N]have put it?[FIN][CLD][PAU:28][BOR:3][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme3]Erik: I'm confused about[N]something.[FIN]Is this supposed to be a[N]condor or a swan?[FIN][CLD][PAU:14][BOR:D][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme6]Neil: We've been calling[N]the star pattern Cygnus,[N]a swan.[FIN]To the people of Nazca,[N]the same stars may have[N]meant a condor.[END]`
+na4B_neil.dialogstring_05EA25! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme6]Neil: Alright. Now that[N]everyone's back, let's get[N]to the real question.[WAI][N]If another Mystic Statue[N]is hidden here, where[N]would the ancient Nazca[N]have put it?[FIN][CLD][PAU:28][BOR:3][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme3]Erik: I'm confused about[N]something.[FIN]Is this supposed to be a[N]condor or a swan?[FIN][CLD][PAU:14][BOR:D][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme6]Neil: We've been calling[N]the star pattern Cygnus,[N]a swan.[FIN]To the people of Nazca,[N]the same stars may have[N]meant a condor.[END]`
 
 ?INCLUDE 'na4B_lily'
 na4B_lily.dialogstring_05F148! `[CLD][BOR:6][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme2]Lilly: You guys! You guys![N]I've got it![END]`
@@ -64,4 +64,4 @@ na4B_buried_tile.dialogstring_05E6C0! `[DEF][CLD][DLG:3,F][SIZ:D,5]A strange til
 na4B_buried_tile.dialogstring_05E721! `[CLD][BOR:D][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme6]Neil: Will[AD]! Stay back![FIN][CLD][BOR:D][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme6]We don't know what's[N]under there[AD]!![END]`
 na4B_buried_tile.dialogstring_05E753! `[BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme3][DLY:0]Erik: Wah…! It looks like[N]something huge is[N]descending from above[N]us…!![END]`
 na4B_buried_tile.dialogstring_05E774! `[BOR:7][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme1][DLY:0]Kara: Aah…! Will…!![N]Will…!!![PAU:28][CLD]`
-na4B_buried_tile.dialogstring_05E811! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@CastleV051Thought](Going off on my own[N]would be perfect[AD])[FIN](If I wanted to get lost[N]in a desert I don't know.)[END]`
+na4B_buried_tile.dialogstring_05E811! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@CastleV051Thought](Going off on my own[N]would be perfect[AD])[WAI][N](If I wanted to get lost[N]in a desert I don't know.)[END]`

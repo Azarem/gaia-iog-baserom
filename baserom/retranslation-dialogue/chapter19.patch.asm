@@ -1,15 +1,15 @@
 ; GaiaLabs Retranslation, chapter 19. Dialogue only.
 
 ?INCLUDE 'sp5A_monologue'
-sp5A_monologue.dialogstring_0684F5! `[CLD][DEF][DLG:3,4][SIZ:D,4]Will comes to in a strange[N]palace. The last thing he[N]remembers is his parachute[N]hitting the water.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,2][PRT:@CastleV051Thought](I hope everyone made it.)[END]`
+sp5A_monologue.dialogstring_0684F5! `[CLD][DEF]Will comes to in a strange[N]palace. The last thing he[N]remembers is his parachute[N]hitting the water.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,2][PRT:@CastleV051Thought](I hope everyone made it.)[END]`
 
 ?INCLUDE 'sp5A_phantom_ribber'
 sp5A_phantom_ribber.dialogstring_068A1B! `[CLD][BOR:3][DLG:3,4][SIZ:D,3][PRT:@CastleV051Thought](I touched that enemy,[N]but it didn't hurt me at[N]all[AD])[END]`
 
 ?INCLUDE 'sp5A_voice'
 sp5A_voice.dialogstring_0696A5! `[CLD][BOR:3][DLG:3,4][SIZ:D,2][PRT:@CastleV051Thought](I can sense someone in[N]the room to the right…)[END]`
-sp5A_voice.dialogstring_069705! `[CLD][DEF][DLG:3,4][SIZ:D,2]A faint voice comes[N]from Will's flute.[FIN]`
-sp5A_voice.dialogstring_0695AF! `[CLD][DEF]A familiar voice comes[N]from Will's flute.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Dad?! You're here![FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: Will… I'm glad I[N]can speak with you again.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: I've been hoping[N]I'd hear your voice.[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: I know. And there[N]is much I still wish I[N]could tell you.[FIN]But listen carefully. You[N]are not the only one[N]searching for the Mystic[N]Statues.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Someone else is[N]looking for them?[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: Yes. Other forces[N]are at work, and their[N]purpose is far less noble[N]than ours.[FIN]The vampires who rule this[N]palace are aligned with[N]them.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Then they're after[N]the statue on Mu…[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: They are. The[N]fountain below is being[N]used to create demons.[N]Be careful, Will.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Dad--wait![FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: You must hurry.[N]Your friends' lives hang[N]in the balance.[FIN][CLD][DEF]The voice fades from the[N]flute.[END]`
+sp5A_voice.dialogstring_069705! `[CLD][DEF]A faint voice comes[N]from Will's flute.[FIN]`
+sp5A_voice.dialogstring_0695AF! `[CLD][DEF]A familiar voice comes[N]from Will's flute.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Dad?! You're here![FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: Will… I'm glad I[N]can speak with you again.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: I've been hoping[N]I'd hear your voice.[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: I know. And there[N]is much I still wish I[N]could tell you.[WAI][N]But listen carefully. You[N]are not the only one[N]searching for the Mystic[N]Statues.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Someone else is[N]looking for them?[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: Yes. Other forces[N]are at work, and their[N]purpose is far less noble[N]than ours.[WAI][N]The vampires who rule this[N]palace are aligned with[N]them.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Then they're after[N]the statue on Mu…[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: They are. The[N]fountain below is being[N]used to create demons.[N]Be careful, Will.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Dad--wait![FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: You must hurry.[N]Your friends' lives hang[N]in the balance.[FIN][CLD][DEF]The voice fades from the[N]flute.[END]`
 sp5A_voice.dialogstring_0696D5! `[CLD][BOR:3][DLG:3,4][SIZ:D,2][PRT:@CastleV051Thought](I can sense someone in[N]the room to the left…)[END]`
 
 ?INCLUDE 'sp5B_erik'
@@ -33,12 +33,12 @@ sp5B_kara.dialogstring_06865E! `[BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationThem
 
 ?INCLUDE 'sp5C_key_coffin'
 sp5C_key_coffin.dialogstring_0690A7! `[DEF][PRT:@RetranslationTheme0]Will: The coffins are [N]lined up...[PAL:0][END]`
-sp5C_key_coffin.dialogstring_0690CF! `[CLD][BOR:3][DLG:3,15][SIZ:D,2][PRT:@CastleV051Will]Will: Isn't there an[N]opening in the coffin?[FIN][CLD][DEF][DLG:3,15][SIZ:D,2]Lilly speaks from inside[N]Will's pocket.[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: I can slip through[N]that opening. I'll take[N]a look.[END]`
+sp5C_key_coffin.dialogstring_0690CF! `[CLD][BOR:3][DLG:3,15][SIZ:D,2][PRT:@CastleV051Will]Will: Isn't there an[N]opening in the coffin?[FIN][CLD][DLG:3,15][SIZ:D,2]Lilly speaks from inside[N]Will's pocket.[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: I can slip through[N]that opening. I'll take[N]a look.[END]`
 sp5C_key_coffin.dialogstring_069167! `[CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: Something's[N]holding the lid shut[N]from the inside.[END]`
 
 ?INCLUDE 'sp5C_stone_coffin'
 sp5C_stone_coffin.dialogstring_0692E2! `[DEF][PRT:@RetranslationTheme0]Will: The coffins are [N]lined up...[PAL:0][END]`
-sp5C_stone_coffin.dialogstring_06930A! `[CLD][DEF][DLG:3,15][SIZ:D,2]Lilly speaks from inside[N]Will's pocket.[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: I can slip through[N]that opening. I'll take[N]a look.[END]`
+sp5C_stone_coffin.dialogstring_06930A! `[CLD][DLG:3,15][SIZ:D,2]Lilly speaks from inside[N]Will's pocket.[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: I can slip through[N]that opening. I'll take[N]a look.[END]`
 sp5C_stone_coffin.dialogstring_069377! `[BOR:6][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme2]Lilly: I found this weird[N]rock in the coffin.[FIN]`
 sp5C_stone_coffin.dialogstring_0693B7! `[CLD][BOR:6][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: I found this weird[N]rock in the coffin. But it[N]doesn't look like you have[N]room to carry it[AD][END]`
 sp5C_stone_coffin.dialogstring_06939E! `[CLD][DLG:3,15][SIZ:D,2][SFX:0][DLY:9]Will finds the Purity[N]Stone![PAU:78][END]`
@@ -80,7 +80,7 @@ sp5A_villagers.dialogstring_068FC0! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@Retrans
 ?INCLUDE 'item_use_system'
 item_use_system.dialogstring_039179! `[DLG:3,15][SIZ:D,2]Will tries the[N]Seabed Palace Key.[FIN]`
 item_use_system.dialogstring_0391B6! `The key makes an eerie[N]sound as it turns.[FIN]`
-item_use_system.dialogstring_0391D9! `[CLD][DEF][DLG:3,15][SIZ:D,2]Lilly speaks from inside[N]Will's pocket.[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: The passage ahead[N]leads to Mu, right?[END]`
+item_use_system.dialogstring_0391D9! `[CLD][DLG:3,15][SIZ:D,2]Lilly speaks from inside[N]Will's pocket.[FIN][CLD][BOR:6][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: The passage ahead[N]leads to Mu, right?[END]`
 
 ?INCLUDE 'sp5E_passageway'
 sp5E_passageway.dialogstring_069753! `[DEF]Lilly speaks from inside[N]Will's pocket.[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: We've been walking[N]forever. Will, are you[N]sure this leads to Mu?[END]`

@@ -23,7 +23,7 @@ it15_bill.code_04EFA9! {
     JML $@f_inventory_full.InventoryFullMessage
 }
 
-BillEmblemConversation `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme4]Bill: Off on an adventure?[N]Don't worry.[FIN]I knew this day would come[N]ever since you began[N]muttering in your sleep[N]about the Dark Knights.[FIN]Your grandma Lola first[N]told me about them.[N]The Itory have handed that[N]story down for generations.[FIN]Imagine my surprise when[N]your father knew it too.[FIN]He knew parts Lola had[N]never heard. Getting him[N]to talk was like prying[N]loose a family secret.[FIN]Your father left me this[N]emblem for safekeeping.[WAI][N]A few years ago, you'd[N]have lost it before supper.[FIN]I reckon you're old enough[N]to keep it safe now.[N]Here, Will.[FIN][CLD][DEF]Will receives the[N]Knight's Emblem![END]`
+BillEmblemConversation `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme4]Bill: Off on an adventure?[N]Don't worry.[WAI][N]I knew this day would come[N]ever since you began[N]muttering in your sleep[N]about the Dark Knights.[FIN]Your grandma Lola first[N]told me about them.[N]The Itory have told that[N]story for generations.[WAI][N]Imagine my surprise when[N]your father knew it too.[WAI][N]He knew parts Lola had[N]never heard. Getting him[N]to talk was like prying[N]loose a family secret.[FIN]Your father left me this[N]emblem for safekeeping.[WAI][N]A few years ago, you'd[N]have lost it before[N]supper.[WAI][N]I reckon you're old enough[N]to keep it safe now.[N]Here, Will.[FIN][CLD][DEF]Will receives the[N]Knight's Emblem![END]`
 
 ; Reuse the original Black Crystal Glasses actor and coordinates.
 awBA_glasses.code_089F7F! {

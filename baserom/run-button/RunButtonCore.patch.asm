@@ -10,6 +10,8 @@
 ; direction earns its first 1 or 8 points on that same movement tick.
 ; No input or no displacement clears progress. Controller spawn and hit-stun
 ; also clear it. $0BFC holds progress and $0BFE holds the previous direction.
+; Faster movement from a ramp or slide clears Auto-Run progress and keeps its
+; native speed and braking. Ordinary running can resume as it slows down.
 ; The per-slot option is $0B3A bit 2 (clear = On, set = Off).
 
 ?INCLUDE 'player_move_controller'
@@ -85,6 +87,18 @@ auto_run_tick {
     LDA $09AE
     BIT #$3A00
     BNE auto_reset
+    ; Bias each signed speed by 3 so only -3 through +3 compare below 7.
+    ; Check both axes before Auto-Run can clear or overwrite either one.
+    LDA $09B2
+    CLC
+    ADC #$0003
+    CMP #$0007
+    BCS auto_reset
+    LDA $09B4
+    CLC
+    ADC #$0003
+    CMP #$0007
+    BCS auto_reset
     LDA $joypadCurrent
     AND #$0F00
     BEQ auto_reset

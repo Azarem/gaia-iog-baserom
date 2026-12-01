@@ -16,7 +16,7 @@ ec0B_door.dialogstring_04DB2D! `[BOR:3][DLG:3,17][SIZ:D,1][PRT:@RetranslationThe
 ec0B_cell.dialogstring_04D60A! `[DEF]A soldier's deep voice[N]echoes from a hole opened[N]in the ceiling.[FIN][CLD][BOR:7][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme19][DLY:0]It's today's ration of[N]bread. You'll get water[N]tomorrow.[END]`
 ec0B_cell.dialogstring_04D37A! `[DEF]Will tries a bite of[N]the bread.[FIN][CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@CastleV051Thought][DLY:0](Stale and hard. It makes[N]Grandma Lola's oddest[N]meals seem downright[N]palatable.)[END]`
 ec0B_cell.dialogstring_04D679! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@CastleV051Thought][DLY:0](I've spent the whole day[N]trying not to be afraid.[N]Now I'm mostly bored.)[WAI][N](I keep thinking there has[N]to be a way out of here.)[WAI][N](But I'm so tired...[N]Maybe if I sleep awhile,[N]I'll think of something.)[END]`
-ec0B_cell.dialogstring_04D732! `[PAU:78][CLD][DEF]A familiar voice echoes[N]from Will's flute through[N]the silence of the cell[AD][FIN][CLD][BOR:4][DLG:3,11][SIZ:D,4][PRT:@CastleV051Flute][DLY:0]Flute: Will[AD][FIN][CLD][BOR:4][DLG:3,11][SIZ:D,4][PRT:@CastleV051Flute][DLY:0]Flute: Will,[N]this is your father.[END]`
+ec0B_cell.dialogstring_04D732! `[PAU:78][CLD][DEF]A familiar voice echoes[N]from Will's flute through[N]the silence of the cell[AD][FIN][CLD][BOR:4][DLG:3,11][SIZ:D,4][PRT:@CastleV051Flute][DLY:0]Flute: Will[AD][WAI][N]Will,[N]this is your father.[END]`
 ; The flute's final question takes one row before the two answers.
 ec0B_cell.code_04D275! {
     LDA #$CFFC
@@ -48,7 +48,7 @@ ec0B_guard.dialogstring_04DC5E! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@Retranslat
 
 ?INCLUDE 'sE6_gaia'
 sE6_gaia.dialogstring_08DE96! `[BOR:4][DLG:3,11][SIZ:D,4][PRT:@CastleV051Gaia]Child of echoes, hear now[N]my counsel.[FIN]`
-sE6_gaia.dialogstring_08DED3! `[PRT:@dialogstring_08DE96]When thou defeatest every[N]enemy in one place, jewels[N]of strength may appear.[FIN]Gather them, and thou[N]shalt grow stronger.[FIN]If thou wilt but pause and[N]rest, thou shouldst divine[N]where enemies remain.[FIN]Remember this when demons[N]hide from thy sight[AD][FIN]`
+sE6_gaia.dialogstring_08DED3! `[PRT:@dialogstring_08DE96]When thou defeatest every[N]enemy in one place, jewels[N]of strength may appear.[WAI][N]Gather them, and thou[N]shalt grow stronger.[WAI][N]If thou wilt but pause and[N]rest, thou shouldst divine[N]where enemies remain.[WAI][N]Remember this when demons[N]hide from thy sight[AD][FIN]`
 
 ; Compact narration used by the shared room-clear stat rewards in v0.051.
 ?INCLUDE 'reward_actors'

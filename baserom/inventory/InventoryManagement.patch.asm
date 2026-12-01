@@ -115,7 +115,7 @@ InventoryCheckAndStore {
     REP #$20
    
   inv_finish_jewel_item:
-    STA $jewels_collected
+    JSL $@StoreCreditedRedJewels
     CLD
     SEP #$20
     BRA inv_remove_item
@@ -138,6 +138,7 @@ InventoryCheckAndStore {
 
   inv_remove_item:
     STZ $inventory_slots, X
+    JSL $@TryPendingHerbRefill
     CPX $inventory_equipped_index
     BNE inv_remove_finish
     REP #$20
@@ -163,7 +164,7 @@ item_use_system.UseItem_RedJewel! {
     LDA $jewels_collected
     CLC 
     ADC #$0001
-    STA $jewels_collected
+    JSL $@StoreCreditedRedJewels
     CLD 
 
   UseItem_SpawnSparkle:

@@ -79,7 +79,7 @@ ec0A_edward.code_04C3EC! {
 ec0A_edward.dialogstring_04C40E! `[BOR:7][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4]King Edward: YOU'RE Will?[N]Rather drab clothes for[N]a royal summons.[FIN][CLD][BOR:7][DLG:3,F][SIZ:D,5][PRT:@RetranslationTheme4]Well, let's get on with[N]it. Did you bring the[N]Crystal Ring?[WAI][PAL:0][N] Yes[N] No`
 ec0A_edward.dialogstring_04C460! `[CLR][PRT:@RetranslationTheme4]Good. An honest lad.[N]Give me the Ring.[FIN][PRT:@CastleV051Will]Will: [N].............[FIN][PRT:@RetranslationTheme4]King Edward:[N]Hmm?[PAU:50][CLD][BOR:2][DLG:3,11][SIZ:B,2][PRT:@RetranslationTheme4]Are you lying[N]to me, young whelp?![FIN]`
 ec0A_edward.dialogstring_04C4D5! `[CLD][BOR:2][DLG:3,11][SIZ:C,3][PRT:@RetranslationTheme4]How dare you [N]shamelessly say[N]something like that[AD]!?[FIN]`
-ec0A_edward.dialogstring_04C4FB! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme4]I knew you didn't have it![N]Well. Soldiers! Throw him[N]in the prison![FIN]Then go search Will's[N]house for the Crystal[N]Ring![END]`
+ec0A_edward.dialogstring_04C4FB! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme4]I knew you didn't have it![N]Well. Soldiers! Throw him[N]in the prison![WAI][N]Then go search Will's[N]house for the Crystal[N]Ring![END]`
 ec0A_edward.dialogstring_04C556! `[PAU:1E][BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationTheme19]Soldier: Yes, sir![N]Right away![PAU:30][CLD]`
 
 ?INCLUDE 'ec0A_throne_guards'

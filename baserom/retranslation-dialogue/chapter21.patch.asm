@@ -13,13 +13,13 @@ st68_lance.dialogstring_06AF03! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@Retranslati
 st68_neil.dialogstring_06ACB9! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: People must have[N]walked this tunnel[N]thousands of years ago.[WAI][N]It's strange. Knowing they[N]stood where we stand makes[N]them feel less distant.[END]`
 
 ?INCLUDE 'st68_lily'
-st68_lily.dialogstring_06B57D! `[CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: It's strange what[N]people can endure when[N]they have no choice.[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]You lose track of time,[N]the darkness gets to you,[N]and even your friends[N]start driving you crazy.[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Then you realize they're[N]the only thing keeping you[N]sane.[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Maybe that's how the[N]people who dug this tunnel[N]got through it.[END]`
+st68_lily.dialogstring_06B57D! `[CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: It's strange what[N]people can endure when[N]they have no choice.[WAI][N]You lose track of time,[N]the darkness gets to you,[N]and even your friends[N]start driving you crazy.[WAI][N]Then you realize they're[N]the only thing keeping you[N]sane.[WAI][N]Maybe that's how the[N]people who dug this tunnel[N]got through it.[END]`
 
 ?INCLUDE 'st68_kara'
 st68_kara.dialogstring_06B069! `[BOR:7][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme1]Kara: Aah, I want to eat[N]a steak…! I want to eat a[N]salad…!![FIN]My skin is already turning[N]dry because we're only[N]eating weird things…[END]`
 
 ?INCLUDE 'st68_mushrooms'
-st68_mushrooms.dialogstring_06B86E! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Mushrooms for light.[N]Mushrooms for food.[WAI][N]I don't care if I'm[N]talking to myself.[FIN]At least I won't snap at[N]myself for being tired[N]and hungry...[END]`
+st68_mushrooms.dialogstring_06B86E! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Mushrooms for light.[N]Mushrooms for food.[WAI][N]I don't care if I'm[N]talking to myself.[WAI][N]At least I won't snap at[N]myself for being tired[N]and hungry...[END]`
 
 ?INCLUDE 'st68_kara'
 st68_kara.dialogstring_06B0BC! `[BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationTheme1]Kara: Oh gosh. Will found[N]mushrooms again…[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Lilly: You have to think[N]of it as being better than[N]starving to death.[N]Alright, let's eat…[END]`

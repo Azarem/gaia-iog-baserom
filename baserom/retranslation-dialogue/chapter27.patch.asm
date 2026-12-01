@@ -25,10 +25,11 @@ eu96_neil.eu96_neil! [
     COP [PrintDialogString] ( &EuroGuestRoomFluteDialogue )
     LDA #$CFFC
     TRB $joypadMaskStd
+    COP [Die]
 } >
 ]
 
-EuroGuestRoomFluteDialogue `[CLD][DEF]A few minutes later, a[N]familiar voice comes[N]from Will's flute.[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: Will[AD] Something in[N]this city is hidden[N]behind familiar faces.[FIN]I cannot see it clearly[N]from where I am.[FIN]Long ago, I heard of a[N]vessel kept at the[N]sanctuary on Mount Kehres.[FIN]It is called the Tearpot.[N]They say its waters[N]reveal what ordinary[N]sight cannot.[FIN]Find it. Then look again.[FIN][CLD][DEF]The voice fades from[N]the flute.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]Erik: Will! You weren't[N]lying! I mean, I didn't[N]think you were a liar.[FIN]I just thought maybe[N]you'd gone a little crazy.[N]You do talk to yourself[N]a lot.[FIN][CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: Erik![AD]Will, that[N]really was your father?[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Yeah. That's the[N]voice I've been hearing.[END]`
+EuroGuestRoomFluteDialogue `[CLD][DEF]A few minutes later, a[N]familiar voice comes[N]from Will's flute.[FIN][CLD][BOR:4][DLG:3,4][SIZ:D,4][PRT:@CastleV051Flute]Flute: Will[AD] Something in[N]this city is hidden[N]behind familiar faces.[WAI][N]I cannot see it clearly[N]from where I am.[WAI][N]Long ago, I heard of a[N]vessel kept at the[N]sanctuary on Mount Kehres.[WAI][N]It is called the Tearpot.[N]They say its waters[N]reveal what ordinary[N]sight cannot.[WAI][N]Find it. Then look again.[FIN][CLD][DEF]The voice fades from[N]the flute.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]Erik: Will! You weren't[N]lying! I mean, I didn't[N]think you were a liar.[WAI][N]I just thought maybe[N]you'd gone a little crazy.[N]You do talk to yourself[N]a lot.[FIN][CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: Erik![AD]Will, that[N]really was your father?[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Yeah. That's the[N]voice I've been hearing.[END]`
 
 eu96_neil.dialogstring_07DBE9! `[CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: Neil, your welcome[N]party put even my[N]mother's royal birthday[N]balls to shame.[FIN][CLD][BOR:D][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme6]Neil: My parents always[N]did know how to put on[N]a show.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,2][PRT:@CastleV051Will]Will: Erik, you might[N]want to change your pants.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,5][PRT:@RetranslationTheme3]Erik: Oh no! I put some[N]of the chocolates in my[N]pockets for later![N]I guess they melted[AD][PAU:20][N]Still tastes great though![FIN][CLD][BOR:7][DLG:3,4][SIZ:D,1][PRT:@RetranslationTheme1]Kara: Gross![FIN][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: Hahaha[AD][PAU:20][N]The party was great, but[N]I didn't get to really[N]talk to my parents.[FIN][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Make yourselves at home.[N]I'm going to go catch up.[N]It has been three years,[N]after all.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: Just let them get[N]a word in before you[N]start talking about all[N]your latest inventions.[FIN][CLD][BOR:D][DLG:3,4][SIZ:D,1][PRT:@RetranslationTheme6]Neil: No promises.[END]`
 
@@ -39,7 +40,7 @@ eu96_erik.dialogstring_07DAC1! `[BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationThem
 eu96_kara.dialogstring_07DA00! `[CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: It's an amaaazing[N]house, isn't it[AD]?[WAI][N]I suppose some merchants[N]are richer than kings[N]these days[AD][END]`
 
 ?INCLUDE 'eu95_ann'
-eu95_ann.dialogstring_07DF7A! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Ann: A man in a dark blue[N]mantle came here a few[N]days ago.[FIN]He asked whether a girl[N]named Kara had come to[N]the city.[FIN]The way he stared at me[N]with those cold eyes[AD] I[N]was terrified.[FIN]Maybe I should tell Kara,[N]but[AD][N][PAL:0] Tell her if you want.[N] Please don't tell her.[PAL:4]`
+eu95_ann.dialogstring_07DF7A! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Ann: A man in a dark blue[N]mantle came here a few[N]days ago.[WAI][N]He asked whether a girl[N]named Kara had come to[N]the city.[WAI][N]The way he stared at me[N]with those cold eyes[AD] I[N]was terrified.[FIN]Maybe I should tell Kara,[N]but[AD][N][PAL:0] Tell her if you want.[N] Please don't tell her.[PAL:4]`
 eu95_ann.dialogstring_07E03D! `[CLR]I can't stand the way[N]Kara acts like such a[N]proper little lady.[FIN]On second thought, she[N]can find out for herself.[END]`
 eu95_ann.dialogstring_07E092! `[CLR]So you'd rather I kept[N]quiet? Funny.[FIN][::]I suddenly want an apple.[N]Go buy one from the[N]market for me![END]`
 eu95_ann.dialogstring_07E0DE! `[BOR:D][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme1][JMP:&dialogstring_07E092+M]`
@@ -48,7 +49,7 @@ eu95_ann.dialogstring_07E0DE! `[BOR:D][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme
 eu95_neils_mother.dialogstring_07E31B! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1E]Neil's mother: We've[N]already made more money[N]than we could ever spend.[WAI][N]We'd like to enjoy the[N]rest of our lives now.[WAI][N]Neil, won't you come home[N]and take over the company?[END]`
 
 ?INCLUDE 'eu95_neil'
-eu95_neil.dialogstring_07E3B5! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: I spent three years[N]trying to build a life[N]that was mine.[FIN]But Reuleck is mine too,[N]whether I like it or not.[N]The question is what I[N]do with it.[END]`
+eu95_neil.dialogstring_07E3B5! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: I spent three years[N]trying to build a life[N]that was mine.[WAI][N]But Reuleck is mine too,[N]whether I like it or not.[N]The question is what I[N]do with it.[END]`
 
 ?INCLUDE 'eu91_men2'
 eu91_men2.dialogstring_07C9DB! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1E]Neil's parents, who run[N]the Reuleck Corporation,[N]live here.[END]`
@@ -90,7 +91,7 @@ eu91_women2.dialogstring_07CAE0! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@Retransla
 eu91_men1.dialogstring_07C509! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1E]This town flourishes[N]thanks to the Reuleck[N]Corporation.[WAI][N]There are plenty of bad[N]rumors about them too, but[N]I still think the company[N]is amazing.[END]`
 
 ?INCLUDE 'eu91_merchant_counter'
-eu91_merchant_counter.dialogstring_07C0F3! `[BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1E]You're looking at me like[N]you want something[AD][FIN]Alright, alright. Take[N]one of these apples.[FIN]Will receives an apple![END]`
+eu91_merchant_counter.dialogstring_07C0F3! `[BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1E]You're looking at me like[N]you want something[AD][WAI][N]Alright, alright. Take[N]one of these apples.[FIN]Will receives an apple![END]`
 eu91_merchant_counter.dialogstring_07C0DD! `[BOR:D][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme1E]How about a sweet and[N]delicious apple?[END]`
 
 ?INCLUDE 'item_use_system'
@@ -110,7 +111,7 @@ eu91_men1.dialogstring_07C5AB! `[BOR:D][DLG:3,15][SIZ:D,2][PRT:@RetranslationThe
 eu94_employee.dialogstring_07CF75! `[DEF][SFX:0]Two men are discussing[N]business[AD][FIN][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1E]Man: I hear Reuleck trades[N]in almost anything.[FIN][CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Company man: Tea, fruit,[N]animal hides[AD] you name it.[WAI][N]Off the books, labor too.[N]Men, women, children.[WAI][N]If someone has a price,[N]someone will pay it.[END]`
 
 ?INCLUDE 'eu91_men1'
-eu91_men1.dialogstring_07C60A! `[BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1E]Man: Reuleck buys[N]everything I bring to[N]market.[FIN]I don't know how I'd get[N]by without them.[END]`
+eu91_men1.dialogstring_07C60A! `[BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1E]Man: Reuleck buys[N]everything I bring to[N]market.[WAI][N]I don't know how I'd get[N]by without them.[END]`
 
 ?INCLUDE 'eu94_employee'
 eu94_employee.dialogstring_07CF1F! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Company worker: U-umm[AD][N]What's with this kid[AD]?[WAI][N]The adults are discussing[N]business. Go play outside[N]or something![END]`
@@ -129,7 +130,7 @@ eu9A_rudy.dialogstring_07E72A! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@Retranslatio
 
 ?INCLUDE 'eu91_men1'
 eu91_men1.dialogstring_07C6FE! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1E]If I remember right, you[N]can find mushroom droplets[N]all over Mount Kehres[AD][WAI][N]Ah, listen to me ramble.[END]`
-eu91_men1.dialogstring_07C63F! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1E]I went to Mount Kehres[N]with my brother when I[N]was little.[FIN]We wandered deep into the[N]grounds and got lost.[FIN]I remember giant mushrooms[N]and plant stalks growing[N]like a maze.[FIN]Pour mushroom droplets on[N]the tip of a stalk and[N]it will spring to life,[N]forming a path.[FIN]Funny how clearly I still[N]remember it.[END]`
+eu91_men1.dialogstring_07C63F! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1E]I went to Mount Kehres[N]with my brother when I[N]was little.[WAI][N]We wandered deep into the[N]grounds and got lost.[WAI][N]I remember giant mushrooms[N]and plant stalks growing[N]like a maze.[WAI][N]Pour mushroom droplets on[N]the tip of a stalk and[N]it will spring to life,[N]forming a path.[WAI][N]Funny how clearly I still[N]remember it.[END]`
 eu91_men1.dialogstring_07C4AA! `[BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1E]The residential area is[N]ahead of here. You can't[N]enter unless you're a[N]townsperson.[END]`
 
 ?INCLUDE 'eu91_women1'
@@ -139,14 +140,14 @@ eu91_women1.dialogstring_07C7BA! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@Retransla
 eu91_men1.dialogstring_07C480! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1E]This is Euro. Most of the[N]people here are merchants.[END]`
 
 ?INCLUDE 'wa79_lily'
-wa79_lily.dialogstring_07AAA3! `[CLD][BOR:6][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: People are saying[N]the comet will hit Earth.[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme2]We know it's getting[N]closer. That's all we[N]know.[END]`
+wa79_lily.dialogstring_07AAA3! `[CLD][BOR:6][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme2]Lilly: People are saying[N]the comet will hit Earth.[WAI][N]We know it's getting[N]closer. That's all we[N]know.[END]`
 
 ?INCLUDE 'wa79_lance'
-wa79_lance.dialogstring_07AEDE! `[BOR:3][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme4]Lance: My old man's been[N]talkin' a little more[N]each day.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]I think it would be nice[N]if ya could also meet yer[N]old man soon.[FIN]Oh, that's right. If I[N]remember, I think ya were[N]collectin' Red Jewels.[FIN][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]I found a Red Jewel from[N]inside my old man's[N]possessions. Take it[N]along.[FIN][CLD][DLG:3,4][SIZ:D,1]Will receives a Red Jewel![END]`
+wa79_lance.dialogstring_07AEDE! `[BOR:3][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme4]Lance: My old man's been[N]talkin' a little more[N]each day.[WAI][N]I think it would be nice[N]if ya could also meet yer[N]old man soon.[WAI][N]Oh, that's right. If I[N]remember, I think ya were[N]collectin' Red Jewels.[FIN][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]I found a Red Jewel from[N]inside my old man's[N]possessions. Take it[N]along.[FIN][CLD][DLG:3,4][SIZ:D,1]Will receives a Red Jewel![END]`
 wa79_lance.dialogstring_07AFA7! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Lance: It'd be nice if[N]ya could meet your old man[N]soon too.[END]`
 
 ?INCLUDE 'wa7A_lances_father'
-wa7A_lances_father.dialogstring_07B412! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]Lance's father: Oh[AD] Will,[N]you've grown so much.[WAI][N]Lance and Lilly stayed[N]with me. Day after day.[FIN]At first I could barely[N]speak to them.[WAI][N]But they kept coming back.[FIN]Little by little, I began[N]to feel like myself again.[FIN]I used to think having a[N]child would only tie me[N]down.[FIN]Now I'm grateful mine[N]never gave up on me.[FIN]There's something else[N]you should know, Will.[WAI][N]There was sabotage at the[N]Tower.[FIN]A man joined our[N]expedition shortly before[N]we went in.[FIN]He deliberately set off a[N]trap and forced us into[N]that room.[FIN]At the time, I didn't[N]understand why.[WAI][N]I've since learned who[N]that man really was.[FIN]The Jackal.[FIN]Someone must have hired[N]him to make sure your[N]father's expedition[N]would fail.[END]`
+wa7A_lances_father.dialogstring_07B412! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]Lance's father: Oh[AD] Will,[N]you've grown so much.[WAI][N]Lance and Lilly stayed[N]with me. Day after day.[WAI][N]At first I could barely[N]speak to them.[WAI][N]But they kept coming back.[WAI][N]Little by little, I began[N]to feel like myself again.[WAI][N]I used to think having a[N]child would only tie me[N]down.[WAI][N]Now I'm grateful mine[N]never gave up on me.[FIN]There's something else[N]you should know, Will.[WAI][N]There was sabotage at the[N]Tower.[WAI][N]A man joined our[N]expedition shortly before[N]we went in.[WAI][N]He deliberately set off a[N]trap and forced us into[N]that room.[WAI][N]At the time, I didn't[N]understand why.[WAI][N]I've since learned who[N]that man really was.[FIN]The Jackal.[FIN]Someone must have hired[N]him to make sure your[N]father's expedition[N]would fail.[END]`
 
 ?INCLUDE 'eu91_men2'
 eu91_men2.dialogstring_07C9FF! `[CLD][BOR:D][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1E]Reuleck changed this town[N]almost beyond recognition.[WAI][N]Euro became a world center[N]of trade as the company[N]grew.[WAI][N]Growth that fast always[N]casts a shadow somewhere.[END]`
@@ -200,12 +201,12 @@ eu92_rofsky.dialogstring_07D6C2! `[DLG:3,4][SIZ:D,2][SFX:10]Two elderly people a
 eu92_rofsky.dialogstring_07D61E! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]Rofski: We were arguing[N]about the Tearpot kept at[N]the sanctuary on Mount[N]Kehres.[WAI][N]Old legends claim it holds[N]tears once shed by the[N]spirits.[WAI][N]They say those tears will[N]reveal truth when humanity[N]needs it most.[END]`
 
 ?INCLUDE 'eu92_erasquez'
-eu92_erasquez.dialogstring_07D7C7! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Elazquez: You there[AD] I[N]sense a strange power[N]around you.[FIN]Though I am blind, I've[N]learned to notice what my[N]eyes once hid.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: We're looking for[N]something called the[N]Tearpot.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Elazquez: The Tearpot[AD]?[N]Rofski and I were just[N]arguing over whether it[N]was more than a legend.[FIN][CLD][DEF][SFX:10]Rofski marks Mount Kehres[N]on Will's map.[END]`
+eu92_erasquez.dialogstring_07D7C7! `[CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Elazquez: You there[AD] I[N]sense a strange power[N]around you.[WAI][N]Though I am blind, I've[N]learned to notice what my[N]eyes once hid.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@CastleV051Will]Will: We're looking for[N]something called the[N]Tearpot.[FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Elazquez: The Tearpot[AD]?[N]Rofski and I were just[N]arguing over whether it[N]was more than a legend.[FIN][CLD][DEF][SFX:10]Rofski marks Mount Kehres[N]on Will's map.[END]`
 eu92_erasquez.dialogstring_07D892! `[BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Elazquez: It's said that[N]the tears of the gods in[N]the Tearpot can reflect[N]the true form of things.[END]`
 
 ?INCLUDE 'eu95_ann'
-eu95_ann.dialogstring_07E0E5! `[BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationTheme1]Ann: Thank you. I think I[N]still want to eat one.[END]`
-eu95_ann.dialogstring_07E10A! `[BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Ann: Why do you keep going[N]back and forth to the[N]market like this, bringing[N]apples for me as many[FIN][N]times as I ask…?[FIN]Is it for that Kara[N]girl…? Or…?[FIN]Well, that's alright. As[N]thanks, I'll give you this[N]jewel.[FIN][CLD][SFX:10][DLG:3,4][SIZ:D,1][SFX:10]Will receives a Red Jewel![END]`
+eu95_ann.dialogstring_07E0E5! `[BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationTheme1]Ann: Thank you. I think I[N]still want another one.[END]`
+eu95_ann.dialogstring_07E10A! `[BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Ann: Why do you keep going[N]back and forth to the[N]market like this, bringing[N]apples for me as many[WAI][N]times as I ask…?[WAI][N]Is it for that Kara[N]girl…? Or…?[WAI][N]Well, that's alright. As[N]thanks, I'll give you this[N]jewel.[FIN][CLD][SFX:10][DLG:3,4][SIZ:D,1][SFX:10]Will receives a Red Jewel![END]`
 eu95_ann.dialogstring_07E19D! `[BOR:7][DLG:3,4][SIZ:D,2][PRT:@RetranslationTheme1]Ann: Take good care of[N]Kara, alright…?[END]`
 
 ?INCLUDE 'eu93_found'

@@ -109,6 +109,9 @@ diary_ngp_confirm {
     BPL wall_clear_top
 
     SEP #$20
+    STZ $0B55              ; Herb stock and capacity belong to the new journey.
+    STZ $0B5C
+    STZ $0B5D              ; Clear any refill waiting for a free inventory slot.
     LDA #$80
     TRB $0B54
     INC $0B54

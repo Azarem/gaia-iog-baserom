@@ -1,15 +1,16 @@
 ; Shira's Gift shortens Will's shared Psycho Dash / Spin Dash charge by 24 frames.
-; Psycho Slider keeps its final speed (one pixel per frame) while the mapped
-; Attack button is held. Normal tile collision still applies. If a step is
-; blocked without setting solid contact, the unchanged position ends the slide.
+; Shira's Gift holds the fast Psycho Slider phase while Attack is held.
+; Releasing Attack resumes the native deceleration. Collision can end the extension.
 
 ?BANK 02
 
 ?INCLUDE 'attack_ability_system'
 ?INCLUDE 'player_character'
+?INCLUDE 'sprite_composition'
 
 !shirasGiftEquippedItem 7E0AC6
 !shirasGiftJoypadRaw    7E0660
+!shirasGiftSlideFrameTimer 7F0016
 
 attack_ability_system.WillAttackDispatch! {
     LDA #$0001
@@ -86,21 +87,38 @@ player_character.RunAttackNS! {
     COP [AnimOnce]
     STZ $playerSpeedNs
     COP [StageSpriteLoopMoveY] ( #0D, #02, #44 )
-    COP [AnimLoop]
+    COP [WaitForAnimFrame] ( #03 )
     JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishSouth
+    BCC ShirasGiftSliderCoastSouth
+    LDA $2E
+    STA $24
+    STZ $2E
+    LDA $08
+    INC
+    STA $shirasGiftSlideFrameTimer, X
 
   ShirasGiftSliderMoveSouth:
+    JSR $&ShirasGiftSliderAnimate
     LDA $16
     STA $26
-    LDA #$0001
+    LDA #$0005
     STA $7F002E, X
     COP [WaitByte] ( #00 )
-    JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishSouth
     LDA $16
     CMP $26
-    BNE ShirasGiftSliderMoveSouth
+    BEQ ShirasGiftSliderFinishSouth
+    LDA $10
+    BIT #$0004
+    BNE ShirasGiftSliderFinishSouth
+    JSR $&ShirasGiftSliderCanExtend
+    BCS ShirasGiftSliderMoveSouth
+    LDA $24
+    STA $2E
+    JSR $&ShirasGiftSliderRestoreCoast
+
+  ShirasGiftSliderCoastSouth:
+    COP [SetEntryHereAndYield]
+    COP [AnimLoop]
 
   ShirasGiftSliderFinishSouth:
     COP [StageSpriteFrame] ( #0E )
@@ -117,21 +135,38 @@ player_character.RunAttackNS! {
     LDA #$0100
     TRB $10
     COP [StageSpriteLoopMoveY] ( #10, #02, #44 )
-    COP [AnimLoop]
+    COP [WaitForAnimFrame] ( #03 )
     JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishNorth
+    BCC ShirasGiftSliderCoastNorth
+    LDA $2E
+    STA $24
+    STZ $2E
+    LDA $08
+    INC
+    STA $shirasGiftSlideFrameTimer, X
 
   ShirasGiftSliderMoveNorth:
+    JSR $&ShirasGiftSliderAnimate
     LDA $16
     STA $26
-    LDA #$0001
+    LDA #$0005
     STA $7F002E, X
     COP [WaitByte] ( #00 )
-    JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishNorth
     LDA $16
     CMP $26
-    BNE ShirasGiftSliderMoveNorth
+    BEQ ShirasGiftSliderFinishNorth
+    LDA $10
+    BIT #$0004
+    BNE ShirasGiftSliderFinishNorth
+    JSR $&ShirasGiftSliderCanExtend
+    BCS ShirasGiftSliderMoveNorth
+    LDA $24
+    STA $2E
+    JSR $&ShirasGiftSliderRestoreCoast
+
+  ShirasGiftSliderCoastNorth:
+    COP [SetEntryHereAndYield]
+    COP [AnimLoop]
 
   ShirasGiftSliderFinishNorth:
     COP [StageSpriteFrame] ( #11 )
@@ -154,21 +189,38 @@ player_character.RunAttackEW! {
     LDA #$0100
     TRB $10
     COP [StageSpriteLoopMoveX] ( #13, #02, #44 )
-    COP [AnimLoop]
+    COP [WaitForAnimFrame] ( #03 )
     JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishWest
+    BCC ShirasGiftSliderCoastWest
+    LDA $2C
+    STA $24
+    STZ $2C
+    LDA $08
+    INC
+    STA $shirasGiftSlideFrameTimer, X
 
   ShirasGiftSliderMoveWest:
+    JSR $&ShirasGiftSliderAnimate
     LDA $14
     STA $26
-    LDA #$0001
+    LDA #$0005
     STA $7F002C, X
     COP [WaitByte] ( #00 )
-    JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishWest
     LDA $14
     CMP $26
-    BNE ShirasGiftSliderMoveWest
+    BEQ ShirasGiftSliderFinishWest
+    LDA $10
+    BIT #$0004
+    BNE ShirasGiftSliderFinishWest
+    JSR $&ShirasGiftSliderCanExtend
+    BCS ShirasGiftSliderMoveWest
+    LDA $24
+    STA $2C
+    JSR $&ShirasGiftSliderRestoreCoast
+
+  ShirasGiftSliderCoastWest:
+    COP [SetEntryHereAndYield]
+    COP [AnimLoop]
 
   ShirasGiftSliderFinishWest:
     COP [StageSpriteFrame] ( #14 )
@@ -184,27 +236,71 @@ player_character.RunAttackEW! {
     LDA #$0100
     TRB $10
     COP [StageSpriteLoopMoveX] ( #16, #02, #44 )
-    COP [AnimLoop]
+    COP [WaitForAnimFrame] ( #03 )
     JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishEast
+    BCC ShirasGiftSliderCoastEast
+    LDA $2C
+    STA $24
+    STZ $2C
+    LDA $08
+    INC
+    STA $shirasGiftSlideFrameTimer, X
 
   ShirasGiftSliderMoveEast:
+    JSR $&ShirasGiftSliderAnimate
     LDA $14
     STA $26
-    LDA #$0001
+    LDA #$0005
     STA $7F002C, X
     COP [WaitByte] ( #00 )
-    JSR $&ShirasGiftSliderCanExtend
-    BCC ShirasGiftSliderFinishEast
     LDA $14
     CMP $26
-    BNE ShirasGiftSliderMoveEast
+    BEQ ShirasGiftSliderFinishEast
+    LDA $10
+    BIT #$0004
+    BNE ShirasGiftSliderFinishEast
+    JSR $&ShirasGiftSliderCanExtend
+    BCS ShirasGiftSliderMoveEast
+    LDA $24
+    STA $2C
+    JSR $&ShirasGiftSliderRestoreCoast
+
+  ShirasGiftSliderCoastEast:
+    COP [SetEntryHereAndYield]
+    COP [AnimLoop]
 
   ShirasGiftSliderFinishEast:
     COP [StageSpriteFrame] ( #17 )
     COP [AnimOnce]
     JSR $&RunAttackCleanup
     COP [RestoreSavedPtr]
+}
+
+; Animate the held slide while the movement script checks input each frame.
+; During the extension the native repeat counter stores the frame hold.
+ShirasGiftSliderAnimate {
+    LDA $shirasGiftSlideFrameTimer, X
+    DEC
+    BPL ShirasGiftSliderStoreFrameTimer
+    JSL $@sprite_composition.UpdateActorAnimation
+    BCC ShirasGiftSliderReadFrameTimer
+    JSL $@sprite_composition.UpdateActorAnimation
+
+  ShirasGiftSliderReadFrameTimer:
+    LDA $08
+
+  ShirasGiftSliderStoreFrameTimer:
+    STA $shirasGiftSlideFrameTimer, X
+    RTS
+}
+
+; Resume at the third frame of the first native animation pass.
+ShirasGiftSliderRestoreCoast {
+    LDA #$0002
+    STA $shirasGiftSlideFrameTimer, X
+    STA $2A
+    JSL $@sprite_composition.UpdateActorAnimation
+    RTS
 }
 
 ; Carry set while the gift is equipped, Attack is held, and no wall was hit.

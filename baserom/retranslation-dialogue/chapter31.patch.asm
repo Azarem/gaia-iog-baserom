@@ -7,7 +7,7 @@ daC4_kara.dialogstring_08A4EF! `[BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationThem
 daC4_erik.dialogstring_08A580! `[BOR:3][DLG:3,4][SIZ:D,3][PRT:@RetranslationTheme3]Erik: This kind of[N]sandstorm hurts my eyes. I[N]can't even walk outside.[END]`
 
 ?INCLUDE 'daC4_kara'
-daC4_kara.dialogstring_08A51E! `[CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: I kept wondering[N]what kind of place that[N]trail would lead to.[FIN]Dao looks like any[N]other market town.[WAI][N]Somehow that makes it[N]worse.[END]`
+daC4_kara.dialogstring_08A51E! `[CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: I kept wondering[N]what kind of place that[N]trail would lead to.[WAI][N]Dao looks like any[N]other market town.[WAI][N]Somehow that makes it[N]worse.[END]`
 
 ?INCLUDE 'daC3_luggage_man'
 daC3_luggage_man.dialogstring_08B1EF! `[BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]Are you, by chance,[N]Mr. Will?[N][PAL:0] Yes[N] No[PAL:4]`
@@ -18,8 +18,8 @@ daC3_luggage_man.dialogstring_08B25A! `[CLD][DLG:3,15][SIZ:D,2][SFX:0][DLY:8]Wil
 daC3_luggage_man.dialogstring_08B1CD! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]This is an inn for[N]merchants from far away.[END]`
 
 ?INCLUDE 'item_use_system'
-item_use_system.dialogstring_039D0E! `[BOR:1][DLG:3,F][SIZ:D,5][PRT:@RetranslationTheme3]Are you well? Neil wrote[N]to tell us you're safe[N]and still traveling.[FIN]While sorting through your[N]father's belongings, we[N]found his notes on the[N]Pyramid.[FIN]We asked Reuleck to send[N]them after you. Their[N]people said they could[N]find you.[FIN][CLD][BOR:1][DLG:3,D][SIZ:D,6][PRT:@RetranslationTheme3]I don't know whether[N]they'll help, but I hope[N]they do.[N]Take care of yourself.[N]            ♥ Bill / Lola[END]`
-item_use_system.dialogstring_039E1A! `[BOR:1][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme23]I was finally successful[N]in deciphering the ancient[N]characters, the[N]hieroglyphs.[FIN]This might be the first[N]time in the world they've[N]been translated.[FIN][CLD][BOR:1][DLG:3,F][SIZ:D,5][PRT:@RetranslationTheme23]According to the Book of[N]Revelation, the Pyramid[N]hides the key which can[N]unravel the monumental[N]mysteries of human history[FIN][ESC:C0,C1,C2,C3,C4,C5,C6,C7,C8,C9,CA,CB] The opening line reads,[N]"The sun god rises from[N]the horizon.ˮ[FIN]When I progressed to the[N]Pyramid, I discovered[N]plates with the same[N]characters as these. Then…[N](The pages are torn here)[END]`
+item_use_system.dialogstring_039D0E! `[BOR:1][DLG:3,F][SIZ:D,5][PRT:@RetranslationTheme3]Are you well? Neil wrote[N]to tell us you're safe[N]and still traveling.[WAI][N]While sorting through your[N]father's belongings, we[N]found his notes on the[N]Pyramid.[WAI][N]We asked Reuleck to send[N]them after you. Their[N]people said they could[N]find you.[FIN][CLD][BOR:1][DLG:3,D][SIZ:D,6][PRT:@RetranslationTheme3]I don't know whether[N]they'll help, but I hope[N]they do.[N]Take care of yourself.[N]            ♥ Bill / Lola[END]`
+item_use_system.dialogstring_039E1A! `[BOR:1][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme23]I was finally successful[N]in deciphering the ancient[N]characters, the[N]hieroglyphs.[WAI][N]This might be the first[N]time in the world they've[N]been translated.[FIN][CLD][BOR:1][DLG:3,F][SIZ:D,5][PRT:@RetranslationTheme23]According to the Book of[N]Revelation, the Pyramid[N]hides the key which can[N]unravel the monumental[N]mysteries of human history[FIN][ESC:C0,C1,C2,C3,C4,C5,C6,C7,C8,C9,CA,CB][N]The opening line reads,[N]"The sun god rises from[N]the horizon.ˮ[FIN]When I progressed to the[N]Pyramid, I discovered[N]plates with the same[N]characters as these. Then…[N](The pages are torn here)[END]`
 
 ?INCLUDE 'daC3_man1'
 daC3_man1.dialogstring_08A819! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]This is the desert town,[N]Dao. It's rare to see an[N]ordinary child in a place[N]like this.[END]`
@@ -29,7 +29,7 @@ daC8_neil.dialogstring_08A61D! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@Retranslatio
 daC8_neil.dialogstring_08A700! `[CLD][BOR:D][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme6]Neil: I'm here to arrange[N]trade in black pepper.[WAI][N]If Reuleck is going to[N]end its slave business,[N]we need other work to[N]replace it.[END]`
 
 ?INCLUDE 'daC3_merchant'
-daC3_merchant.dialogstring_08A8B7! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]Trader: Got some fine[N]goods today. Ever seen a[N]rug this nice?[FIN]Dao's always dealt in[N]what people are willing[N]to buy.[WAI][N]Pepper, carpets… slaves.[FIN]Some outsiders act[N]horrified, but look at[N]the Pyramid.[WAI][N]You think the ancient[N]kings moved all those[N]stones themselves?[END]`
+daC3_merchant.dialogstring_08A8B7! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]Trader: Got some fine[N]goods today. Ever seen a[N]rug this nice?[WAI][N]Dao's always dealt in[N]what people are willing[N]to buy.[WAI][N]Pepper, carpets… slaves.[WAI][N]Some outsiders act[N]horrified, but look at[N]the Pyramid.[WAI][N]You think the ancient[N]kings moved all those[N]stones themselves?[END]`
 
 ?INCLUDE 'daC3_kruk1'
 daC3_kruk1.dialogstring_08AC11! `[DLG:3,17][SIZ:D,1]Kyuui… kyuui…[END]`
@@ -52,7 +52,7 @@ daC6_snake_panic.dialogstring_08B0B3! `[DLG:3,4][SIZ:D,3]You've hit [BCD:3,AAC] 
 daC3_freedom_man.dialogstring_08AB34! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]A movement to abolish the[N]slave trade has started to[N]spread.[WAI][N]They say Reuleck's new[N]president is pushing it[N]himself.[END]`
 
 ?INCLUDE 'daC3_carpet_man'
-daC3_carpet_man.dialogstring_08AB99! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]Dao is famous for pepper[N]and carpets.[WAI][N]The carpets in Edward[N]Castle took more than 40[N]years to weave.[FIN]People come here to buy[N]all sorts of things.[WAI][N]Dao doesn't ask too many[N]questions about what.[END]`
+daC3_carpet_man.dialogstring_08AB99! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]Dao is famous for pepper[N]and carpets.[WAI][N]The carpets in Edward[N]Castle took more than 40[N]years to weave.[WAI][N]People come here to buy[N]all sorts of things.[WAI][N]Dao doesn't ask too many[N]questions about what.[END]`
 
 ?INCLUDE 'daC3_jackal_girl'
 daC3_jackal_girl.dialogstring_08ACE0! `[DLG:3,15][SIZ:D,2]The girl holds out a[N]sheet of paper in silence.[FIN]`
@@ -65,16 +65,16 @@ daC3_training_man.dialogstring_08AE0E! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@Ret
 daC3_treasure_man.dialogstring_08B34E! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]There's a huge Pyramid in[N]this region.[WAI][N]Many explorers have come[N]searching for treasure,[N]but no one has found it.[END]`
 
 ?INCLUDE 'daC7_explorer1'
-daC7_explorer1.dialogstring_08A99F! `[BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]How does the Pyramid not[N]sink into the sand even[N]though it's a bunch of[N]huge stones…[FIN]It's a mystery to me, I[N]guess.[END]`
+daC7_explorer1.dialogstring_08A99F! `[BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]How does the Pyramid not[N]sink into the sand even[N]though it's a bunch of[N]huge stones…[WAI][N]It's a mystery to me, I[N]guess.[END]`
 
 ?INCLUDE 'daC7_explorer3'
 daC7_explorer3.dialogstring_08AAAC! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]We're explorers. We came[N]because we heard treasure[N]was hidden in the Pyramid,[N]but[AD][END]`
 
 ?INCLUDE 'daC7_explorer2'
-daC7_explorer2.dialogstring_08A9EE! `[BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]They say the Pyramid is[N]for the dead.[FIN]Only those who can leave[N]their bodies behind may[N]enter.[FIN][CLD][BOR:C][DLG:3,17][SIZ:D,1][PRT:@RetranslationTheme1F]I hope that's a riddle.[END]`
+daC7_explorer2.dialogstring_08A9EE! `[BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]They say the Pyramid is[N]for the dead.[WAI][N]Only those who can leave[N]their bodies behind may[N]enter.[WAI][N]I hope that's a riddle.[END]`
 
 ?INCLUDE 'daC5_slaver'
-daC5_slaver.dialogstring_08B3BC! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]People pay dearly for[N]work this fine.[FIN]Some of these women have[N]been at the loom since[N]they were children.[END]`
+daC5_slaver.dialogstring_08B3BC! `[CLD][BOR:C][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1F]People pay dearly for[N]work this fine.[WAI][N]Some of these women have[N]been at the loom since[N]they were children.[END]`
 
 ?INCLUDE 'daC5_weaver'
 daC5_weaver.dialogstring_08B4C3! `[DLG:3,11][SIZ:D,4]She keeps her eyes on[N]the loom.[END]`

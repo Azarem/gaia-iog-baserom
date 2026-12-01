@@ -10,39 +10,39 @@ gs2C_crew5.dialogstring_0583E7! `[BOR:5][DLG:3,13][SIZ:D,3][PRT:@RetranslationTh
 gs2C_crew4.dialogstring_058394! `[BOR:5][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme1B]Ah, Your Majesty![N]You're safe![FIN][::][CLD][BOR:3][DLG:3,15][SIZ:D,2][PRT:@CastleV051Thought](They're calling me[N]the king?!)[END]`
 
 ?INCLUDE 'gs2C_crew1'
-gs2C_crew1.dialogstring_058260! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Your Majesty[AD]! You're[N]safe! Now we can finally[N]set sail on the open sea.[END]`
+gs2C_crew1.dialogstring_058260! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]Your Majesty[AD]! You're[N]safe! Now we can finally[N]set sail on the open sea.[END]`
 
 ?INCLUDE 'gs2C_crew2'
-gs2C_crew2.dialogstring_0582CC! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]This calls for a[N]celebration[AD]![WAI][N][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]We waited so long, and[N]now you've returned![END]`
+gs2C_crew2.dialogstring_0582CC! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]This calls for a[N]celebration[AD]![WAI][N][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]We waited so long, and[N]now you've returned![END]`
 
 ?INCLUDE 'gs2C_crew3'
-gs2C_crew3.dialogstring_05834D! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Her Majesty the Queen is[N]in the cabin. Please hurry[N]and let her see that[N]you're safe.[END]`
+gs2C_crew3.dialogstring_05834D! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]Her Majesty the Queen is[N]in the cabin. Please hurry[N]and let her see that[N]you're safe.[END]`
 
 ?INCLUDE 'gs2E_sleep'
-gs2E_sleep.dialogstring_05870A! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Ah, Your Majesty. Taking a[N]look around the ship?[WAI][N]You must be tired after[N]your journey.[WAI][N]When you're finished[N]exploring, please rest[N]here for a while.[END]`
+gs2E_sleep.dialogstring_05870A! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]Ah, Your Majesty. Taking a[N]look around the ship?[WAI][N]You must be tired after[N]your journey.[WAI][N]When you're finished[N]exploring, please rest[N]here for a while.[END]`
 
 ?INCLUDE 'gs2E_crew0'
-gs2E_crew0.dialogstring_0587A4! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Beyond this cavern of[N]darkness, a dazzling light[N]waits for us.[WAI][N][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Our priests taught[N]that within that light[N]lay freedom from age[N]and death.[WAI][N]We left our old land to[N]seek that eternal freedom[N]across the sea.[END]`
+gs2E_crew0.dialogstring_0587A4! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]Beyond this cavern of[N]darkness, a dazzling light[N]waits for us.[WAI][N][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]Our priests taught[N]that within that light[N]lay freedom from age[N]and death.[WAI][N]We left our old land to[N]seek that eternal freedom[N]across the sea.[END]`
 
 ?INCLUDE 'gs2E_crew3'
-gs2E_crew3.dialogstring_0589DB! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Why did we have to flee?[N]The Incan Empire was our[N]home[AD][END]`
+gs2E_crew3.dialogstring_0589DB! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B]Why did we have to flee?[N]The Incan Empire was our[N]home[AD][END]`
 
 ?INCLUDE 'gs2E_crew2'
-gs2E_crew2.dialogstring_058940! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Ah, Your Majesty. The[N]Mystic Statue is inside[N]this box.[WAI][N]It seems we'll be[N]departing soon.[WAI][N][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Would you like to climb[N]the lookout tower?[WAI][N]You can watch as we set[N]off.[END]`
+gs2E_crew2.dialogstring_058940! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B]Ah, Your Majesty. The[N]Mystic Statue is inside[N]this box.[WAI][N]It seems we'll be[N]departing soon.[WAI][N][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B]Would you like to climb[N]the lookout tower?[WAI][N]You can watch as we set[N]off.[END]`
 
 ?INCLUDE 'gs2E_crew1'
-gs2E_crew1.dialogstring_05883E! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B]Her Majesty still wears[N]the ring you gave her.[FIN]The one you sent after[N]the invaders separated[N]you both.[FIN]The Queen has prayed,[N]every night, for your[N]safe return.[END]`
+gs2E_crew1.dialogstring_05883E! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B]Her Majesty still wears[N]the ring you gave her.[WAI][N]The one you sent after[N]the invaders separated[N]you both.[WAI][N]The Queen has prayed,[N]every night, for your[N]safe return.[END]`
 
 ?INCLUDE 'gs2E_queen'
-gs2E_queen.dialogstring_058A30! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]Incan Queen: My darling[AD][N]You returned safely.[FIN]The Mystic Statue of the[N]wind protected me just as[N]you promised it would.[FIN]You said it was a statue[N]blessed by the spirits.[FIN][::][CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]It rests in a treasure[N]chest in the storehouse[N]below.[FIN]Please see it with your[N]own eyes.[END]`
+gs2E_queen.dialogstring_058A30! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]Incan Queen: My darling[AD][N]You returned safely.[WAI][N]The Mystic Statue of the[N]wind protected me just as[N]you promised it would.[WAI][N]You said it was a statue[N]blessed by the spirits.[FIN][::][CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme3]It rests in a treasure[N]chest in the storehouse[N]below.[FIN]Please see it with your[N]own eyes.[END]`
 
 ?INCLUDE 'gs2C_crow_crew'
 gs2C_crow_crew.dialogstring_0584BC! `[BOR:5][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme1B]Lookout: Your Majesty,[N]look! We're leaving the[N]cave![END]`
-gs2C_crow_crew.dialogstring_0584FB! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]Lookout: We lived in[N]darkness for so long.[WAI][N]To us, the sunlight on[N]this ocean feels like a[N]blessing from the spirits.[WAI][N][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]With beauty like this in[N]the world, why do people[N]still choose to destroy[N]one another's homes?[END]`
+gs2C_crow_crew.dialogstring_0584FB! `[CLD][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]Lookout: We lived in[N]darkness for so long.[WAI][N]To us, the sunlight on[N]this ocean feels like a[N]blessing from the spirits.[WAI][N][BOR:5][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme1B]With beauty like this in[N]the world, why do people[N]still choose to destroy[N]one another's homes?[END]`
 
 ?INCLUDE 'gs2E_sleep'
-gs2E_sleep.dialogstring_058759! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B][PAL:0]I'm sorry this bed is so[N]humble, Your Majesty.[WAI][N]Please rest as long as you[N]need.[END]`
-gs2E_sleep.dialogstring_0586CC! `[CLD][DEF][DLG:3,11][SIZ:D,4]A heavy drowsiness comes[N]over Will, drawing him[N]into a deep dream.[END]`
+gs2E_sleep.dialogstring_058759! `[CLD][BOR:5][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1B]I'm sorry this bed is so[N]humble, Your Majesty.[WAI][N]Please rest as long as you[N]need.[END]`
+gs2E_sleep.dialogstring_0586CC! `[CLD][DEF]A heavy drowsiness comes[N]over Will, drawing him[N]into a deep dream.[END]`
 
 ?INCLUDE 'gs2A_shira'
 ; The rewritten prompt occupies two rows before the two answers.
@@ -51,7 +51,7 @@ gs2A_shira.code_059484! {
     COP [PrintDialogString] ( &dialogstring_0594B8 )
     COP [DialogueOptions] ( #02, #02, &code_list_059491 )
 }
-gs2A_shira.dialogstring_0594B8! `[PAU:50][CLD][BOR:3][DLG:3,4][SIZ:D,1][PRT:@CastleV051Will]Will: M-mom…!?[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Will's mother, Shira:[N]Will, look at the sky.[FIN]Isn't that comet[N]beautiful?[FIN]It comes near the Earth[N]after many, many years,[N]then passes away again.[FIN]Some people call it a star[N]of disaster.[FIN]Others call it a star[N]of blessing, a light[N]that can free people[N]from suffering.[FIN]Will, which do you[N]think it is?[N][PAL:0] Star of misfortune[N] Star of blessing[PAL:4]`
+gs2A_shira.dialogstring_0594B8! `[PAU:50][CLD][BOR:3][DLG:3,4][SIZ:D,1][PRT:@CastleV051Will]Will: M-mom…!?[FIN][CLD][BOR:6][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme2]Will's mother, Shira:[N]Will, look at the sky.[WAI][N]Isn't that comet[N]beautiful?[WAI][N]It comes near the Earth[N]after many, many years,[N]then passes away again.[WAI][N]Some people call it a star[N]of disaster.[WAI][N]Others call it a star[N]of blessing, a light[N]that can free people[N]from suffering.[FIN]Will, which do you[N]think it is?[N][PAL:0] Star of misfortune[N] Star of blessing[PAL:4]`
 gs2A_shira.dialogstring_0595B4! `[CLR]Then I hope you'll be[N]ready for what it brings.[FIN][JMP:&dialogstring_0595E6+M]`
 gs2A_shira.dialogstring_0595E6! `[CLR]Then I hope its light[N]brings the good you see[N]in it.[FIN][::]My dear Will, I'll always[N]be watching over you.[END]`
 
@@ -80,11 +80,11 @@ GoldShipSethWithGlasses {
     RTL
 }
 
-GoldShipSethGlassesDialogue `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme5]Sunglasses and a[N]sparkling gem.[FIN]I may be at risk of[N]becoming[N]characteristically generous.[END]`
+GoldShipSethGlassesDialogue `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme5]Sunglasses and a[N]sparkling gem.[FIN]I may be at risk of[N]becoming[N]characteristically[N]generous.[END]`
 gs2B_seth.dialogstring_0596C1! `[CLD][BOR:3][DLG:3,11][SIZ:D,4][PRT:@RetranslationTheme5]Uncharacteristically for[N]me, I believe this is my[N]first gift to you.[WAI][N]Take good care of it.[END]`
 
 ?INCLUDE 'gs2B_erik'
-gs2B_erik.dialogstring_059240! `[BOR:3][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme3]Erik: Wah…![N]You surprised me…!![FIN]Geez, Will.[N]Don't scare me…![END]`
+gs2B_erik.dialogstring_059240! `[BOR:3][DLG:3,15][SIZ:D,2][PRT:@RetranslationTheme3]Erik: Wah…![N]You surprised me…!![WAI][N]Geez, Will.[N]Don't scare me…![END]`
 
 ?INCLUDE 'gs2D_kara'
 gs2D_kara.dialogstring_058C21! `[CLD][BOR:7][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme1]Kara: They died waiting[N]for a king who could never[N]return[AD][WAI][N]I hate thinking that[N]people who lived in[N]peace[WAI][N]could have their[N]whole lives broken apart[N]like this.[END]`
@@ -107,5 +107,5 @@ gs2D_lance.dialogstring_05913D! `[BOR:3][DLG:3,4][SIZ:D,1][PRT:@RetranslationThe
 gs2D_lance.dialogstring_059157! `[BOR:3][DLG:3,4][SIZ:D,1][PRT:@RetranslationTheme5]Aaaaaaaaaaaaaaah…![FIN][CLD][BOR:3][DLG:3,4][SIZ:D,4][PRT:@RetranslationTheme4]Lance: That's Seth[N]screamin'…! It's comin'[N]from tha direction of tha[N]deck…![END]`
 
 ?INCLUDE 'gs2B_erik'
-gs2B_erik.dialogstring_0592FF! `[BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4]Lance: What happened to[N]Seth…?! What was[N]that…!![FIN][BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme3][DLY:0]Erik: Waaaaaaaaah…[N]Seth, he…[N]Seth, he…[FIN]A huge fish smashed into[N]the ship and…[N]*sniffle*…[FIN]Seth fell overboard…[N]*Sniffle*…[FIN]Uwaaaaaah! It looked like[N]it ate Seth…![N]*sniffle* *sniffle*[FIN][BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4][DLY:0]Lance: W-what did ya[N]say…?![END]`
-gs2B_erik.dialogstring_0593DA! `[CLD][BOR:2][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme3]Erik: Waaaaaaah! It's[N]that fish agaaain[AD]![N]It's going to eat us[AD]![FIN][CLD][BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4]Lance: If ya have time to[N]cry, then hold on to[N]somethin'[AD]![FIN][CLD][BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4]Don't let yourself get[N]thrown off[AD]![END]`
+gs2B_erik.dialogstring_0592FF! `[BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4]Lance: What happened to[N]Seth…?! What was[N]that…!![FIN][BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme3][DLY:0]Erik: Waaaaaaaaah…[N]Seth, he…[N]Seth, he…[WAI][N]A huge fish smashed into[N]the ship and…[N]*sniffle*…[WAI][N]Seth fell overboard…[N]*Sniffle*…[WAI][N]Uwaaaaaah! It looked like[N]it ate Seth…![N]*sniffle* *sniffle*[FIN][BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4][DLY:0]Lance: W-what did ya[N]say…?![END]`
+gs2B_erik.dialogstring_0593DA! `[CLD][BOR:2][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme3]Erik: Waaaaaaah! It's[N]that fish agaaain[AD]![N]It's going to eat us[AD]![FIN][CLD][BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme4]Lance: If ya have time to[N]cry, then hold on to[N]somethin'[AD]![WAI][N]Don't let yourself get[N]thrown off[AD]![END]`

@@ -36,6 +36,9 @@ GemTooPoorNear `[PRT:@GemTooPoor]`
 GemRefilledNear `[PRT:@GemRefilled]`
 GemNoRoomNear `[PRT:@GemNoRoom]`
 GemDeclinedNear `[PRT:@GemDeclined]`
+GemSecretMenuNear `[PRT:@GemSecretMenu]`
+GemDebugRingNear `[PRT:@GemDebugRingReward]`
+GemDebugRingFullNear `[PRT:@GemDebugRingFull]`
 
 ; B cancels. The refill replaces the old small-talk choice, leaving the
 ; reward cascade, turn-in and inventory-list routes intact.
@@ -44,6 +47,39 @@ jeweler_gem.JewelerMenuTable! [
     &GemOfferRefill
     &JewelerGiveJewelsOption
     &JewelerShowInventory
+]
+
+jeweler_gem.JewelerCheck50! {
+    LDA $jewelsCollected
+    CMP #$0050
+    BCC loc_08CF47
+    CMP #$0051
+    BCC GemOpenSecretMenu
+    COP [BranchIfHasItem] ( #2D, &GemOpenSecretMenu )
+    COP [GiveItem] ( #2D, &GemDebugRingInventoryFull )
+    COP [PrintDialogString] ( &GemDebugRingNear )
+    JMP $&GemOpenSecretMenu
+
+  jeweler_gem.loc_08CF47!:
+    COP [PrintDialogString] ( &dialogstring_08D0F1+M )
+  jeweler_gem.code_08CF4B!:
+    COP [DialogueOptions] ( #03, #01, &JewelerMenuTable )
+}
+
+GemDebugRingInventoryFull {
+    COP [PrintDialogString] ( &GemDebugRingFullNear )
+}
+
+GemOpenSecretMenu {
+    COP [PrintDialogString] ( &GemSecretMenuNear )
+    COP [DialogueOptions] ( #03, #01, &GemSecretMenuChoices )
+}
+
+GemSecretMenuChoices [
+    &JewelerCancelReply
+    &GemOfferRefill
+    &JewelerGiveJewelsOption
+    &JewelerSecretRoom
 ]
 
 GemOfferRefill {
@@ -166,7 +202,7 @@ jeweler_gem.JewelerRewardDef! {
     JMP $&JewelerCheck20
 }
 
-; List rewards in threshold order across two pages. Each row resets the palette.
+; List all nine rewards in threshold order. Each row resets the palette.
 jeweler_gem.JewelerShowInventory! {
     COP [PrintDialogString] ( &dialogstring_08D267 )
     COP [PrintDialogString] ( &dialogstring_08D617 )
@@ -190,7 +226,6 @@ jeweler_gem.JewelerShowInventory! {
     COP [PrintDialogString] ( &dialogstring_08D611 )
   gem_attack_row:
     COP [PrintDialogString] ( &dialogstring_08D65E )
-    COP [PrintDialogString] ( &GemListNextPageNear )
     COP [BranchOnFlagByte] ( #EA, #00, &gem_defense_row )
     COP [PrintDialogString] ( &dialogstring_08D611 )
   gem_defense_row:
@@ -211,5 +246,4 @@ jeweler_gem.JewelerShowInventory! {
 GemLedgerRewardNear `[PRT:@GemLedgerReward]`
 GemArcRewardNear `[PRT:@GemArcReward]`
 GemLedgerRowNear `[PRT:@GemLedgerRow]`
-GemListNextPageNear `[PRT:@GemListNextPage]`
 GemDefenseRowNear `[PRT:@GemDefenseRow]`

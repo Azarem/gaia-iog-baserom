@@ -41,7 +41,7 @@ dm40_trapped_slave.code_05D7CB! {
     LDA $jewelsCollected
     CLC 
     ADC #$0003
-    STA $jewelsCollected
+    JSL $@StoreCreditedRedJewels
     CLD 
     COP [PrintDialogString] ( &dm40_trapped_slave_full_str )
 

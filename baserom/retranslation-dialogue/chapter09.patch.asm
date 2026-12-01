@@ -1,7 +1,7 @@
 ; GaiaLabs Retranslation, chapter 09. Dialogue only.
 
 ?INCLUDE 'ir1D_monologue'
-ir1D_monologue.dialogstring_09D04C! `[CLD][BOR:3][DLG:3,13][SIZ:D,3][PRT:@CastleV051Thought](The Incan Cliffs of[N]Larai[AD] I can feel the wind[N]raging around me.)[FIN](Could this be the "breath[N]of the spirits" the Elder[N]spoke of?)[FIN](Then somewhere on this[N]cliff must be a place the[N]wind cannot reach.)[FIN](My heart won't stop[N]pounding.)[END]`
+ir1D_monologue.dialogstring_09D04C! `[CLD][BOR:3][DLG:3,13][SIZ:D,3][PRT:@CastleV051Thought](The Incan Cliffs of[N]Larai[AD] I can feel the wind[N]raging around me.)[WAI][N](Could this be the "breath[N]of the spirits" the Elder[N]spoke of?)[WAI][N](Then somewhere on this[N]cliff must be a place the[N]wind cannot reach.)[WAI][N](My heart won't stop[N]pounding.)[END]`
 
 ?INCLUDE 'item_use_system'
 item_use_system.dialogstring_03865D! `[DLG:3,15][SIZ:D,2]There's no hole there to[N]use the prison key in.[END]`
@@ -16,7 +16,7 @@ ir26_bones.dialogstring_09C7AE! `[BOR:3][DLG:3,11][SIZ:D,4][PRT:@CastleV051Thoug
 ir1D_bones.dialogstring_09C285! `[DEF][CLD][DLG:3,F][SIZ:D,5]A note lies on the ground[N]near the body. It reads:[FIN][CLD][BOR:1][DLG:3,D][SIZ:D,6][PRT:@RetranslationTheme16][SFX:0]"If I could only move[N]those gold statues, I[N]could go farther[AD]"[END]`
 
 ?INCLUDE 'ir1F_gold_tile'
-ir1F_gold_tile.dialogstring_09C410! `[BOR:3][DLG:3,13][SIZ:D,3][PRT:@CastleV051Thought](This gold tile makes a[N]sound when I step on it.)[FIN](There are four tiles[N]like it.)[FIN](Could I weigh them down[N]with something?)[END]`
+ir1F_gold_tile.dialogstring_09C410! `[BOR:3][DLG:3,13][SIZ:D,3][PRT:@CastleV051Thought](This gold tile makes a[N]sound when I step on it.)[WAI][N](There are four tiles[N]like it.)[WAI][N](Could I weigh them down[N]with something?)[END]`
 
 ?INCLUDE 'ir1D_wind_melody'
 ir1D_wind_melody.dialogstring_09C5D5! `[DEF]The valley wind plays a[N]melody. It's as if the[N]Incan statues are singing[AD][END]`
@@ -34,7 +34,7 @@ item_use_system.dialogstring_038A2B! `[DEF]Will softly plays[N]the Wind Melody.[
 item_use_system.dialogstring_038A46! `[DLG:3,11][SIZ:D,3]As the flute's notes[N]echo, a golden block[N]begins to glow.[END]`
 
 ?INCLUDE 'sE6_gaia'
-sE6_gaia.dialogstring_08DFEE! `[PRT:@dialogstring_08DE96]A gigantic foe waits[N]ahead.[FIN]When struck, it answers by[N]casting rays of light from[N]its head.[FIN]After thy blow lands, seek[N]refuge behind the creature[N]before it turns on thee.[FIN]`
+sE6_gaia.dialogstring_08DFEE! `[PRT:@dialogstring_08DE96]A gigantic foe waits[N]ahead. His hands guard[N]his face, and his eyes can[N]cast rays of light.[WAI][N]Bring down both hands.[N]When his eyes brighten,[N]strike at his face.[WAI][N]When he gathers light for[N]his beam, seek refuge[N]behind him before he[N]turns on thee.[FIN]`
 
 ?INCLUDE 'item_use_system'
 item_use_system.dialogstring_038772! `[BOR:3][DLG:3,13][SIZ:D,3][PRT:@RetranslationTheme0]The altar's shape and the[N]figure's shape don't seem[N]to match.[END]`
