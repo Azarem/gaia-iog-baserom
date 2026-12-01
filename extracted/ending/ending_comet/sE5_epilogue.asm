@@ -56,6 +56,9 @@ code_0BD374 {
     COP [SpawnAfterAbsFlags] ( @code_0BD4F7, #$0098, #$0080, #$1800 )
     COP [WaitByte] ( #B3 )
     COP [PrintDialogString] ( &dialogstring_0BD9FA )
+}
+
+EpilogueParentsDepart {
     COP [SetFlagByte] ( #03 )
     COP [FadeThenStartMusic] ( #13 )
     COP [WaitOnFlagByte] ( #03, #00 )
