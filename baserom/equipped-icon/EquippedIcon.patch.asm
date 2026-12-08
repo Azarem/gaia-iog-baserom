@@ -500,37 +500,25 @@ display_preset_table.display_preset_25! [
   display-preset < #17, #00, #80, #03, #E4, #80, #09, #80, #00, #00 >   ;Epilogue scene
 ]
 
-
-------------------------------------------------------
-?INCLUDE 'sp58_actor_068111'
-------------------------------------------------------
-;Force flying scene  flag 4000
+;Also force a HUD redraw when the disable flag is set
+loc_028B52+ {
+    LDA #$01
+    TSB $displayModeFlags
+}
 
 sp58_descent_cutscene.code_068114- {
-    LDA #$4000
+    LDA #$4001
     TSB $09EC
-    COP [4F] ( $7F0200, #$7800, #$0100 ) ;For some reason there is a situation where the BG3 data isn't refreshed
 }
-
-------------------------------------------------------
-?INCLUDE 's59_actor_03A0AA'
-------------------------------------------------------
-;Force plane crash scene flag 4000
 
 garden_crash_cutscene.code_03A0AD- {
-    LDA #$4000
+    LDA #$4001
     TSB $09EC
 }
 
-------------------------------------------------------
-?INCLUDE 'btDC_plane_jumping'
-------------------------------------------------------
-;Force babel flying scene flag 4000
-
 btDC_plane_jumping.code_098149- {
-    LDA #$4000
+    LDA #$4001
     TSB $09EC
-    COP [4F] ( $7F0200, #$7800, #$0100 ) ;For some reason there is a situation where the BG3 data isn't refreshed
 }
 
 ------------------------------------------------------
