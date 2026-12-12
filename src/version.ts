@@ -1,1 +1,1 @@
-export const BASEROM_VERSION = "0.2.9";
+export const BASEROM_VERSION = "0.2.10";

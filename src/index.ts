@@ -163,9 +163,11 @@ export async function rebuild(inPath: string, outPath: string, baseRomPath: stri
 
     assertExtractComplete(inPath, 'npm run extract:lt');
 
+    const moduleNames = modulePaths?.map(path => path.split('/').pop()!);
+
     var dbRoot = DbRootUtils.fromGameModule(db);
 
-    const outData = await DbRootUtils.rebuildAllContent(dbRoot, [inPath, baseRomPath, ...(modulePaths || [])], outPath);
+    const outData = await DbRootUtils.rebuildAllContent(dbRoot, [inPath, baseRomPath, ...(modulePaths || [])], outPath, moduleNames);
 
     const romSha1 = createHash('sha1').update(outData.romData).digest('hex');
     const mode = settings?.mode ?? detectBuildMode(inPath);
