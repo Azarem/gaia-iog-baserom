@@ -147,19 +147,23 @@ Sequence Data Block (at song base address)
 
 ### Phrase list format
 
-The phrase list is a flat array of `u16` entries:
+The phrase list is a flat array of `u16` words, interpreted by the engine at ARAM `$0744`–`$0780`:
 
-| Entry Value | Meaning |
-|-------------|---------|
-| `addr` (valid ARAM) | Pointer to a pattern (16-byte block of 8 channel pointers) |
-| `$00FF` | **Loop marker** — next `u16` is the ARAM address to jump back to in the phrase list |
-| `$0000` | **End marker** — stop playback |
+| Word | Meaning |
+|------|---------|
+| `≥ $0100` | Pointer to a pattern (16-byte block of 8 channel pointers) — play it |
+| `$00nn` + `u16 addr` | **Repeat command.** The counter (`$42`) is loaded with `nn` the first time the command is met; every pass decrements it and jumps to `addr` while it is non-zero, so the body plays `nn + 1` times. `nn = $FF` (255 passes) is the endless song loop |
+| `$0000` | **End marker** — song finished (the engine reports it on port 1) |
 
-**Standard songs:** One or two patterns (intro + loop), with `$00FF` marking the loop jump target.
+**Standard songs:** An intro pattern followed by one loop pattern; the loop command `$00FF, loopTarget` points back at the loop pattern's phrase-list word.
 
-**Minimal songs** (e.g., `lolas_melody`): Single pattern with no `$00FF` marker. The engine implicitly loops the pattern.
+**Minimal songs** (`lolas_melody`, `lost_incan_melody`, `melody_of_memories`, `no_music`): a single pattern followed by `$0000`. They **play once** and stop; there is no implicit loop.
+
+**Finite repeats** (e.g. `rebirth`: `1420 1410 $0001→1404 1441 1430 0`): the body between the target and the command is repeated `nn` extra times, then the list continues; the song ends at `$0000`.
 
 **Extended songs** (e.g., `illusion_of_gaia`): Same format but sequence data is at ARAM `$1400` instead of `$5532`, allowing more BRR sample space.
+
+**Pattern end:** all 8 channels of a pattern run in parallel and **the pattern ends when the FIRST active channel reads its `$00` terminator**. Longer channels are cut at that tick (the engine does not wait for them). A channel pointer of `0` means the channel is silent for that pattern.
 
 ### Pattern format
 
@@ -257,7 +261,7 @@ Where `duration` is the total event time in ticks and `gateFraction` is the tabl
 | 14 | `$F5` | `$F2` | fff |
 | 15 | `$FF` | `$FC` | ffff (maximum) |
 
-Each song provides its own 24-byte table (Table A or B variant). Values are raw 0–255 amplitude levels. The SPC engine applies these linearly to the DSP voice volume.
+Each song provides its own 24-byte table (Table A or B variant). Values are raw 0–255 amplitude levels. They are one linear factor of the squared voice-volume product (see [Volume law](#volume-law)).
 
 ---
 
@@ -277,7 +281,7 @@ Each channel's sequence data is a byte stream processed sequentially:
 
 ### Duration / Velocity (DV) byte (`$01`–`$7F`)
 
-When a byte in the range `$01`–`$7F` is encountered, it directly sets the **current duration** in sequence ticks. Optionally, the NEXT byte can be a secondary DV parameter (only consumed if the next byte is also in `$01`–`$7F` and is not a recognized note/command):
+When a byte in the range `$01`–`$7F` is encountered, it sets the **current duration** in sequence ticks. The NEXT byte is then read as a DV parameter **whenever it is below `$80`** — any value, including `$00` — otherwise it is left for the main loop:
 
 ```
 Secondary DV byte layout:
@@ -292,6 +296,16 @@ XCN A          ; swap nibbles: $63 → $36
 AND A, #$07    ; extract duration class from bits 2-0 of swapped value
                ; (= bits 6-4 of original)
 ```
+
+### Volume law
+
+The voice volume written to the DSP is the product of four factors, each normalised to 0..1 — tremolo (`$EB`), song volume (`$E5`, `(param − $1E)/255`), velocity (DV table) and channel volume (`$ED`) — and the result is **squared once** before the pan gains are applied:
+
+```
+voiceVol ∝ (trem × songVol × velocity × chanVol)²
+```
+
+Standard MIDI synthesisers use the same quadratic shape for velocity and CC7, so a *linear* mapping of the raw values to MIDI reproduces the balance (see [midi-sf2-pipeline.md](midi-sf2-pipeline.md)).
 
 ### Velocity persistence
 
@@ -317,13 +331,13 @@ semitone  = noteIndex % 12  (0=C, 1=C#, 2=D, ... 11=B)
 | `$BC` | C5 | 5 |
 | `$C7` | B5 | 5 (max) |
 
-**MIDI mapping:** `midiNote = (byte − $80) + 24 + channelTranspose`
+**MIDI mapping:** `midiNote = (byte − $80) + 24 + globalTranspose + channelTranspose`
 
 The offset of +24 maps SPC octave 0 to MIDI octave 2 (C2 = MIDI 24).
 
 ### Tie (`$C8`)
 
-Extends the most recent note's duration by the current duration value. Both the total duration and gate time are extended. The voice continues playing without restarting. Multiple ties can chain together for very long notes.
+Extends the most recent note by the current duration. The voice keeps playing without being re-keyed; the key-off point is decided by the LAST tie segment (gate and the `duration − 2` rule apply to that segment only), so a tied note sounds for `Σ earlier segments + keyOn(last segment)`. A tie directly after a rest (or at a pattern start) has nothing to extend and is silent. Multiple ties can chain together for very long notes.
 
 ### Rest (`$C9`)
 
@@ -333,86 +347,63 @@ Silence for the current duration. Keys off the voice. Does NOT reset velocity.
 
 ## N-SPC Instruction Set
 
-All opcodes in the range `$E0`–`$FF`. Parameter bytes follow the opcode byte.
+All opcodes in the range `$E0`–`$FF`. Parameter bytes follow the opcode byte. "Size" includes the opcode byte; parameter counts come from the engine's table at ARAM `$0B89` and the handler addresses from `$0B49`.
 
-### Channel Control
-
-| Opcode | Size | Name | Parameters | Description |
-|--------|------|------|------------|-------------|
-| `$E0` | 2 | **Set Instrument** | `slot` | Switch voice to instrument at slot number. Slot is a per-song index starting at `$0E` (added to `SPC_SLOT_BASE`). |
-| `$E1` | 2 | **Pan** | `value` | Set stereo panning. Value 0–20: 0=left, 10=center, 20=right. Lower 5 bits used. |
-| `$E2` | 3 | **Pan Fade** | `speed`, `target` | Gradually slide panning to `target` over `speed` ticks. |
-| `$E3` | 4 | **Vibrato** | `delay`, `rate`, `depth` | Enable pitch vibrato after `delay` ticks, with given `rate` and `depth`. |
-| `$E4` | 1 | **Vibrato Off** | — | Disable vibrato on this channel. |
-| `$ED` | 2 | **Channel Volume** | `volume` | Set channel volume (0–255). Applied linearly to DSP voice volume. |
-| `$F4` | 2 | **Tuning** | `value` | Fine-pitch adjustment. Interpolates between adjacent frequency table entries: 0=exact semitone, 255=almost next semitone up. |
-
-### Global Control
+### Channel control
 
 | Opcode | Size | Name | Parameters | Description |
 |--------|------|------|------------|-------------|
-| `$E5` | 2 | **Main Volume** | `volume` | Set DSP master volume (MVOL). Affects all channels. |
-| `$E6` | 3 | **Volume Fade** | `speed`, `target` | Fade main volume to `target` over `speed` ticks. |
-| `$E7` | 2 | **Tempo** | `value` | Set tempo byte. Higher = faster. See [Tempo and Timing](#tempo-and-timing). |
-| `$E8` | 3 | **Tempo Fade** | `speed`, `target` | Gradually change tempo to `target` over `speed` ticks. |
+| `$E0` | 2 | **Set Instrument** | `index` | Select the instrument-table entry `index` (`$0FE0[index]` → 6-byte definition). Percussion bytes `$CA`–`$DF` use the same path with `byte − $CA + percussionBase`. |
+| `$E1` | 2 | **Pan** | `value` | Pan 0–20 (low 5 bits). `VOLL = PanCurve[p]`, `VOLR = PanCurve[20 − p]`, so **0 = hard right, 20 = hard left**. Bit 7 / bit 6 of the raw byte invert the left / right channel's phase. |
+| `$E2` | 3 | **Pan Slide** | `time`, `target` | Slide the pan to `target` over `time` ticks. |
+| `$E3` | 4 | **Vibrato On** | `delay`, `rate`, `depth` | Pitch vibrato. |
+| `$E4` | 1 | **Vibrato Off** | — | |
+| `$ED` | 2 | **Channel Volume** | `volume` | 0–255, one factor of the squared voice-volume product (see [Volume law](#volume-law)). |
+| `$EE` | 3 | **Channel Volume Slide** | `time`, `target` | Slides the `$ED` volume (handler `$09D9`). |
+| `$F4` | 2 | **Fine Tune** | `value` | Fraction of a semitone in 1/256 steps (0 = exact, 255 = almost the next semitone). |
+| `$FA` | 2 | **Percussion Base** | `base` | Instrument index offset used by `$CA`–`$DF`. |
 
-### Transpose
-
-| Opcode | Size | Name | Parameters | Description |
-|--------|------|------|------------|-------------|
-| `$E9` | 2 | **Global Transpose** | `semitones` | Signed byte (−128 to +127). Shifts all subsequent notes on this channel by N semitones. Applied before frequency table lookup. |
-| `$EA` | 2 | **Per-Voice Transpose** | `semitones` | Signed byte. Same effect as `$E9` but semantically per-voice (the engine treats them identically — both update the channel's transpose state). |
-
-> **Important:** Transpose state persists from intro to loop. A `$EA +12` in the intro will affect all notes in the loop unless reset by another `$EA` command.
-
-### ADSR / Envelope
+### Song-wide control
 
 | Opcode | Size | Name | Parameters | Description |
 |--------|------|------|------------|-------------|
-| `$EC` | 1 | **ADSR Attack Override** | — | Override the attack rate for this channel's current instrument. Takes no additional parameter bytes (uses a pre-loaded value). |
-| `$F1` | 4 | **ADSR Override** | `adsr1`, `adsr2`, `gain` | Override ADSR registers and GAIN for this channel. |
+| `$E5` | 2 | **Song Volume** | `volume` | Stored as `volume − $1E` in the high byte of the song-volume word (`$58`/`$59`); applies to every channel. It is **not** the DSP MVOL register. |
+| `$E6` | 3 | **Song Volume Slide** | `time`, `target` | |
+| `$E7` | 2 | **Tempo** | `value` | Tempo byte. See [Tempo and Timing](#tempo-and-timing). |
+| `$E8` | 3 | **Tempo Slide** | `time`, `target` | |
+| `$E9` | 2 | **Global Transpose** | `semitones` | Signed; stored in `$50` and shared by **all** channels. |
+| `$EA` | 2 | **Channel Transpose** | `semitones` | Signed; stored in `$02F0+X` for this channel. The two transposes are **added**. |
 
-### Echo / Reverb
+> **Important:** Transpose and all other channel state persist across patterns and from intro to loop.
 
-| Opcode | Size | Name | Parameters | Description |
-|--------|------|------|------------|-------------|
-| `$F5` | 4 | **Echo On** | `enabled`, `volume`, `feedback` | Enable echo effect. `volume` controls echo level, `feedback` controls decay. |
-| `$F6` | 1 | **Echo Off** | — | Disable echo effect on this channel. No additional parameter bytes. |
-| `$F7` | 4 | **Echo FIR Filter** | `c0`, `c1`, `c2` | Set echo FIR filter coefficients (affects echo timbre). |
-
-### Pitch Effects
+### Effects
 
 | Opcode | Size | Name | Parameters | Description |
 |--------|------|------|------------|-------------|
-| `$F2` | 4 | **Pitch Envelope** | `delay`, `speed`, `depth` | Pitch slide/bend effect (portamento-like) with delay before onset, slide speed, and depth. |
-| `$F3` | 1 | **Pitch Envelope Off** | — | Disable pitch envelope effect. |
-| `$F0` | 2 | **Amplitude Modulation** | `param` | Enable tremolo / amplitude modulation. |
+| `$EB` | 4 | **Tremolo On** | `delay`, `rate`, `depth` | Amplitude LFO (handler `$099D`). |
+| `$EC` | 1 | **Tremolo Off** | — | |
+| `$F0` | 2 | **Vibrato Fade-in** | `time` | Ramps the vibrato depth in over `time` ticks. |
+| `$F1` | 4 | **Pitch Envelope To** | `delay`, `length`, `semitones` | Slide from the note's pitch by `semitones`. |
+| `$F2` | 4 | **Pitch Envelope From** | `delay`, `length`, `semitones` | Slide into the note's pitch from `semitones` away. |
+| `$F3` | 1 | **Pitch Envelope Off** | — | |
+| `$F9` | 4 | **Pitch Slide** | `delay`, `length`, `target note` | Portamento to `target note`. |
+| `$FF` | 2 | **Set ADSR** | `value` | Override the instrument's envelope for this channel. |
 
-### Modulation / Tremolo
-
-| Opcode | Size | Name | Parameters | Description |
-|--------|------|------|------------|-------------|
-| `$EB` | 4 | **Tremolo** | `delay`, `rate`, `depth` | Amplitude modulation LFO. Analogous to `$E3` (Vibrato) but for volume. `delay` ticks before onset, `rate` oscillation speed, `depth` amplitude. Handler at ARAM `$099D`. |
-
-### Channel Volume Fade
-
-| Opcode | Size | Name | Parameters | Description |
-|--------|------|------|------------|-------------|
-| `$EE` | 3 | **Channel Volume Fade** | `speed`, `target` | Gradual per-channel volume transition. Unlike `$E6` (global main volume fade), this fades the per-channel volume set by `$ED`. Handler at ARAM `$09D9` computes a 16-bit per-tick increment and stores it in the channel's fade state. |
-
-### Flow Control and Misc
+### Echo
 
 | Opcode | Size | Name | Parameters | Description |
 |--------|------|------|------------|-------------|
-| `$EF` | 4 | **Subcommand** | `sub`, `p1`, `p2` | Miscellaneous sub-command dispatch. The first byte selects the sub-function. Handler at ARAM `$09F6`. |
-| `$F8` | 4 | **Subroutine Call** | `addr_lo`, `addr_hi`, `count` | Save current track pointer, set repeat count, and jump to subroutine at the given ARAM address. Handler at ARAM `$0A2D`. |
-| `$F9` | 4 | **Subroutine Return / Loop** | `addr_lo`, `addr_hi`, `count` | Decrement repeat counter; if not zero, loop to address; otherwise continue. Handler at ARAM `$0AFB`. |
-| `$FA` | 2 | **Conditional** | `param` | Conditional execution flag. Handler at ARAM `$0AE1`. |
-| `$FF` | 2 | **DSP Register Write** | `value` | Write a value to a calculated DSP register (based on current channel number). Handler at ARAM `$0AB9`. Likely used for per-channel noise clock or special DSP features. |
-| `$FB` | 1 | — | — | **UNUSED** — Handler address is invalid ($0001). Not used by any IoG track. |
-| `$FC` | 1 | — | — | **UNUSED** — Handler address is invalid. |
-| `$FD` | 1 | — | — | **UNUSED** — Handler address is invalid. |
-| `$FE` | 1 | — | — | **UNUSED** — Handler address is invalid. |
+| `$F5` | 4 | **Echo On** | `voiceMask`, `evolL`, `evolR` | `voiceMask` → DSP `EON` (a bit per voice, so only those voices feed the echo); `evolL`/`evolR` → `EVOL` left/right. |
+| `$F6` | 1 | **Echo Off** | — | Echo volume to 0. |
+| `$F7` | 4 | **Echo Parameters** | `delay`, `feedback`, `FIR set` | `EDL` (delay × 16 ms), `EFB`, and one of the preset 8-tap FIR filters. |
+| `$F8` | 4 | **Echo Volume Slide** | `time`, `evolL`, `evolR` | |
+
+### Subroutines
+
+| Opcode | Size | Name | Parameters | Description |
+|--------|------|------|------------|-------------|
+| `$EF` | 4 | **Call Subroutine** | `addr_lo`, `addr_hi`, `count` | Runs the body `count` times; the body ends with `$00` (return). **No IoG song uses it.** |
+| `$FB`–`$FE` | 1 | — | — | **UNUSED** — invalid handler. |
 
 ---
 
@@ -614,33 +605,32 @@ BPM = (ticks_per_second / NSPC_TICKS_PER_QUARTER) × 60
 
 ## Echo / Reverb
 
-The SNES DSP has a built-in echo effect using a delay buffer in ARAM.
+The SNES DSP has a built-in echo effect using a delay buffer in ARAM. Echo is **song-wide state**: `EON` selects which voices feed it, `EVOL` sets its output level.
 
 ### Echo command (`$F5`, 4 bytes)
 
 ```
-$F5 [enabled] [volume] [feedback]
+$F5 [voiceMask] [evolL] [evolR]
 ```
 
-- `enabled`: Non-zero to enable echo on this channel
-- `volume`: Echo volume (0–255). Written to DSP echo volume registers (EVOL).
-- `feedback`: Echo feedback amount (0–255). Higher values = longer reverb tail. Written to DSP EFB register.
+- `voiceMask`: written to `EON` — bit *n* routes voice *n* into the echo buffer.
+- `evolL` / `evolR`: signed echo output volume (`EVOL` left / right). Typical values are 30–50 (≈ 0.25–0.4 of full scale).
 
-### Echo FIR filter (`$F7`, 4 bytes)
-
-```
-$F7 [c0] [c1] [c2]
-```
-
-Sets the first 3 FIR filter coefficients for the echo's 8-tap FIR filter. The filter shapes the timbre of the echo — different coefficients produce different reverb characters (warm, bright, metallic, etc.).
-
-### Echo off (`$F6`, 2 bytes)
+### Echo parameters (`$F7`, 4 bytes)
 
 ```
-$F6 [param]
+$F7 [delay] [feedback] [firSet]
 ```
 
-Disables echo or adjusts echo parameters.
+`delay` → `EDL` (×16 ms of buffer), `feedback` → `EFB`, `firSet` selects one of the engine's preset 8-tap FIR filters (the echo's timbre).
+
+### Echo off (`$F6`, 1 byte)
+
+```
+$F6
+```
+
+Sets the echo output volume to 0 (and disables echo buffer writes).
 
 ---
 
@@ -728,33 +718,33 @@ The RET instruction at `$089C` pops the handler address from the stack, effectin
 |--------|---------|--------|------|
 | `$E0` | `$089E` | 1 | Set Instrument |
 | `$E1` | `$090A` | 1 | Pan |
-| `$E2` | `$0918` | 2 | Pan Fade |
-| `$E3` | `$0931` | 3 | Vibrato |
+| `$E2` | `$0918` | 2 | Pan Slide |
+| `$E3` | `$0931` | 3 | Vibrato On |
 | `$E4` | `$093D` | 0 | Vibrato Off |
-| `$E5` | `$0958` | 1 | Main Volume |
-| `$E6` | `$0969` | 2 | Volume Fade (global) |
+| `$E5` | `$0958` | 1 | Song Volume |
+| `$E6` | `$0969` | 2 | Song Volume Slide |
 | `$E7` | `$097B` | 1 | Tempo |
-| `$E8` | `$0984` | 2 | Tempo Fade |
+| `$E8` | `$0984` | 2 | Tempo Slide |
 | `$E9` | `$0996` | 1 | Global Transpose |
-| `$EA` | `$0999` | 1 | Per-voice Transpose |
-| `$EB` | `$099D` | 3 | Tremolo |
-| `$EC` | `$09A9` | 0 | ADSR Attack Override |
+| `$EA` | `$0999` | 1 | Channel Transpose |
+| `$EB` | `$099D` | 3 | Tremolo On |
+| `$EC` | `$09A9` | 0 | Tremolo Off |
 | `$ED` | `$09CA` | 1 | Channel Volume |
-| `$EE` | `$09D9` | 2 | Channel Volume Fade |
-| `$EF` | `$09F6` | 3 | Subcommand |
-| `$F0` | `$0948` | 1 | Amplitude Modulation |
-| `$F1` | `$09AC` | 3 | ADSR Override |
-| `$F2` | `$09B0` | 3 | Pitch Envelope |
+| `$EE` | `$09D9` | 2 | Channel Volume Slide |
+| `$EF` | `$09F6` | 3 | Call Subroutine |
+| `$F0` | `$0948` | 1 | Vibrato Fade-in |
+| `$F1` | `$09AC` | 3 | Pitch Envelope To |
+| `$F2` | `$09B0` | 3 | Pitch Envelope From |
 | `$F3` | `$09C6` | 0 | Pitch Envelope Off |
-| `$F4` | `$09F2` | 1 | Tuning |
+| `$F4` | `$09F2` | 1 | Fine Tune |
 | `$F5` | `$0A1A` | 3 | Echo On |
 | `$F6` | `$0A4E` | 0 | Echo Off |
-| `$F7` | `$0A55` | 3 | Echo FIR Filter |
-| `$F8` | `$0A2D` | 3 | Subroutine Call |
-| `$F9` | `$0AFB` | 3 | Loop/Return |
-| `$FA` | `$0AE1` | 1 | Conditional |
+| `$F7` | `$0A55` | 3 | Echo Parameters |
+| `$F8` | `$0A2D` | 3 | Echo Volume Slide |
+| `$F9` | `$0AFB` | 3 | Pitch Slide |
+| `$FA` | `$0AE1` | 1 | Percussion Base |
 | `$FB`–`$FE` | — | 0 | UNUSED (invalid handler) |
-| `$FF` | `$0AB9` | 1 | DSP Register Write |
+| `$FF` | `$0AB9` | 1 | Set ADSR |
 
 ---
 
