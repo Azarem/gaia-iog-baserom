@@ -325,6 +325,7 @@ scene_chest_table [
 ; The shared empty list (just the $FF terminator), used by every scene without a chest.
 
 chest_list_none [
+  #FF
 ]
 
 ---------------------------------------------
