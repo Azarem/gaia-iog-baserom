@@ -219,6 +219,7 @@ AutoUseRedJewelHandler {
     REP #$20
     JSR $&UseItem_AddAndSpawn
     PLA           ;Pull the last JSR from the stack
+    LDA #$0001    ;Reset A to item ID
     SEP #$20
     JMP GiveItem_StoreInSlot+4
 
