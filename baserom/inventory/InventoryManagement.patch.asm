@@ -292,7 +292,7 @@ inventory_mgmt.RemoveItemFromInventory! {
     PHP
     SEP #$20
     CMP $inventoryEquippedType
-    BEQ rifi_normal
+    BNE rifi_normal
     LDY $inventoryEquippedIndex
     BRA RemoveItem_Match
 
