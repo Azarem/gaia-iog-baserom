@@ -1,6 +1,6 @@
 {
     "name": "@gaialabs/iog-baserom",
-    "version": "0.2.14",
+    "version": "0.2.15",
     "type": "module",
     "description": "GaiaLabs IOG Base ROM",
     "funding": "https://github.com/sponsors/Azarem",
@@ -35,7 +35,7 @@
         "test": "node --test \"test/*.test.ts\""
     },
     "dependencies": {
-        "@gaialabs/core": "1.0.10"
+        "@gaialabs/core": "1.0.11"
     },
     "devDependencies": {
         "tsdown": "^0.23.0",
