@@ -48,8 +48,9 @@ code_0AC546 {
     COP [StageSpriteFrame] ( #25 )
     COP [AnimOnce]
     BRA loc_0AC561
+}
 
-  code_0AC558:
+code_0AC558 {
     COP [SetSavedPtr] ( &code_0AC558 )
     COP [StageSpriteFrame] ( #25 )
     COP [AnimOnce]
@@ -350,9 +351,8 @@ code_0AC7EE {
 
 code_0AC7F8 {
     COP [InitGravity] ( #06, #07, #03 )
-}
 
-code_0AC7FD {
+  code_0AC7FD:
     COP [TickGravity]
     CMP #$0000
     BMI loc_0AC808

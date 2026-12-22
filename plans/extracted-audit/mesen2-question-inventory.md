@@ -4,6 +4,15 @@ Companion to [mesen2-investigation-plan.md](mesen2-investigation-plan.md). This 
 
 The question text, static evidence and suggested check stay in the frozen `questions/*.md` files. This inventory only adds routing. When a question is closed, append it to `mesen2-results/closures.md` (plan section 8.2); `open-questions.md` (audit-of-audit IT-35) links to that file.
 
+**Status block 2026-11-12 (close-out step CO-14).** The status, mode and priority columns of the tables below are the plan-time ones and are **not** updated: the 358 rows are not rewritten. The current status of an id lives in two files:
+
+- `mesen2-results/closures.md` (append only): one row per closed id or half, with the evidence grade, the result file and what was applied. An id with no row there is not closed. Several ids can share one row.
+- `plans/extracted-audit/open-questions.md` (written by CO-11): the 30 ids that are not closed (section 2 of that file, with the reason each stays open and what would close it), the registry of the 437 new questions `NQ-001..NQ-437` found in the result files, and the 4 proposed follow-up experiments. `plans/extracted-audit/static-answers.md` holds the 40 static answers `SA-01..SA-40`. The counts per status and priority are in `mesen2-results/CO04_residual_questions.md` section 2.
+
+Counts as of CO-04 (2026-11-11; the 11 mode `X` rows need no closure row): closed 317 of 358 (`CLOSED-V` 155, `CLOSED-V` with an inconclusive half 77, `CLOSED-C` 41 plus 17 with a half, `CLOSED-S` 17 plus 10 with a half); not closed 30 (inconclusive only 22, no evidence 8); mode `X` 11. Priority totals are unchanged: P1 15, P2 113, P3 219; every P1 id is closed. `open-questions.md` section 2 lists the same 30 (CO-11 agrees with the CO-04 dispositions) and is the list to use. The experiment codes in the tables below say how an id was meant to be answered, not whether it was.
+
+Two corrections that matter when reading the rows: the logical bit for "interact" is `$8000`, not `$0080` (CL-06; see the Corrections block of `mesen2-investigation-plan.md`), and an actor slot is `$30` bytes, not `$40`.
+
 **Revision 2026-10-29.** Corrected with `audit-of-audit/A12_findings.md` (A12-08, A12-09, A12-10, section 4, section 8) and the apply files IT-01 to IT-16:
 - 8 rows the first version listed as open are answered (OQ-5, OQ-7, OQ-22, OQ-I027-5, OQ-I029-1, OQ-I029-4, OQ-I054-1, OQ-I055-4) and OQ-I063-4 is a duplicate of an answered row: mode `X`.
 - The hidden-group trio (OQ-I067-5, OQ-I069-4, OQ-I071-5) is static plus the extractor fix (IT-33/IT-34): mode `S`.

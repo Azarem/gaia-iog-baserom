@@ -15,12 +15,13 @@ sF7_actor_09E607 [
 
   code_09E60A:
     COP [SpawnBefore] ( @func_09E5DE )
-
-  code_09E60F:
-    COP [SetEntryHere]
-    RTL 
 } >
 ]
+
+code_09E60F {
+    COP [SetEntryHere]
+    RTL 
+}
 
 code_09E612 {
     LDA #$0035
@@ -30,13 +31,15 @@ code_09E612 {
     COP [StageSpriteMoveX] ( #02, #12 )
     COP [AnimOnce]
     BRA loc_09E618
+}
 
-  code_09E620:
+code_09E620 {
     COP [StageSpriteMoveX] ( #02, #11 )
     COP [AnimOnce]
     BRA code_09E620
+}
 
-  code_09E628:
+code_09E628 {
     COP [StageSpriteFrame] ( #02 )
     COP [AnimOnce]
     BRA code_09E628

@@ -249,9 +249,8 @@ code_0BB0DA {
 
   loc_0BB111:
     COP [RestoreSavedPtr]
-}
 
-code_0BB113 {
+  code_0BB113:
     COP [BranchIfPlayerNear] ( #04, &code_0BB11A )
     COP [RestoreSavedPtr]
 }

@@ -7,3 +7,7 @@ extracted/**/*.bgm
 extracted/**/*.sfx
 **/mesen2-results/raw/**/*
 .env
+plans
+scripts
+temp
+test

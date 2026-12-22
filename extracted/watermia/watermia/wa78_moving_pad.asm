@@ -255,9 +255,8 @@ actor_079E22 {
     LDA #$0001
     STA $0026, Y
     RTL 
-}
 
-code_079F0D {
+  code_079F0D:
     COP [SetEntryHere]
     LDA $26
     BNE loc_079F16

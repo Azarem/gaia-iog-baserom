@@ -712,9 +712,8 @@ code_0A94EE {
     PLY 
     LDA #$&loc_0A9340
     JSR $&code_0A9570
-}
 
-code_0A953D {
+  code_0A953D:
     PHX 
     LDX $playerActor
     LDA $0014, Y

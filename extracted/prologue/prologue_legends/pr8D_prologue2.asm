@@ -193,9 +193,8 @@ code_0BCCD7 {
 
   loc_0BCCF3:
     BRA code_0BCCF5
-}
 
-code_0BCCF5 {
+  code_0BCCF5:
     COP [BranchOnFlagWord] ( #$017C, #00, &code_0BCD14 )
     LDA #$0200
     STA $gfxCacheIdxB

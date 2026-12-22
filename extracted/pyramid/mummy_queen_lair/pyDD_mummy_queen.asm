@@ -129,10 +129,8 @@ pyDD_mummy_queen [
   loc_0BA6CA:
     LDA #$8191
     TSB $12
-} >
-]
 
-code_0BA6CF {
+  code_0BA6CF:
     LDY $playerActor
     LDA $0012, Y
     ORA #$0008
@@ -164,7 +162,8 @@ code_0BA6CF {
     AND #$0007
     STA $0000
     COP [SwitchCase] ( #$0000, &code_list_0BA722 )
-}
+} >
+]
 
 code_list_0BA722 [
   &code_0BA96D   ;00
@@ -392,9 +391,8 @@ code_0BA8AA {
     STA $0000
     LDA #$&code_0BAC7D
     JSR $&code_0BAA63
-}
 
-code_0BA8FB {
+  code_0BA8FB:
     COP [SetEntryHere]
     LDA $24
     BEQ loc_0BA902

@@ -45,8 +45,10 @@ sg4E_plasma_snake2 [
     TAY 
     LDA #$0000
     STA $0024, Y
+} >
+]
 
-  code_0ACD1E:
+code_0ACD1E {
     COP [BranchIfSolidOffset] ( #00, #01, &code_0ACD4A )
     COP [BranchIfSolidOffset] ( #FF, #00, &code_0ACDA2 )
     COP [BranchIfSolidOffset] ( #FF, #01, &code_0ACD76 )
@@ -60,8 +62,7 @@ sg4E_plasma_snake2 [
     COP [StageSpriteLoopMoveXY] ( #3B, #04, #02, #01 )
     COP [AnimLoop]
     BRA code_0ACD1E
-} >
-]
+}
 
 code_0ACD4A {
     COP [BranchIfSolidOffset] ( #FF, #00, &code_0ACD76 )

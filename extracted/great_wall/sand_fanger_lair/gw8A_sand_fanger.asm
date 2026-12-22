@@ -229,9 +229,8 @@ code_0B81BE {
     COP [WaitByte] ( #3B )
     LDA #$EFFC
     TRB $joypadMaskStd
-}
 
-code_0B81E3 {
+  code_0B81E3:
     COP [SpawnBeforeMarked] ( @code_0B8A09, #$2000 )
     COP [SpawnAfterFlags] ( @code_0B861C, #$2200 )
     LDA #$0009
@@ -1430,9 +1429,8 @@ code_0B8A09 {
     LDA $0006, Y
     TAY 
     BRA loc_0B8A90
-}
 
-code_0B8AC7 {
+  code_0B8AC7:
     COP [SetEntryHere]
 
   loc_0B8AC9:

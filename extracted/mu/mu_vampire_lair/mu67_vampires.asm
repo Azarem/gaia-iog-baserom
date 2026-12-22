@@ -277,9 +277,8 @@ code_0AF27E {
     COP [AnimOnce]
     LDA #$0200
     TRB $10
-}
 
-code_0AF394 {
+  code_0AF394:
     LDA #$0001
     STA $00F2
     JMP $&code_0AF2CF

@@ -33,15 +33,16 @@ pyCC_mystic_ball [
 
   loc_0BC5B0:
     COP [WaitWhileOffscreen] ( #07 )
+} >
+]
 
-  code_0BC5B3:
+code_0BC5B3 {
     LDA $10
     BIT #$4000
     BNE loc_0BC5B0
     COP [SetSavedPtr] ( &code_0BC5C8 )
     COP [BranchOnPlayerY] ( #$0018, &code_0BC5C8, &code_0BC655, &code_0BC5C8 )
-} >
-]
+}
 
 code_0BC5C8 {
     COP [SetEntryHereAndYield]
@@ -80,15 +81,16 @@ pyCC_mystic_ball2 [
 
   loc_0BC609:
     COP [WaitWhileOffscreen] ( #07 )
+} >
+]
 
-  code_0BC60C:
+code_0BC60C {
     LDA $10
     BIT #$4000
     BNE loc_0BC609
     COP [SetSavedPtr] ( &code_0BC621 )
     COP [BranchOnPlayerY] ( #$0018, &code_0BC621, &code_0BC655, &code_0BC621 )
-} >
-]
+}
 
 code_0BC621 {
     COP [SetEntryHereAndYield]

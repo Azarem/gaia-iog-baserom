@@ -182,8 +182,9 @@ code_0B8FFB {
 
   loc_0B9016:
     COP [BranchIfPressed] ( #$0031, &code_0B901D )
+}
 
-  code_0B901C:
+code_0B901C {
     RTL 
 }
 

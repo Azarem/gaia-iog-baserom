@@ -81,19 +81,20 @@ dm3D_eye_stalker3 [
     LDA $10
     BIT #$4000
     BNE loc_0AB10A
+} >
+]
 
-  code_0AB114:
+code_0AB114 {
     COP [BranchIfPlayerNear] ( #03, &code_0AB12B )
+}
 
-  code_0AB119:
+code_0AB119 {
     COP [BranchIfPlayerNear] ( #05, &code_0AB148 )
     LDA $10
     BIT #$4000
     BNE loc_0AB10A
-} >
-]
 
-code_0AB125 {
+  code_0AB125:
     COP [CallNear] ( &code_0AB14E )
     BRA code_0AB114
 }
@@ -253,8 +254,9 @@ code_0AB22A {
     LDA #$0008
     TSB $10
     BRA loc_0AB24E
+}
 
-  code_0AB245:
+code_0AB245 {
     JSR $&code_0ADD83
     COP [MoveToward] ( #18, #02 )
     BRA loc_0AB256
@@ -284,8 +286,9 @@ code_0AB26E {
     LDA #$0008
     TSB $10
     BRA loc_0AB292
+}
 
-  code_0AB289:
+code_0AB289 {
     JSR $&code_0ADD83
     COP [MoveToward] ( #98, #02 )
     BRA loc_0AB29A
@@ -319,8 +322,9 @@ code_0AB2BC {
     LDA #$0008
     TSB $10
     BRA loc_0AB2E0
+}
 
-  code_0AB2D7:
+code_0AB2D7 {
     JSR $&code_0ADD83
     COP [MoveToward] ( #17, #02 )
     BRA loc_0AB2E8
@@ -350,8 +354,9 @@ code_0AB300 {
     LDA #$0008
     TSB $10
     BRA loc_0AB324
+}
 
-  code_0AB31B:
+code_0AB31B {
     JSR $&code_0ADD83
     COP [MoveToward] ( #16, #02 )
     BRA loc_0AB32C

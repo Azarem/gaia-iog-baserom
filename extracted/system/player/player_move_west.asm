@@ -188,9 +188,8 @@ SnapXWestCollision {
 
   DiagWallSouthShim:
     SEP #$20
-}
 
-code_02DC4B {
+  code_02DC4B:
     LDA #$80              ; Set $AB bit 7 ($80): wall-slide flag (no reader found)
     TSB $AB
     JSR $&tile_collision.ProbeFutureTL ; ProbeFutureTL + CheckSubTileAlignX: can player slide along north wall?
@@ -214,9 +213,8 @@ code_02DC4B {
     CMP #$06              ; East cell $06 north wall confirms L-corner slide path
     BNE loc_02DC97
     BRA loc_02DC8F
-}
 
-code_02DC77 {
+  code_02DC77:
     LDA #$04              ; Variant entry: set $AB bit 2 ($04 = $AA bit $0400, the south gate bit of PlayerMovementTick), then join the handler
     TSB $AB
     BRA loc_02DC5B
@@ -246,9 +244,8 @@ code_02DC77 {
 
 DiagWallNorthShim {
     SEP #$20
-}
 
-code_02DC9F {
+  code_02DC9F:
     LDA #$80              ; Set $AB bit 7 ($80): wall-slide flag (no reader found)
     TSB $AB
     JSR $&tile_collision.ProbeFutureBL ; ProbeFutureBL + CheckSubTileAlignX: can player slide along south wall?
@@ -272,9 +269,8 @@ code_02DC9F {
     CMP #$09              ; East cell $09 south wall confirms L-corner slide path
     BNE loc_02DCED
     BRA loc_02DCE5
-}
 
-code_02DCCB {
+  code_02DCCB:
     STX $00
     LDA #$08              ; Variant entry: set $AB bit 3 ($08 = $AA bit $0800, the north gate bit of PlayerMovementTick), then join the handler
     TSB $AB
@@ -380,9 +376,8 @@ WestRampDescend {
     ADC #$0004
     STA $26
     BRA code_02DD8D
-}
 
-code_02DD82 {
+  code_02DD82:
     LDA $20               ; Full-tile ramp: $26 += -$20; $20 is negative while walking west, so Y grows
     EOR #$FFFF
     INC 
@@ -448,15 +443,13 @@ code_02DD82 {
     STZ $playerSpeedEw    ; Dual-wall: zero $20/$24/EW speed, SetActorCollisionFlag, apply movement
     JSR $&tile_collision.SetActorCollisionFlag
     JMP $&tile_collision.ApplyMovementDeltas
-}
 
-code_02DDF2 {
+  code_02DDF2:
     REP #$20
     JSR $&player_move_south.SnapYSouthCollision ; Post-ramp: only BL wall → SnapYSouthCollision then apply
     JMP $&tile_collision.ApplyMovementDeltas
-}
 
-code_02DDFA {
+  code_02DDFA:
     REP #$20
     JSR $&player_move_ns.SnapYNorthCollision ; Post-ramp: only TL wall → SnapYNorthCollision then apply
     JMP $&tile_collision.ApplyMovementDeltas
@@ -600,9 +593,8 @@ WestRampAscend {
     SBC #$0004
     STA $26
     BRA code_02DEEB
-}
 
-code_02DEE4 {
+  code_02DEE4:
     LDA $20               ; Full-tile ramp: $26 += $20; $20 is negative while walking west, so Y shrinks
     CLC 
     ADC $26
@@ -664,15 +656,13 @@ code_02DEE4 {
     STZ $playerSpeedEw    ; Dual-wall: zero velocities/speed, SetActorCollisionFlag, apply movement
     JSR $&tile_collision.SetActorCollisionFlag
     JMP $&tile_collision.ApplyMovementDeltas
-}
 
-code_02DF4C {
+  code_02DF4C:
     REP #$20
     JSR $&player_move_south.SnapYSouthCollision ; Post-ramp east: only BL wall → SnapYSouthCollision then apply
     JMP $&tile_collision.ApplyMovementDeltas
-}
 
-code_02DF54 {
+  code_02DF54:
     REP #$20
     JSR $&player_move_ns.SnapYNorthCollision ; Post-ramp east: only TL wall → SnapYNorthCollision then apply
     JMP $&tile_collision.ApplyMovementDeltas

@@ -97,9 +97,8 @@ code_09A42B {
     LDA #$0000
     STA $24
     RTL 
-}
 
-code_09A479 {
+  code_09A479:
     LDA $abilityBitmask
     BIT #$0001
     BNE loc_09A491

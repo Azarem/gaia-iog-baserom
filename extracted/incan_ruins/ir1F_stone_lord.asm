@@ -124,15 +124,14 @@ ir1F_stone_lord5 [
     COP [SetSpritePriority] ( #20 )
     COP [SetSpritePalette] ( #02 )
     COP [WaitWhileOffscreen] ( #0E )
-} >
-]
 
-code_0A965F {
+  code_0A965F:
     COP [SetEntryHereAndYield]
 
   code_0A9661:
     COP [BranchNearerAxis] ( &code_0A9667, &code_0A9671 )
-}
+} >
+]
 
 code_0A9667 {
     COP [BranchOnPlayerX] ( #$0008, &code_0A9694, &code_0A9671, &code_0A96B2 )

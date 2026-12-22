@@ -109,8 +109,9 @@ code_059775 {
     COP [WaitOnFlagByte] ( #01, #01 )
     LDA #$0000
     STA $orbitAngle, X
+}
 
-  code_0597A8:
+code_0597A8 {
     COP [StageSpriteFrame] ( #14 )
     COP [AnimOnce]
     COP [PrintDialogString] ( &dialogstring_059F2E )
@@ -183,8 +184,9 @@ code_059805 {
     LDA $currentHp, X
     CMP #$00FF
     BNE loc_059893
+}
 
-  code_05986E:
+code_05986E {
     COP [SpawnAfterFlags] ( @code_059935, #$1800 )
     LDA $0012, Y
     ORA #$1000

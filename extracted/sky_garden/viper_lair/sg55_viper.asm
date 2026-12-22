@@ -157,10 +157,8 @@ sg55_viper [
     STA $cameraBoundsY
     COP [LoopEnd]
     COP [SpawnBeforeFlags] ( @sg55_viper_arena, #$2800 )
-} >
-]
 
-code_0AD1D5 {
+  code_0AD1D5:
     COP [SpawnAfter] ( @code_0AD27E )
     LDA #$FFD0
     STA $0018, Y
@@ -210,7 +208,8 @@ code_0AD1D5 {
     COP [AnimLoop]
     COP [SetSavedPtr] ( &code_0AD265 )
     COP [BranchOnPlayerX] ( #$0020, &code_0AD65F, &code_0AD63D, &code_0AD686 )
-}
+} >
+]
 
 code_0AD265 {
     STZ $24
@@ -942,9 +941,8 @@ code_0AD7DA {
     STA $24
     STZ $08
     BRA loc_0AD7FF
-}
 
-code_0AD818 {
+  code_0AD818:
     COP [Die]
 
   code_0AD81A:

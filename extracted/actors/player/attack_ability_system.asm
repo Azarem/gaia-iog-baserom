@@ -121,8 +121,9 @@ AttackSystemEntry {
     BIT #$0008            ; Bit 3 ($0008) = combat lock (set at spawn by non-combat scenes, toggled by cutscenes) — not a death flag
     BEQ code_02B7BD
     COP [Die]             ; Combat lock (playerFlags $0008, set at spawn by non-combat scenes): this companion removes itself; it is not a player-death check
+}
 
-  code_02B7BD:
+code_02B7BD {
     LDA #$0001            ; Clear the attack-request bit ($0001) once on entry to this idle label; the re-entry point below is after this write, so it is not repeated every frame
     TRB $playerFlags
     COP [SetEntryHere]    ; COP re-entry point — companion actor resumes here each frame to poll for attacks
@@ -1481,8 +1482,9 @@ GuidedProjectileActor {
     SBC $playerYPos       ; Compute initial Y offset = projectile Y − player Y → $7F100E,X
     STA $7F100E, X
     COP [SetMetasprite] ( @spriteset_pickups_effects ) ; Set metasprite to table_0EE000 — Spin Dash projectile graphics
+}
 
-  code_02C24E:
+code_02C24E {
     COP [BranchIfPressed] ( #$0100, &ProjectileMoveRight ) ; D-pad direction dispatch: right=$0100, left=$0200, up=$0800, down=$0400
     COP [BranchIfPressed] ( #$0200, &ProjectileMoveLeft )
     COP [BranchIfPressed] ( #$0800, &ProjectileMoveUp )

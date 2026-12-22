@@ -725,9 +725,8 @@ UseItem_LolaMelody {
   loc_038C0E:
     LDA #$CFFC
     TSB $joypadMaskStd
-}
 
-code_038C14 {
+  code_038C14:
     LDA $0012, Y          ; Same actor config as UseItem_FluteConfigureController: display-filtered, track $18, melody index 1 (Lola)
     ORA #$1000
     STA $0012, Y
@@ -742,9 +741,8 @@ code_038C14 {
 code_038C2B {
     COP [PrintDialogString] ( &dialogstring_038CDB )
     RTS 
-}
 
-code_038C30 {
+  code_038C30:
     COP [PrintDialogString] ( &dialogstring_038F82 )
     RTS 
 }
@@ -1042,8 +1040,9 @@ UseItem_SeasidePalaceKey {
     CMP #$005A
     BNE code_039158
     COP [BranchIfPlayerInAbsTiles] ( #08, #07, #0A, #08, &code_03915D )
+}
 
-  code_039158:
+code_039158 {
     COP [PrintDialogString] ( &dialogstring_0391A4 )
     RTS 
 }
@@ -1406,8 +1405,9 @@ UseItem_GorgonFlower {
     COP [BranchIfPlayerInAbsTiles] ( #06, #06, #07, #08, &code_0399F2 )
     COP [BranchIfPlayerInAbsTiles] ( #08, #06, #09, #08, &code_039A01 )
     COP [BranchIfPlayerInAbsTiles] ( #0A, #06, #0B, #08, &code_039A10 )
+}
 
-  code_0399ED:
+code_0399ED {
     COP [PrintDialogString] ( &dialogstring_039A35 )
     RTS 
 }

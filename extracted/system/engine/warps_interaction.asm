@@ -507,9 +507,8 @@ ChestOpeningActor {
 
   loc_02A888:
     COP [WaitByte] ( #0B ) ; WaitByte #0B = 12 ticks, then fall into the cleanup
-}
 
-code_02A88B {
+  code_02A88B:
     LDA #$0080            ; Leave display-filter mode (clear displayModeFlags bit 7) and die
     TRB $displayModeFlags
     COP [Die]

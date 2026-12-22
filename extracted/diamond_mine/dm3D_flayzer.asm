@@ -461,9 +461,8 @@ code_0AAE41 {
     COP [SpawnAfterOffsetMarked] ( @code_0AAFE9, #1B, #D8, #$0300 )
     COP [StageSpriteFrame] ( #95 )
     COP [AnimOnce]
-}
 
-code_0AAE8E {
+  code_0AAE8E:
     COP [WaitByte] ( #4F )
     LDA #$0010
     TRB $12

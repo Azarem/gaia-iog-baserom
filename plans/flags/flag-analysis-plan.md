@@ -434,41 +434,47 @@ If you want results early: FL10, FL20, FL21, FL00 first (they answer scene `$0A`
 
 Update this table as iterations finish (one row each; date, agent/model, counts, result file, apply pass done?).
 
+FL counts are the grades inside the fragment as authored; FR counts are the runtime verdict rows (VR = VERIFIED-RUNTIME, INC = INCONCLUSIVE). Final registry after the apply: VERIFIED-RUNTIME 178, VERIFIED-STATIC 603, INFERRED 130, UNKNOWN 1, no grade 4. "Applied" names the APPLY step of 2026-11-11 (`results/apply/APPLY_20261111.md`).
+
 | ID | Status | Date | Result file | Counts (VS / INF / UNK / CONTR) | Applied |
 |----|--------|------|-------------|--------------------------------|---------|
-| FL00 | TODO | | | | |
-| FL01 | TODO | | | | |
-| FL10 | TODO | | | | |
-| FL11 | TODO | | | | |
-| FL12 | TODO | | | | |
-| FL13 | TODO | | | | |
-| FL14 | TODO | | | | |
-| FL15 | TODO | | | | |
-| FL20 | TODO | | | | |
-| FL21 | TODO | | | | |
-| FL22 | TODO | | | | |
-| FL23 | TODO | | | | |
-| FL24 | TODO | | | | |
-| FL25 | TODO | | | | |
-| FL26 | TODO | | | | |
-| FL27 | TODO | | | | |
-| FL28 | TODO | | | | |
-| FL29 | TODO | | | | |
-| FL30 | TODO | | | | |
-| FL31 | TODO | | | | |
-| FL32 | TODO | | | | |
-| FL40 | TODO | | | | |
-| FL41 | TODO | | | | |
-| FR00 | TODO | | | | |
-| FR10 | TODO | | | | |
-| FR20 | TODO | | | | |
-| FR21 | TODO | | | | |
-| FR22 | TODO | | | | |
-| FR23 | TODO | | | | |
-| FR24 | TODO | | | | |
-| FR30 | TODO | | | | |
-| FR40 | TODO | | | | |
-| FR50 | TODO | | | | |
+| FL00 | DONE | (tool) | `src/flags.ts`, `results/registry/_sample_FL00.json` | n/a (schema and tool) | yes (tool in use for S3-S8) |
+| FL01 | DONE | 2026-10-31 | `results/FL01_20261031.md` | n/a (1693 sites, 57 helper calls, 18 gates) | yes: S10 (compare, dry-run); S8 export joins 1826 sites |
+| FL10 | DONE | 2026-10-31 | `results/FL10_20261031.md` | 0 records, 10 proposals | yes: S3, S5 |
+| FL11 | DONE | 2026-10-31 | `results/FL11_20261031.md` | 90 / 4 / 0 / 0 | yes: S3, S5 |
+| FL12 | DONE | 2026-10-31 | `results/FL12_20261031.md` | 62 / 0 / 0 / 0 | yes: S3, S5 |
+| FL13 | DONE | 2026-10-31 | `results/FL13_20261031.md` | 80 / 7 / 0 / 0 | yes: S3, S5 |
+| FL14 | DONE | 2026-10-31 | `results/FL14_20261031.md` | 73 / 119 / 0 / 0 | yes: S3; S5 no-op (text already applied by FL10) |
+| FL15 | DONE | 2026-10-31 | `results/FL15_20261031.md` | 13 / 0 / 0 / 0 | yes: S3, S5 |
+| FL20 | DONE | 2026-11-03 | `results/FL20_20261103.md` | 46 / 3 / 1 / 0 | yes: S3, S5 |
+| FL21 | DONE | 2026-11-03 | `results/FL21_20261103.md` | 25 / 1 / 1 / 0 (+1 row without grade) | yes: S3, S5 |
+| FL22 | DONE | 2026-11-03 | `results/FL22_20261103.md` | 39 / 1 / 0 / 0 (+1 row without grade) | yes: S3, S5 |
+| FL23 | DONE | 2026-11-03 | `results/FL23_20261103.md` | 34 / 1 / 0 / 0 (+3 rows without grade) | yes: S3, S5 |
+| FL24 | DONE | 2026-11-03 | `results/FL24_20261103.md` | 28 / 3 / 0 / 0 (+2 rows without grade) | yes: S3, S5 |
+| FL25 | DONE | 2026-11-04 | `results/FL25_20261104.md` | 40 / 0 / 0 / 0 | yes: S3, S5 |
+| FL26 | DONE | 2026-11-04 | `results/FL26_20261104.md` | 40 / 2 / 0 / 0 | yes: S3, S5 |
+| FL27 | DONE | 2026-11-04 | `results/FL27_20261104.md` | 41 / 2 / 0 / 0 | yes: S3, S5 |
+| FL28 | DONE | 2026-11-04 | `results/FL28_20261104.md` | 23 / 1 / 0 / 0 | yes: S3, S5 |
+| FL29 | DONE | 2026-11-04 | `results/FL29_20261104.md` | 48 / 5 / 0 / 0 | yes: S3, S5 |
+| FL30 | DONE | 2026-11-04 | `results/FL30_20261104.md` | 18 / 0 / 0 / 0 (+9 rows without grade) | yes: S3, S5, S6 (4 renames) |
+| FL31 | DONE | 2026-11-04 | `results/FL31_20261104.md` | 46 / 13 / 0 / 0 (+ FL31b: 4 rows without grade) | yes: S3, S5 |
+| FL32 | DONE | 2026-11-04 | `results/FL32_20261104.md` | 660 patch rows (no grade in the fragment); 228 scene entries, 19 presets | yes: S3, S4 |
+| FL40 | DONE | 2026-11-04 | `results/FL40_20261104.md` | 0 records, 1 proposal (record wins) | yes: S3, S5 |
+| FL41 | DONE | 2026-11-04 | `results/FL41_20261104.md` | 11 patch rows (no grade in the fragment), 4 proposals | yes: S3 |
+| FR00 | DONE | 2026-11-04 | `plans/extracted-audit/mesen2-results/FR00_20261104.md` | VR 5 / CONTR 0 / INC 3 (8 rows) | yes: S3 |
+| FR10 | DONE | 2026-11-04 | `.../FR10_20261104.md` | VR 46 / CONTR 1 / INC 3 (50 rows) | yes: S3 |
+| FR20 | DONE | 2026-11-05 | `.../FR20_20261105.md` | VR 15 / CONTR 1 / INC 8 (24 rows) | yes: S3; S5 no-op (live notes carry the text) |
+| FR21 | DONE | 2026-11-05 | `.../FR21_20261105.md` | VR 24 / CONTR 1 / INC 1 (26 rows) | yes: S3 (2 proposals promoted); S5 no-op |
+| FR22 | DONE | 2026-11-05 | `.../FR22_20261105.md` | VR 21 / CONTR 0 / INC 4 (25 rows) | yes: S3 (1 proposal promoted) |
+| FR23 | DONE | 2026-11-05 | `.../FR23_20261105.md` | VR 21 / CONTR 2 / INC 2 (25 rows) | yes: S3; S5 no-op |
+| FR24 | DONE | 2026-11-05 | `.../FR24_20261105.md` | VR 28 / CONTR 0 / INC 1 (29 rows) | yes: S3; S5 no-op |
+| FR30 | DONE | 2026-11-05 | `.../FR30_20261105.md` | VR 43 / CONTR 0 / INC 4 (47 rows) | yes: S3 (1 proposal promoted) |
+| FR40 | DONE | 2026-11-06 | `.../FR40_20261106.md` | VR 31 / CONTR 2 / INC 12 (45 rows) | yes: S3, S4 (215 scene entries) |
+| FR50 | DONE | 2026-11-06 | `.../FR50_20261106.md` | VR 25 / CONTR 6 / INC 1 (32 preset rows) | yes: S4 (19 presets: 13 VR, 6 INFERRED) |
+
+### 2026-11-12 - CO-09 re-verification (closeout plan, no data change)
+
+Report: `results/CO09_flag_apply.md`. Re-ran the apply procedure against the live tree after the CO-08 sweeps: `flags --check` OK (687 indices, 916 meanings, 228 scene entries, 19 presets, 7 warnings); the 31 applied fragments dry-run as already applied (patch rows `=unchanged x0`, record rows rejected only as "already has a record / meaning"); `flags -- export`, `flags -- docs` and `export -- scenes` regenerate identical files; 195 of 195 non-FR40 runtime verdict rows map to a VERIFIED-RUNTIME meaning (flag 1328 has no record by design). Flag notes: 0 entries of the FL specs still apply; 32 notes differ from the specs only by the later wait notation (ticks plus operand) and 1 note (`ec0E_statue`) is contradicted by later work, so no `MS06_flags_notes.json` exists. Gate unchanged (plain = tagged = 222966885 / -1957565687 / 3062179, the gate accepted at IT-33). Open: preset 1 note (fix drafted in `results/apply/presets/02_CO09_preset1_note.json`, waiting for the user's OK), QA items F4 and F6, evidence pointers F1 and F2.
 
 ---
 

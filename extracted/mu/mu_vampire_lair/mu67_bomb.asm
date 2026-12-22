@@ -165,9 +165,8 @@ code_06A69E {
 
 code_06A6F5 {
     COP [Die]
-}
 
-code_06A6F7 {
+  code_06A6F7:
     LDA $enemiesRemaining
     BEQ loc_06A712
     COP [WriteApuIo0] ( #7F )

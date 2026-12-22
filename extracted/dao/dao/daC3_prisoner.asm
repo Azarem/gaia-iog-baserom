@@ -13,11 +13,12 @@ daC3_prisoner [
 
   code_08AC52:
     COP [SetInteractHandler] ( &code_08AC8D )
-
-  code_08AC56:
-    COP [BranchOnPlayerX] ( #$0008, &code_08AC67, &code_08AC60, &code_08AC7A )
 } >
 ]
+
+code_08AC56 {
+    COP [BranchOnPlayerX] ( #$0008, &code_08AC67, &code_08AC60, &code_08AC7A )
+}
 
 code_08AC60 {
     COP [StageSpriteFrame] ( #0A )

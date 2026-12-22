@@ -512,9 +512,8 @@ code_0B96B1 {
   loc_0B97CC:
     PLX 
     COP [SetEntryHereAndYield]
-}
 
-code_0B97CF {
+  code_0B97CF:
     LDY $24
     LDA #$&code_0B95D0
     JSR $&code_0B97F8

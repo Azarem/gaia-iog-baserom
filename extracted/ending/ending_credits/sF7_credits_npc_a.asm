@@ -17,97 +17,115 @@ sF7_actor_09E26C [
   code_09E26F:
     COP [SpawnBefore] ( @e_actor_09E14B )
     COP [SetMetasprite] ( $7E6000 )
-
-  code_09E279:
-    COP [SetEntryHere]
-    RTL 
 } >
 ]
+
+code_09E279 {
+    COP [SetEntryHere]
+    RTL 
+}
 
 code_09E27C {
     COP [StageSpriteFrame] ( #00 )
     COP [AnimOnce]
     BRA code_09E27C
+}
 
-  code_09E283:
+code_09E283 {
     COP [StageSpriteFrame] ( #01 )
     COP [AnimOnce]
     BRA code_09E283
+}
 
-  code_09E28A:
+code_09E28A {
     COP [StageSpriteFrame] ( #02 )
     COP [AnimOnce]
     BRA code_09E28A
+}
 
-  code_09E291:
+code_09E291 {
     LDA #$0031
     JSL $@CreditPositionLookup
+}
 
-  code_09E297:
+code_09E297 {
     COP [StageSpriteMoveX] ( #03, #01 )
     COP [AnimOnce]
     BRA code_09E297
+}
 
-  code_09E29F:
+code_09E29F {
     COP [StageSpriteMoveX] ( #03, #02 )
     COP [AnimOnce]
     BRA code_09E29F
+}
 
-  code_09E2A7:
+code_09E2A7 {
     COP [StageSpriteFrame] ( #03 )
     COP [AnimOnce]
     BRA code_09E2A7
+}
 
-  code_09E2AE:
+code_09E2AE {
     COP [StageSpriteMoveX] ( #04, #12 )
     COP [AnimOnce]
     BRA code_09E2AE
+}
 
-  code_09E2B6:
+code_09E2B6 {
     COP [StageSpriteMoveY] ( #04, #01 )
     COP [AnimOnce]
     BRA code_09E2B6
+}
 
-  code_09E2BE:
+code_09E2BE {
     COP [StageSpriteFrame] ( #05 )
     COP [AnimOnce]
     BRA code_09E2BE
+}
 
-  code_09E2C5:
+code_09E2C5 {
     COP [StageSpriteMoveY] ( #05, #02 )
     COP [AnimOnce]
     BRA code_09E2C5
+}
 
-  code_09E2CD:
+code_09E2CD {
     COP [StageSpriteFrame] ( #06 )
     COP [AnimOnce]
     BRA code_09E2CD
+}
 
-  code_09E2D4:
+code_09E2D4 {
     COP [StageSpriteMoveX] ( #07, #11 )
     COP [AnimOnce]
     BRA code_09E2D4
+}
 
-  code_09E2DC:
+code_09E2DC {
     LDA #$0031
     JSL $@CreditPositionLookup
+}
 
-  code_09E2E2:
+code_09E2E2 {
     COP [StageSpriteMoveX] ( #07, #01 )
     COP [AnimOnce]
     BRA code_09E2E2
+}
 
-  code_09E2EA:
+code_09E2EA {
     COP [StageSpriteFrame] ( #08 )
     COP [AnimOnce]
     BRA code_09E2EA
+}
 
-  code_09E2F1:
+code_09E2F1 {
     COP [StageSpriteMoveX] ( #08, #11 )
     COP [AnimOnce]
     BRA code_09E2F1
+}
 
-  code_09E2F9:
+code_09E2F9 {
     LDA #$0035
     JSL $@CreditPositionLookup
 
@@ -115,13 +133,15 @@ code_09E27C {
     COP [StageSpriteMoveX] ( #08, #02 )
     COP [AnimOnce]
     BRA loc_09E2FF
+}
 
-  code_09E307:
+code_09E307 {
     COP [StageSpriteFrame] ( #09 )
     COP [AnimOnce]
     BRA code_09E307
+}
 
-  code_09E30E:
+code_09E30E {
     COP [StageSpriteFrame] ( #11 )
     COP [AnimOnce]
 

@@ -14,8 +14,10 @@ ir1B_slugger [
 
   code_0A8DBA:
     COP [WaitWhileOffscreen] ( #10 )
+} >
+]
 
-  code_0A8DBD:
+code_0A8DBD {
     COP [SetEntryHereAndYield]
 
   code_0A8DBF:
@@ -38,8 +40,9 @@ ir1B_slugger [
     CMP #$0006
     BNE code_0A8DE1
     JMP $&code_0A8E3A
+}
 
-  code_0A8DE1:
+code_0A8DE1 {
     COP [RngByte]
     AND #$0003
     DEC 
@@ -80,10 +83,8 @@ ir1B_slugger [
     COP [AnimLoop]
     COP [LoopEnd]
     JMP $&code_0A8DBF
-} >
-]
 
-code_0A8E3A {
+  code_0A8E3A:
     COP [BranchIfSolidWest] ( &code_0A8DE1 )
     COP [StageSpriteLoop] ( #16, #04 )
     COP [AnimLoop]
@@ -99,9 +100,8 @@ code_0A8E50 {
     COP [StageSpriteLoop] ( #10, #10 )
     COP [AnimLoop]
     JMP $&code_0A8DBD
-}
 
-code_0A8E59 {
+  code_0A8E59:
     COP [BranchIfSolidEast] ( &code_0A8DE1 )
     COP [StageSpriteLoop] ( #96, #04 )
     COP [AnimLoop]
@@ -117,9 +117,8 @@ code_0A8E6F {
     COP [StageSpriteLoop] ( #90, #10 )
     COP [AnimLoop]
     JMP $&code_0A8DBD
-}
 
-code_0A8E78 {
+  code_0A8E78:
     COP [BranchIfSolidNorth] ( &code_0A8DE1 )
     COP [StageSpriteLoop] ( #15, #04 )
     COP [AnimLoop]
@@ -135,9 +134,8 @@ code_0A8E8E {
     COP [StageSpriteLoop] ( #0F, #10 )
     COP [AnimLoop]
     JMP $&code_0A8DBD
-}
 
-code_0A8E97 {
+  code_0A8E97:
     COP [BranchIfSolidSouth] ( &code_0A8DE1 )
     COP [StageSpriteLoop] ( #14, #04 )
     COP [AnimLoop]

@@ -77,9 +77,8 @@ code_0AA700 {
     PLX 
     AND #$00FF
     JSL $@flag_helpers.SetFlagRaw
-}
 
-code_0AA72D {
+  code_0AA72D:
     COP [Die]
 }
 

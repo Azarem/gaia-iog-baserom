@@ -301,9 +301,8 @@ code_0B99C6 {
     AND #$FDFF
     STA $0012, Y
     COP [Die]
-}
 
-code_0B9A9D {
+  code_0B9A9D:
     LDY $24
     LDA $0014, Y
     STA $animScratch, X

@@ -53,10 +53,8 @@ sc01_seagull [
     COP [AnimLoop]
     COP [LoopEnd]
     JMP $&code_048011
-} >
-]
 
-code_048069 {
+  code_048069:
     LDA #$FFE0
     STA $14
     COP [SetEntryHereAndYield]
@@ -75,7 +73,8 @@ code_048069 {
     COP [AnimLoop]
     COP [LoopEnd]
     JMP $&code_048011
-}
+} >
+]
 
 code_0480A4 {
     COP [PlaySoundCh1] ( #18 )

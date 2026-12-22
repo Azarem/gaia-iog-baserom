@@ -166,8 +166,7 @@ code_0A995D {
     LDA $chatPtr, X
     INC 
     STA $chatPtr, X
-}
 
-code_0A99C2 {
+  code_0A99C2:
     RTL 
 }

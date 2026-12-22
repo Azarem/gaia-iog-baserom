@@ -48,8 +48,10 @@ eu91_shop_queue [
     STA $20
     COP [MarkSolidHere]
     BRA loc_07D2F9
+} >
+]
 
-  code_07D28E:
+code_07D28E {
     COP [SetTilePos] ( #2C, #40 )
     COP [WaitByte] ( #07 )
     LDA #$2000
@@ -66,8 +68,9 @@ eu91_shop_queue [
     CMP #$0420
     BEQ loc_07D2EB
     BRA loc_07D2B1
+}
 
-  code_07D2AF:
+code_07D2AF {
     COP [SetEntryHereAndYield]
 
   loc_07D2B1:
@@ -110,8 +113,9 @@ eu91_shop_queue [
     CMP #$0228
     BEQ loc_07D33E
     BRA loc_07D304
+}
 
-  code_07D302:
+code_07D302 {
     COP [SetEntryHereAndYield]
 
   loc_07D304:
@@ -145,8 +149,9 @@ eu91_shop_queue [
     CMP #$0400
     BEQ loc_07D390
     BRA loc_07D349
+}
 
-  code_07D347:
+code_07D347 {
     COP [SetEntryHereAndYield]
 
   loc_07D349:
@@ -186,8 +191,7 @@ eu91_shop_queue [
     LDA #$2000
     TSB $10
     COP [JumpNextFrame] ( @code_07D28E )
-} >
-]
+}
 
 code_07D39A {
     LDA $24

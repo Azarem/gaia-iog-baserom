@@ -14,8 +14,10 @@ ir1D_scuttlebug [
   code_0A8EB9:
     COP [SetSpritePalette] ( #0A )
     COP [WaitWhileOffscreen] ( #10 )
+} >
+]
 
-  code_0A8EBF:
+code_0A8EBF {
     COP [SetEntryHereAndYield]
 
   code_0A8EC1:
@@ -38,8 +40,9 @@ ir1D_scuttlebug [
     CMP #$0006
     BNE code_0A8EE3
     JMP $&code_0A8F38
+}
 
-  code_0A8EE3:
+code_0A8EE3 {
     COP [RngByte]
     AND #$0003
     DEC 
@@ -80,10 +83,8 @@ ir1D_scuttlebug [
     COP [AnimOnce]
     COP [LoopEnd]
     JMP $&code_0A8EC1
-} >
-]
 
-code_0A8F38 {
+  code_0A8F38:
     COP [BranchIfSolidWest] ( &code_0A8EE3 )
     COP [StageSpriteLoop] ( #16, #04 )
     COP [AnimLoop]
@@ -112,9 +113,8 @@ code_0A8F5C {
     COP [StageSpriteLoop] ( #10, #20 )
     COP [AnimLoop]
     JMP $&code_0A8EBF
-}
 
-code_0A8F74 {
+  code_0A8F74:
     COP [BranchIfSolidEast] ( &code_0A8EE3 )
     COP [StageSpriteLoop] ( #96, #04 )
     COP [AnimLoop]
@@ -143,9 +143,8 @@ code_0A8F98 {
     COP [StageSpriteLoop] ( #90, #20 )
     COP [AnimLoop]
     JMP $&code_0A8EBF
-}
 
-code_0A8FB0 {
+  code_0A8FB0:
     COP [BranchIfSolidNorth] ( &code_0A8EE3 )
     COP [StageSpriteLoop] ( #15, #04 )
     COP [AnimLoop]
@@ -174,9 +173,8 @@ code_0A8FD4 {
     COP [StageSpriteLoop] ( #0F, #20 )
     COP [AnimLoop]
     JMP $&code_0A8EBF
-}
 
-code_0A8FEB {
+  code_0A8FEB:
     COP [BranchIfSolidSouth] ( &code_0A8EE3 )
     COP [StageSpriteLoop] ( #14, #04 )
     COP [AnimLoop]

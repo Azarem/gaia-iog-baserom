@@ -167,9 +167,8 @@ code_06D9DE {
     COP [PrintDialogString] ( &dialogstring_06DAA0 )
     DEC $0AA6
     BRA code_06DA0C
-}
 
-code_06DA0C {
+  code_06DA0C:
     LDA #$CFFC
     TRB $joypadMaskStd
     COP [Die]

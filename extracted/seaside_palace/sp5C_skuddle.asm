@@ -230,9 +230,8 @@ code_0AE805 {
     COP [SetEntryHere]
     COP [AnimOnce]
     COP [RestoreSavedPtr]
-}
 
-code_0AE857 {
+  code_0AE857:
     COP [SpawnAfter] ( @code_0AE8C2 )
     LDA #$0100
     TSB $10
@@ -247,9 +246,8 @@ code_0AE857 {
     COP [SetEntryHere]
     COP [AnimOnce]
     COP [RestoreSavedPtr]
-}
 
-code_0AE87D {
+  code_0AE87D:
     COP [SpawnAfter] ( @code_0AE8D6 )
     LDA #$0100
     TSB $10

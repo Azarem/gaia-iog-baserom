@@ -78,9 +78,8 @@ code_08C73D {
     COP [ClearPriorityMax]
     COP [StageSpriteMoveY] ( #1B, #35 )
     COP [AnimOnce]
-}
 
-code_08C76E {
+  code_08C76E:
     LDA #$3000
     TRB $10
     LDA #$0300

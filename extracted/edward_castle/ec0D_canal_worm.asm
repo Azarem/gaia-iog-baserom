@@ -93,9 +93,8 @@ code_0A809B {
   code_0A80BE:
     COP [StageSpriteFrame] ( #AA )
     COP [AnimOnce]
-}
 
-code_0A80C3 {
+  code_0A80C3:
     COP [StageSpriteLoop] ( #2B, #04 )
     COP [AnimLoop]
     COP [StageSpriteFrame] ( #35 )

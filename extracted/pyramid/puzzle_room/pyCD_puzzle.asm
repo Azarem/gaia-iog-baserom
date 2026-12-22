@@ -147,9 +147,8 @@ code_08CC09 {
     LDA #$EFFC
     TRB $joypadMaskStd
     JMP $&code_08CBC2
-}
 
-code_08CCB7 {
+  code_08CCB7:
     COP [PrintDialogString] ( &dialogstring_08CD37 )
     LDA #$EFFC
     TRB $joypadMaskStd

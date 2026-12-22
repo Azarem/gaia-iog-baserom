@@ -325,9 +325,8 @@ code_09AD11 {
     COP [AnimOnce]
     STZ $26
     JMP $&code_09ACA2
-}
 
-code_09AD38 {
+  code_09AD38:
     COP [StageSpriteFrame] ( #1E )
     COP [AnimOnce]
     BRA code_09AD38
@@ -451,8 +450,9 @@ code_09AE52 {
     BEQ code_09AE76
     JSR $&code_09B255
     RTL 
+}
 
-  code_09AE76:
+code_09AE76 {
     COP [SetSavedPtr] ( &code_09AE76 )
     COP [DirToPlayer]
     PHX 
@@ -776,9 +776,8 @@ code_09B121 {
 
   loc_09B132:
     COP [ReloadMoveChains]
-}
 
-code_09B134 {
+  code_09B134:
     COP [SetEntryHere]
     COP [AnimOnce]
     LDA $10
@@ -804,8 +803,9 @@ code_09B147 {
     BEQ code_09B16B
     JSR $&code_09B255
     RTL 
+}
 
-  code_09B16B:
+code_09B16B {
     COP [SetSavedPtr] ( &code_09B16B )
     LDA $0410
     LSR 

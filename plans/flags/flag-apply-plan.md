@@ -222,7 +222,7 @@ QUALITY CHECK of the applied flag registry. Paste the common block first. You di
 
 | Fragment | Alone | Chain | After mechanical repair | Cause |
 |----------|-------|-------|-------------------------|-------|
-| FL10, FL11, FL12, FL13, FL14, FL15 | OK | OK | OK | |
+| FL10-FL15 | OK | OK | OK | |
 | FL20 | 12 rejected (43 errors) | 15 rejected | 6 rejected | refs `"$0016 set"`, `"$0002"`; duplicate scope scene `$06` actors in one fragment; `$017C-$017E` already have FL11 records (needs `expectOld`) |
 | FL21, FL22, FL23, FL24 | OK | OK | OK | |
 | FL25 | OK | 3 rejected | 3 rejected | scene `$64` row of FL22 at index 15 needs `expectOld`; proposals `$0146`, `$0147` already records |
@@ -327,19 +327,19 @@ Update as steps finish (agents append a line per step; dates in 2026).
 - [ ] PREP P6 names spec rebased
 - [ ] PREP P7 docs edit list
 - [ ] PREP P8 manifest and report; review "go"
-- [ ] APPLY S0 preflight
-- [ ] APPLY S1 GATE-0
-- [ ] APPLY S2 backups
-- [ ] APPLY S3 registry (rehearsal + real)
-- [ ] APPLY S4 scene entry and presets
-- [ ] APPLY S5 notes
-- [ ] APPLY S6 names
-- [ ] APPLY S7 rebuild gate
-- [ ] APPLY S8 exports and generated docs
-- [ ] APPLY S9 docs edits
-- [ ] APPLY S10 inventory regenerate
-- [ ] APPLY S11 verification matrix
-- [ ] APPLY S12 logs and report
+- [x] APPLY S0 preflight
+- [x] APPLY S1 GATE-0
+- [x] APPLY S2 backups
+- [x] APPLY S3 registry (rehearsal + real)
+- [x] APPLY S4 scene entry and presets
+- [x] APPLY S5 notes
+- [x] APPLY S6 names
+- [x] APPLY S7 rebuild gate
+- [x] APPLY S8 exports and generated docs
+- [x] APPLY S9 docs edits
+- [x] APPLY S10 inventory regenerate (dry-run and compare only; not applied, the manifest has no apply)
+- [x] APPLY S11 verification matrix
+- [x] APPLY S12 logs and report
 - [ ] Commits (section 8)
 - [ ] QA (optional)
 - [ ] `gaia-knowledge` `npm run ingest:all`
@@ -355,3 +355,16 @@ Update as steps finish (agents append a line per step; dates in 2026).
 | Date | Step | Result |
 |------|------|--------|
 | 2026-11-11 | Sanity check | 15 findings (2 blockers, 4 high); see section 1.3 |
+| 2026-11-11 | APPLY S0 | HEAD `ccb68d1`; 0 staged; `flags --check` OK (scene 10 warning); `extracted/` tagged. User decisions: B1 resolved (stale `pr_thinkers` removed by hand from `notes/blockNotes/bank17.json`, accepted as baseline); PREP report treated as complete |
+| 2026-11-11 | APPLY S1 GATE-0 | tagged = plain: checksum 222965960, crc -34152415, totalSize 3062205, sha1 90a04067dd5b5284bd9e152ad222df0e65d08979 (ROM SHA-1 equal). Differs from ACTION_PLAN 6.2 (223006080 / 2083230829 / 3062204); user confirmed it as the new baseline |
+| 2026-11-11 | APPLY S2 backups | `plans/flags/results/apply/backup_20261111-0918/` (db-us/flags.json, scene-flags.json, names/ 19 files, notes/ 54 files, artifacts/ 8 files; `db-us/flag-presets.json` did not exist yet) |
+| 2026-11-11 | APPLY S3 registry | (a) rehearsal repeat: 31 fragments, 0 rejected, every count equal to the manifest. (b) real run: each fragment dry-run line = manifest, then apply, `--check` OK after each; 31 applied, 0 rejected; end 687 indices / 916 meanings, 0 proposals consumed beyond the manifest (S3.12 2, S3.16 1, S3.17 2, S3.18 138, S3.26 7, S3.27 5, S3.30 3); 6 warnings = the manifest's 6 name-prefix ones (scene 10 warning gone) |
+| 2026-11-11 | APPLY S4 scene entry and presets | scene-flags 01: dry-run = apply = +227 added ~1 changed x0; 02: ~215 changed x0; presets 01: +19 x0; `--check --strict` 0 errors, 7 warnings (the manifest's list); 228 entries free 142 / cutscene 86, grades VR 216 / INFERRED 12, 43 with flags; presets VR 13 / INFERRED 6 |
+| 2026-11-11 | APPLY S5 notes | 18 specs (S5.01-S5.18; the 5 no-op specs FL14, FR20, FR21, FR23, FR24 not run, per manifest): each dry-run equal to the manifest on notes files, asm files listed, block/part/comment new/updated/removed, 0 rejected, then applied with merge verify OK. Totals over the 18: block notes 202 updated (0 new, 0 removed), part notes 20 updated, inline comments 20 updated + 1 new (FL12); per-spec lines in `_apply_logs/notes/`. S5.99 `npm run merge -- --check`: the command does not exist (usage text, exit 1); user decision: skip and record, not substituted |
+| 2026-11-11 | APPLY S6 names | dry-run = manifest (+0, ~4 renamed, 2 files, 4 refs in `docs/code/bank02/player-character.md`); applied. `names --check` first failed with 11 line-ending findings (banks 01 03 04 05 06 07 09 0C 0F 16 17: CRLF working copies, autocrlf, none touched here). User decision: make the tool accept both: `src/names-merge.ts` `checkNames` accepts pure LF or pure CRLF and `applyNames` keeps a bank file's existing ending; documented in `gaia-core/docs/notes-and-comments.md` "Validating the split". After it: `names --check` OK (3514 names); re-applying the spec = =4 unchanged |
+| 2026-11-11 | APPLY S7 rebuild gate | `extract:lt` + `rebuild` (tagged) and `extract` + `rebuild` (plain): both checksum 222965960, crc -34152415, totalSize 3062205, SHA-1 90a04067dd5b5284bd9e152ad222df0e65d08979 = GATE-0 |
+| 2026-11-11 | APPLY S8 exports and docs | `flags -- export`: 687 indices / 916 meanings, 19 presets, 1826 sites joined; `export -- scenes`: 228 scenes (43 with required flags); `flags -- docs`: 25 area pages + README |
+| 2026-11-11 | APPLY S9 docs | 43 entries: replay before 43 ok / 0 problems; 43 StrReplace edits one at a time; replay after 43 already applied / 0 problems. Plus the 4 references rewritten by `names` in S6 |
+| 2026-11-11 | APPLY S10 inventory | `flags -- inventory --dry-run --compare=plans/flags/inventory.json`: first run crashed (`old.indices is not iterable`: the file is the current format, the compare read only the legacy one); user decision: fix the compare; `src/flag-inventory.ts` now detects both formats and `docs/flags/_intro.md` says so. After: 1693 sites / 57 helper calls / 18 gates, 0 lost, 0 gained, 1719/1719 offsets equal, 17/17 traces identical, 655 line shifts in 152 files. Not applied (the manifest has no apply for it) |
+| 2026-11-11 | APPLY S11 verification | V1-V14 filled in `results/apply/APPLY_20261111.md` section 3: all pass; V7 `merge --check` not run (user decision). `flags --check --strict` 0 errors / 7 warnings; `names --check` OK (3514 names); gate equal. Scope: only the permitted folders plus `src/names-merge.ts`, `src/flag-inventory.ts` and `gaia-core/docs/notes-and-comments.md` (authorized). Open: preset 1 note wording, 3 duplicate block-note keys, `ec0A_prison_guard` line 184 |
+| 2026-11-11 | APPLY S12 logs and report | `plans/flags/results/apply/APPLY_20261111.md`; section 12 of `flag-analysis-plan.md` filled (32 rows); no commit made |

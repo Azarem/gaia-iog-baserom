@@ -1,5 +1,37 @@
 # Mesen2 investigation plan for the outstanding audit questions
 
+## Corrections (2026-11-12, close-out step CO-14)
+
+Added at the close of the series. Everything below this block is the plan as written; where it disagrees with this block, this block wins. Three corrections, each with the result file that shows it (evidence tags as in section 3). Report: `mesen2-results/CO14_plans.md`.
+
+**C-1. Button vocabulary (CL-06).** In this build the physical-to-logical map (Type 1 default, the one after a new game) is: physical A feeds logical `$8080` = interact `$8000` + attack `$0080`; physical B feeds `$4008` = cancel `$4000` + item use `$0008`; physical Y feeds `$0040`; physical X feeds `$0004`. On the original ROM (Type 1 map) A gives `$8000`, B gives `$4000` (cancel and item use), Y `$0040`; physical B gives `$8000` only in the identity map (title, diary, Type 2), where physical Y is the item button. The raw pad word is unchanged: B `$8000`, Y `$4000`, Start `$1000`, Select `$2000`. VERIFIED-RUNTIME: `V1_20261110.md:300` (CL-06 row), `P1_20261109.md:124-127`, `:129`; closure rows `closures.md:162` and `:199`.
+
+Three texts below carry the wrong bit (the interact bit is `$8000`; `$0080` is attack, fed by A as well) and are replaced by this correction:
+
+| Where (text to search for) | Reads | Correct reading |
+|----------------------------|-------|-----------------|
+| Section 3, row **Buttons** | "the interact bit `$0080` is fed by A, cancel `$4000` by B" | A feeds interact `$8000` and attack `$0080`; B feeds cancel `$4000` and item use `$0008` |
+| Section 7, Campaign V, row **CL-06** | "A feeds `$0080` interact, B feeds `$4000` cancel in this build" | as above |
+| Section 12.1, common block, rule 8 | "interact `$0080` is fed by A, cancel `$4000` by B" | as above |
+
+The remap names themselves (`remapB $4008`, `remapA $8080`, `remapY $0040`, `remapX $0004`; and the physical list in section 3 and in appendix rows "Buttons") are right and stay. Each name is the logical value that the named physical button produces.
+
+**C-2. ROM identities (section 2.1, hazard 6 of section 1.3, H0 step 4).** The identity table of section 2.1 describes the R build of 2026-10-29. It was stale by the time the first R session after it ran (`T1_20261110.md:100-102`, section 7 observations 1-3). O has not changed. R has been rebuilt several times; the file on disk at the time of a session is identified by `get_rom_info` (SHA-1), never by a hash written in this plan. The chain of R files that the series used:
+
+| R SHA-1 (first 8) | Built | `artifacts/crc.json` checksum / crc / totalSize | Mode | Where it appears |
+|-------------------|-------|-------------------------------------------------|------|------------------|
+| `795c7a8c` | 2026-10-29 16:32 | 222967024 / -1004081563 / 3062189 | plain | section 2.1; `states-index.md:8` (state stale) |
+| `2e4a88a3` | 2026-10-30 10:47 (the same bytes as `rebuilt/variants/plain.smc` of 2026-10-29 17:53, `sha1sum` 2026-11-12) | not recorded | the plan says plain, the B reports say tagged (INCONCLUSIVE which) | B, C series; `states-index.md:9` |
+| `0cfcb558` | 2026-10-31 10:51 | 222990002 / -575332819 / 3062205 | plain | M to W1, P1, V1 R states (`states-index.md:10-11`, `:74`, `:76`) |
+| `90a04067` | rebuilt at MS04 (2026-11-10; the `0cfcb558` baseline no longer reproduced after MS03, `MS04_apply.md:13`); recorded as GATE on 2026-11-11 | 222965960 / -34152415 / 3062205 | plain = tagged | the gate of MS04, MS05, CO-07 and the CO-08 iterations IT-17 to IT-25 (`CO00_baseline.md:9`) |
+| `c5c17400` | 2026-11-12 16:44 | 222966885 / -1957565687 / 3062179 | plain = tagged | the current file and the gate since IT-33 (`CO08_IT33.md:19-21`, `CO08_IT34.md:5`) |
+
+Consequences: (a) plain and tagged builds are identical since the tolerant transform rules are in `db-us/transforms.json` (`CO00_baseline.md`, build table; `CO08_IT33.md:20-23`), so the two-mode rules of section 0.4, hazard 6 and section 2.1 (rules 1 to 3) are a record to keep, not a constraint; the `crc.json` `mode` field is still written. (b) The four `R-0cfcb558_*` states and the older R states fail `load_state_file` (`rom_mismatch`) on the current R file; rebuild them from `orig_S01r` with the recipe of `states-index.md` when an R result is needed (VERIFIED-STATIC: the sidecar SHA-1 differs from `sha1sum` of the file; `load_state_file` was not called). (c) `artifacts/labels/iog-rebuilt.mlb` and `artifacts/master-lookup.json` must come from the same rebuild as the ROM (`npm run export -- labels`, user-run), as T1 observation 2 says. (d) `crc.json` `totalSize` is the content size, not the file size: the file is 3,080,192 bytes in every build above.
+
+**C-3. Actor slot stride is `$30`.** Slot `k` starts at `$1000 + $30*k` (84 slots, `$1000-$1F90`; `$1FC0` is the pool-full sentinel). The stride `$40` (`0x1000 + 0x40*k`) of the first draft was wrong and caused wrong-field records in Campaign A: `tool-issues.md:64`, `:76` (T-37, fixed in the plan and the docs). Section 2.4 and the actor-flag census paragraph already say `$30`; `rg` over this file for a `$40` or `0x40*k` stride finds none (2026-11-12). Use `$30` in every new census, `a_common.actor_table` and `aact.*` already do.
+
+---
+
 Scope: the 358 `OQ-` questions in `plans/extracted-audit/questions/` (through iteration I072). After the corrections of the audit of the audit (A12, section 0), 11 are answered or closed, 5 are tooling decisions, 10 are static-only and 332 need the emulator in whole or in part. The per-ID routing (experiment, mode, priority, duplicate groups, static pointers) is in [mesen2-question-inventory.md](mesen2-question-inventory.md). This file says **how** to run the experiments with the `mesen2-mcp` server and gives an **agent prompt for every step** (section 12). What the server still lacks is in [mesen2-mcp-enhancement-requests.md](mesen2-mcp-enhancement-requests.md) (`MCP-nn` ids are cited below).
 
 Nothing in sessions 1-14 edits notes or names. A finding goes back through the closure step Z1 (section 8): the verdict is recorded by ID, and a note or comment change goes through `npm run merge -- <spec.json>` (dry-run first, then `npm run extract:lt`, then `npm run rebuild`); a name change through `npm run names -- <spec.json>`. No ad-hoc scripts for notes, comments or names.

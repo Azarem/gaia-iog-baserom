@@ -109,9 +109,8 @@ code_04E2E6 {
     COP [AnimLoop]
     COP [StageSpriteMoveX] ( #21, #11 )
     COP [AnimOnce]
-}
 
-code_04E398 {
+  code_04E398:
     COP [StageSpriteFrame] ( #1D )
     COP [AnimOnce]
     LDA #$0800

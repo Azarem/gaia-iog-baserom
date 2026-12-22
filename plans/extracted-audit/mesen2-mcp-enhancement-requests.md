@@ -12,7 +12,7 @@ Consumer: [mesen2-investigation-plan.md](mesen2-investigation-plan.md) (358 open
 
 Evidence tags: **S** = read in the server source on 2026-10-29 (re-read the cited method before implementing: line numbers are not given on purpose); **R** = observed at runtime on 2026-10-28 (plan §1); **D** = from Mesen2 docs or the Lua API source, not exercised.
 
-**Status (2026-10-30): MCP-01 to MCP-30, B-04 and B-05 landed (0.4.0, then 0.5.0) and were exercised against the IOG ROMs (sections 9 and 12). Open: MCP-31 to MCP-42 (section 12), led by the P0 `--mcp-rom` framing bug MCP-31.** Sections 1 to 7 keep the original problem statements as written; section 8 lists what shipped.
+**Status (2026-10-30): MCP-01 to MCP-30, B-04 and B-05 landed (0.4.0, then 0.5.0) and were exercised against the IOG ROMs (sections 9 and 12). Open: MCP-31 to MCP-42 (section 12), led by the P0 `--mcp-rom` framing bug MCP-31.** Sections 1 to 7 keep the original problem statements as written; section 8 lists what shipped. **Update 2026-11-12:** section 15 maps T-01..T-89 to the requests, lists what landed up to server 0.6.0, ranks the open ones (P0 first) and adds MCP-44 to MCP-52; the P0 of this paragraph (MCP-31) is now P1 there.
 
 Nothing in this file changes the baserom. Section 5 lists the few requests that belong to the baserom (`src/`), because the repo rules say to extend the tool rather than script around it.
 
@@ -433,3 +433,96 @@ Workaround that is no longer needed: chunking `writeFile` output to 3000 bytes o
 | ID | Status | What changed |
 |---|---|---|
 | T-42 | Done | `reset` never did anything (it sent a shortcut the core ignores); it now works. `reset {mode: "soft"\|"power"}` stops the console before the first boot instruction (soft = reset button, WRAM kept, frame counter continues; power = cold boot, RAM re-initialized, frame counter 0). `load_rom {paused: true}` loads, power-cycles and stops at frame 0. `run_script` / `run_recipe` take `fromReset: "power"\|"soft"`; the script is loaded at the reset vector, `frames` counts from the boot, and the reply has `reset` (CPU state at the vector). Tested: a script after `load_rom {paused:true}` and one after `fromReset:"power"` see identical boot runs (903 exec callbacks in frame 1, first at `$00:8000`). Notes: a power cycle drops loaded scripts (new debugger); `$4200` is written at `$80:4200` in this game, so register both bank aliases. Re-run the boot-time `NMITIMEN` census with `run_script {fromReset:"power", frames:N}`. |
+
+## 15. Tool issues T-01..T-89 mapped to requests, status and new ranking (2026-11-12, close-out step CO-14)
+
+Written after the Mesen2 series, for server 0.6.0 (`C:\Work\mesen2-mcp\mcp-version.txt`). Nothing was run in this step: the status of each row is what sections 9 and 11 to 14 above and the retest rows of `mesen2-results/tool-issues.md` (lines 7-155) record. Where a row was not retested after 0.6.0 it says so. Report: `mesen2-results/CO14_plans.md`. The priorities keep the scale of section 1: **P0** a result is untrustworthy or a hand step is needed on every session; **P1** a recurring workaround; **P2** convenience; P3 housekeeping.
+
+### 15.1 Mapping T-01..T-81 (and T-82..T-89)
+
+| Issues | Request | Status |
+|--------|---------|--------|
+| T-01, T-02 | MCP-22 | Landed in 0.5.0 for (a) results folder and (b) `get_capabilities` fields; (c) the stale 0.4.0 folder is MCP-41 (open) |
+| T-03 | MCP-21 | Landed (verified 0.5.0) |
+| T-04 | MCP-23 | Landed (verified 0.5.0) |
+| T-05, T-16 | MCP-24, MCP-30 | Landed (verified 0.5.0) |
+| T-06, T-11 | MCP-25 | Partly: `kit.wramOffset` and the alias note landed; the offset fields of `get_breakpoint_hits` still carry the alias (T-21, MCP-32, open) |
+| T-07, T-17 | MCP-26, MCP-42 | Landed (`quick`, `inputLocked`, `bannerShown`; section 13) |
+| T-08 | none | Fixed in the server (`run_until` takes `includes` at the top level) |
+| T-09 | B-04, B-05 | Landed: `artifacts/crc.json` carries `mode` and `sha1` (read 2026-11-12) |
+| T-10, T-18, T-19 | none, MCP-03 | Closed: by design or documentation; `action:"halt"` is an alias; `no_sidecar` is MCP-03 |
+| T-12 | MCP-27 | Landed (watchdog); the hang was not reproducible |
+| T-13, T-14 | MCP-28 | Landed (exact distance, SPC callbacks alive); the speed is MCP-39 (open) |
+| T-15, T-29 | MCP-40 | Documented and `execBytes`, `execFirstByte`, `hottest` landed; `{start, length}` and the unknown-label error are open |
+| T-20 | MCP-31 | Open. Worked around: do not start the host with `--mcp-rom`; the harness client reads on a thread |
+| T-21 | MCP-32 | Open |
+| T-22 | MCP-36 | Open. Worked around: do not use the state flags |
+| T-23 | MCP-35 | Open |
+| T-24 | MCP-34 | Open, and it recurs at 0.6.0 (T-46, T-56, T-85) |
+| T-25 | MCP-37 | Open |
+| T-26 | MCP-38 | Open |
+| T-27 | MCP-33 | Open. T-75 shows that unknown argument names are now refused; the value checks (`frames` <= 0, `write_word` above `0xFFFF`) were not re-tested |
+| T-28 | MCP-39 | Open |
+| T-30, T-32 | MCP-41 | T-32 fixed by the restart; T-30 (stale folder and `mcp.json` paths) open |
+| T-31 | MCP-43 | Landed (0.5.1, 0.5.2: cap removed, `writeFile` queued) |
+| T-33, T-34, T-35 | none | Fixed or not reproducible (retest rows) |
+| T-36 | none (documentation) | Landed: documented in README and `MCP_TOOLS_CONTRACT.md` |
+| T-37 | none (docs) | Fixed in the docs; the plan text is corrected in the Corrections block of `mesen2-investigation-plan.md` |
+| T-38, T-39, T-40 | none | Withdrawn |
+| T-41, T-80 | MCP-44 (acceptance test) | Open observation: a second `run_script` in one session that ends with no result; not reproduced with a small script |
+| T-42 | none | Landed in 0.6.0 (section 14: `reset`, `load_rom {paused}`, `fromReset`) |
+| T-43, T-54, T-65 | MCP-46 (new) | Open |
+| T-44, T-45, T-60, T-64, T-68, T-71, T-72, T-73, T-47 | MCP-44 (new) | Open |
+| T-46, T-56, T-85 | MCP-34 (extended below) | Open |
+| T-48, T-57, T-58, T-62, T-63, T-67, T-75, T-79, T-82, T-84 | MCP-52 (new, documentation) | Open |
+| T-49, T-61, T-69, T-78 | MCP-47 (new) | Open |
+| T-50 | none | Not a tool fault (no runtime evidence for a natural kill; the route is untried) |
+| T-51, T-52, T-66, T-83 | MCP-45 (new) | Open |
+| T-53 | MCP-49 (new) | Open |
+| T-55 | none | Observation: one-frame jitter of the stop frame; event counts identical |
+| T-59, T-87 | MCP-51 (new) | Open |
+| T-70 | MCP-50 (new) | Open |
+| T-74, T-77 | MCP-48 (new) | Open (the `m1.warp` helper of the harness; the shipped `warp` recipe is MCP-26 and MCP-42) |
+| T-76 | none | No defect |
+| T-81 | MCP-40 (extended below) | Open |
+| T-86, T-88, T-89 | none | State content, game timing or harness helper; not a tool fault |
+
+Every T-id from T-01 to T-89 appears once (T-10 and T-11 were written in swapped order in `tool-issues.md`). T-38 to T-40 are withdrawn rows, kept for history.
+
+### 15.2 What landed
+
+MCP-01 to MCP-30 landed and were exercised: 27 verified, MCP-22 and MCP-25 partial (their open parts are MCP-41 and MCP-32), MCP-27 verified except the hard 120 s path, which no run reached (sections 9 and 12.1). MCP-42 and MCP-43 landed (section 13), with T-31 (section 12, second table, server 0.5.1), T-36 (documented) and T-42 (section 14, server 0.6.0). B-04 and B-05 are done (T-09). **Not recorded as landed anywhere in the series: MCP-31 to MCP-41.** The sources of this repo give no evidence either way for them; section 12.2 stays the statement of record until a session tests them.
+
+### 15.3 Open requests, ranked (P0 first)
+
+| Rank | Id | Pri now (was) | Why this rank | Issues |
+|------|----|---------------|---------------|--------|
+| 1 | MCP-44 | P0 (new) | Long runs lose their result or the server (about 120 s client timeout, process gone after about 8,000 NMIs, no result when a run ends on its frame limit); every long campaign splits its runs by hand | T-44, T-45, T-47, T-60, T-64, T-68, T-71, T-72, T-73 |
+| 2 | MCP-34 | P0 (was P1) | A Lua error in a callback or an include stops the work silently and the run still reports success: the result is untrustworthy, and it recurred at 0.6.0 | T-24, T-46, T-56, T-85 |
+| 3 | MCP-45 | P1 (new) | State and script ordering: a second `run_script` continues from the last frame, state loads race script loads, every load reply carries about 1 KB of sidecar | T-51, T-52, T-66, T-83 |
+| 4 | MCP-46 | P1 (new) | A screenshot after `load_state_file` shows the previous frame or black: a wrong image, one retry per load | T-43, T-54, T-65 |
+| 5 | MCP-47 | P1 (new) | Callback semantics: a DMA write fires once per byte (12,107,456 hits, a 376 s session), the address is not the registered range, `snesPrgRom` read callbacks never fire | T-49, T-61, T-69, T-78 |
+| 6 | MCP-48 | P1 (new) | `warp` returns before the engine is back at the main-loop top | T-74, T-77 |
+| 7 | MCP-32 | P1 | Offsets in `get_breakpoint_hits` are the alias; every census recomputes them | T-21 |
+| 8 | MCP-33 | P1 | Argument validation (value ranges not re-tested) | T-27 |
+| 9 | MCP-31 | P1 (was P0) | Demoted: the harness and the Cursor registration both avoid `--mcp-rom` (T-20 workaround), and no recorded result depended on it. It still blocks that registration | T-20 |
+| 10 | MCP-35, MCP-36, MCP-37, MCP-38, MCP-39, MCP-40, MCP-49, MCP-50, MCP-51, MCP-52 | P2 | Convenience or a documented workaround | see 15.1 |
+| 11 | MCP-41 | P3 | Housekeeping | T-30 |
+
+### 15.4 New requests and extensions
+
+| ID | Pri | Where | Request | Issues |
+|----|-----|-------|---------|--------|
+| MCP-44 | P0 | server | **Long `run_script` calls must return, and must not lose the run.** (1) Send progress or keep-alive notifications so a client with a 120 s request timeout does not drop the call. (2) Return as soon as the script calls `emu.mcp.result` or `done`, and drain `writeFile` data afterwards, with `bytesPending` in the reply. (3) When a run ends on `frames` or `timeoutMs` with queued output, flush it and report `truncated` (no silent `done` with no file). (4) Flush a file before the reply that lists it in `filesWritten`. (5) `get_script_result` says when the stored result was cut (`truncated: true`) and a later publication replaces an earlier one. (6) A soft timeout must not take the host down (`Not connected` after it). Acceptance: a 160 s script with 1 MB of writes and an 8,000-NMI batch with a `writeFile` per case return a complete result and files on the first call, and the host answers the next call. | T-44, T-45, T-47, T-60, T-64, T-68, T-71, T-72, T-73; T-41 and T-80 as a reproducer |
+| MCP-34 (extension) | P0 | server | Also cover: a callback that raises (log `Lua error in callback <name>: <message>`, set a flag in the result), an include that fails to load (stop the run at once), and a kit helper whose error text is swallowed. | T-46, T-56, T-85 |
+| MCP-40 (extension) | P2 | server | Also: two ranges with the same `start` collapse silently; reject or warn. | T-81 |
+| MCP-45 | P1 | server | `run_script` argument `stateFile` (or `reloadLastState: true`) so each run starts from a named state; serialise `load_state_file` against `load_script`; a `brief` flag on `load_state_file` that returns `romCheck`, `loaded` and `frame` only. Acceptance: two runs of one script on one state give the same first frame without a manual load; the reply is under 200 bytes with `brief`. | T-51, T-52, T-66, T-83 |
+| MCP-46 | P1 | server | `take_screenshot` after `load_state_file` renders the loaded frame, or says in its reply that no frame has been rendered since the load. Acceptance: load, screenshot at once: the image equals the screenshot after `advance_frame 1` of the same state (or the reply says `stale: true`). | T-43, T-54, T-65 |
+| MCP-47 | P1 | server + docs | Callbacks: (1) a DMA-aware callback type, one hit per transfer with source and length; (2) pass the registered memory-type offset together with the CPU address, or document the conversion for `snesPrgRom` ranges; (3) make `snesPrgRom` read callbacks fire for CPU reads, or document that they do not; (4) state whether an exec callback count of the NMI vector includes stepped boundaries. Acceptance: a BG3 tilemap DMA read watch gives one hit per DMA, and a `snesPrgRom` read callback over a table that the engine reads fires. | T-49, T-61, T-69, T-78 |
+| MCP-48 | P1 | `iog_kit` recipe | `warp` option `settle: "mainloop"`: return only after `$36` has advanced N frames in the new scene and the actor list is non-empty; report the frames waited. Acceptance: warps into `$5B`, `$0D`, `$51`, `$03`, `$04`, `$08` return when the first actor runs. | T-74, T-77 |
+| MCP-49 | P2 | server | `get_dma_state` reports the native state (it answered `hdmaEnableMask` 0 while `dmaController.hdmaChannels` was 254), or says that its snapshot is stale. | T-53 |
+| MCP-50 | P2 | server | `get_disassembly` follows the 2-byte COP signature and operands (or marks the bytes as COP data). | T-70 |
+| MCP-51 | P2 | server | Expose `ppu.colorMathClipMode` and `ppu.colorMathPreventMode` (the `CGWSEL` bits), and make `emu.getState()['ppu.layers[0].hscroll']` valid at the first frame after a load. | T-59, T-87 |
+| MCP-52 | P2 | server docs, kit README | One documentation pass: memory reads inside a memory callback can deadlock the host (T-48); a Lua callback is cut after 1 s, use `getScreenBuffer` instead of `getPixel` loops (T-57); `get_script_result` and `run_script` give the result in two shapes (T-58); `emu.createSavestate` / `emu.loadSavestate` work only inside an exec callback of the main CPU (T-62); `load_state_file` clears the access counters (T-63); a ROM byte written by a script persists across `load_state_file` (T-67); tool argument names are `type` and `frames` (T-75); `load_labels` before `get_label_address` (T-79); the `-- requires:` header line takes names only (T-82); a script returns its result only through `kit.finish` (T-84). | T-48, T-57, T-58, T-62, T-63, T-67, T-75, T-79, T-82, T-84 |
+
+Order of work: MCP-44, then MCP-34 (both stop a wrong or missing result from looking like success), then MCP-45 and MCP-46 (they remove a hand step per load), then MCP-47 and MCP-48, then MCP-32 and MCP-33. Everything else can wait for a session that needs it.

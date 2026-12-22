@@ -29,8 +29,10 @@ sc01_fisherman [
     COP [MarkSolidHere]
     COP [NudgePosition] ( #04, #00 )
     BRA loc_0483D0
+} >
+]
 
-  code_048393:
+code_048393 {
     COP [SetInteractHandler] ( &code_0483EC )
     COP [SetTilePos] ( #0B, #33 )
     COP [SetHMirror]
@@ -64,8 +66,7 @@ sc01_fisherman [
   loc_0483E3:
     COP [ClearFlagByte] ( #00 )
     RTL 
-} >
-]
+}
 
 code_0483E7 {
     COP [PrintDialogString] ( &dialogstring_0483F6 )

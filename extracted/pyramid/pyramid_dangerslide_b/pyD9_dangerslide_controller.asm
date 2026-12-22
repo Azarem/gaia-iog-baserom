@@ -132,17 +132,15 @@ code_08C697 {
     COP [StageSprAndHitbox] ( #00 )
     COP [WaitByte] ( #01 )
     COP [Die]
-}
 
-code_08C6B1 {
+  code_08C6B1:
     TXA 
     CLC 
     ADC #$0005
     TAX 
     JMP $&code_08C62B
-}
 
-code_08C6BA {
+  code_08C6BA:
     PLX 
     RTL 
 }

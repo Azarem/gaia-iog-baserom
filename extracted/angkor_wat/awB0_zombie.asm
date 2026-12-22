@@ -211,9 +211,8 @@ code_0BB3E5 {
     BNE code_0BB400
     COP [WaitByte] ( #0F )
     COP [RestoreSavedPtr]
-}
 
-code_0BB400 {
+  code_0BB400:
     AND #$0003
     STA $26
     COP [BranchIfPlayerNear] ( #05, &code_0BB40C )
@@ -390,9 +389,8 @@ code_0BB558 {
     COP [StageSpriteFrame] ( #21 )
     COP [AnimOnce]
     COP [RestoreSavedPtr]
-}
 
-code_0BB5C4 {
+  code_0BB5C4:
     LDA #$&enemy_stats_table+11C
     STA $statsPtr, X
     LDA $&enemy_stats_table+11C

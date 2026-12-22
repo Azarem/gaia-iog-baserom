@@ -547,9 +547,8 @@ code_0CF31F {
     LDA #$000C
     STA $26
     JMP $&code_0CF353
-}
 
-code_0CF353 {
+  code_0CF353:
     COP [PlaySoundCh1] ( #20 )
     COP [OrExtraFlags] ( #$0010 )
     LDA #$00A0

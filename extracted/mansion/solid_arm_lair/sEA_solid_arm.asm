@@ -142,9 +142,8 @@ code_08F835 {
     COP [StageSpriteMoveX] ( #05, #11 )
     COP [AnimOnce]
     JMP $&code_08F768
-}
 
-code_08F83E {
+  code_08F83E:
     COP [BranchOnPlayerX] ( #$0040, &code_08F8A2, &code_08F848, &code_08F8AB )
 }
 
@@ -276,9 +275,8 @@ code_08F957 {
     LDA #$0006
     STA $26
     BRA code_08F977
-}
 
-code_08F977 {
+  code_08F977:
     COP [SpawnAfterMarked] ( @smooth_follow.CopySiblingFollowState, #$2000 )
     LDA #$8013
     STA $chatPtr, X

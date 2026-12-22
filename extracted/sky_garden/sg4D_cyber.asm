@@ -65,8 +65,9 @@ code_0AB509 {
   loc_0AB514:
     LDA #$0011
     TRB $12
+}
 
-  code_0AB519:
+code_0AB519 {
     COP [SetHitCallback] ( &code_0AB72C )
     COP [BranchNearerAxis] ( &code_0AB523, &code_0AB626 )
 }
@@ -617,9 +618,8 @@ code_0AB96D {
 
   loc_0AB9A4:
     PLX 
-}
 
-code_0AB9A5 {
+  code_0AB9A5:
     COP [SetEntryHereAndYield]
     COP [JumpFar] ( @StandardEnemyDefeatHandler )
 }
@@ -634,8 +634,9 @@ code_0AB9AC {
   loc_0AB9B9:
     LDA #$0011
     TRB $12
+}
 
-  code_0AB9BE:
+code_0AB9BE {
     COP [SetHitCallback] ( &code_0ABAB1 )
     COP [BranchIfPlayerNear] ( #04, &code_0ABA4F )
     COP [RngByte]
@@ -719,8 +720,9 @@ code_0ABA3D {
 
 code_0ABA4F {
     COP [BranchNearerAxis] ( &code_0ABA85, &code_0ABA57 )
+}
 
-  code_0ABA55:
+code_0ABA55 {
     COP [SetEntryHereAndYield]
 }
 
@@ -1238,9 +1240,8 @@ code_0ABEF5 {
     BIT #$4000
     BEQ loc_0ABF0E
     COP [Die]
-}
 
-code_0ABF1E {
+  code_0ABF1E:
     LDA $orbitDiameter, X
     BEQ loc_0ABF70
     PHX 
