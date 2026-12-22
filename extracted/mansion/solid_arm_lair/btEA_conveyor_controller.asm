@@ -120,16 +120,13 @@ btEA_conveyor_controller [
 
 sc_ix_0ADCFE [
   conveyor-index < #55, &sc_data_0ADD05 >   ;00
-  conveyor-index < #EA, &conveyor_zone_0ADD0B >   ;01
+  conveyor-index < #EA, &sc_data_0ADD05+6 >   ;01
 ]
 ---------------------------------------------
 
 sc_data_0ADD05 [
-  conveyor-zone < #02, #04, #16, #0A, #00, #04 >
-]
-
-conveyor_zone_0ADD0B [
-  conveyor-zone < #03, #07, #04, #09, #00, #04 >   ;00
-  conveyor-zone < #07, #06, #08, #08, #00, #FC >   ;01
-  conveyor-zone < #0B, #07, #0C, #09, #00, #04 >   ;02
+  conveyor-zone < #02, #04, #16, #0A, #00, #04 >   ;00
+  conveyor-zone < #03, #07, #04, #09, #00, #04 >   ;01
+  conveyor-zone < #07, #06, #08, #08, #00, #FC >   ;02
+  conveyor-zone < #0B, #07, #0C, #09, #00, #04 >   ;03
 ]

@@ -1035,8 +1035,8 @@
         "dialog_dictionaries": {
             "movable": true,
             "parts": {
-                "dialog_dictionary_a": { "start": 125864, "end": 128333, "type": "&DialogString" },
-                "dialog_dictionary_b": { "start": 128333, "end": 130340, "type": "&DialogString" }
+                "dialog_dictionary_a": { "start": 125864, "end": 128333, "type": "&DialogString!" },
+                "dialog_dictionary_b": { "start": 128333, "end": 130340, "type": "&DialogString!" }
             }
         },
         "item_pickup_text_table": { "start": 130340, "end": 130924, "type": "&DialogString" },

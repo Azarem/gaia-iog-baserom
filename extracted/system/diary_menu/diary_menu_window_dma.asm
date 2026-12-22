@@ -141,13 +141,14 @@ diary_menu_window_dma [
 } >
 ]
 
+diary_band_empty [
+  #00
+]!
+
 diary_band_slot1 [
   dma-channel < #4F, #FF, #00 >   ;00
   dma-channel < #1F, #10, #F0 >   ;01
   dma-channel < #60, #FF, #00 >   ;02
-]
-
-diary_band_empty [
 ]
 
 ---------------------------------------------

@@ -326,7 +326,7 @@ scene_chest_table [
 
 chest_list_none [
   #FF
-]
+]!
 
 ---------------------------------------------
 ; First non-empty list: scene $0E, one Herb chest (flag $01).

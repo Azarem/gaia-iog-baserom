@@ -901,7 +901,8 @@ scene_default_actors [
 ; Scene $00: empty list ($FF) and empty title ($CA). No actors, so no player is spawned.
 
 scene_00_actors [
-]
+  #FF
+]!
 
 scene_01_actors [
   actor-spawn < #29, #2F, #02, @player_character.PlayerCharacterDef >   ;00
@@ -3370,7 +3371,8 @@ scene_9D_actors [
 ]
 
 scene_9F_actors [
-]
+  #FF
+]!
 
 scene_A0_actors [
   actor-spawn < #05, #0A, #00, @player_character.PlayerCharacterDef >   ;00
