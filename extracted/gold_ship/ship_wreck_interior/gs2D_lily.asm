@@ -23,7 +23,7 @@ gs2D_lily [
     COP [SetInteractHandler] ( &code_058DB1 )
     COP [BranchOnFlagByte] ( #50, #01, &code_058CFF )
     COP [SetFlagByte] ( #50 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     LDY $playerActor
     LDA #$*player_transition_handlers.PlayerPoseHold
@@ -46,7 +46,7 @@ gs2D_lily [
     LDA #$0000
     STA $0008, Y
     STA $002A, Y
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
 } >
 ]
@@ -95,7 +95,7 @@ code_058CFF {
     LDA #$0001
     STA $musicRoomGroup
     COP [SetInteractHandler] ( &code_058DB6 )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     COP [RngByte]

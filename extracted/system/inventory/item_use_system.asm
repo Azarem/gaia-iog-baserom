@@ -98,7 +98,7 @@ ItemUseDispatch {
     AND #$003F
     ASL 
     TAX 
-    LDA #$0008            ; Consume the use-item button ($0008 in joypadHeld) so holding it does not re-trigger the item
+    LDA #$4000            ; Consume the use-item button ($0008 in joypadHeld) so holding it does not re-trigger the item
     TSB $joypadHeld
     JMP ($&ItemHandlerJumpTable, X) ; Dispatch to item handler via indirect JMP through the 64-entry table
 }
@@ -110,7 +110,7 @@ ItemUseEpilogue {
     SEP #$20
     JSL $@system_core.UpdateFrameDialogue ; Run one dialogue/UI frame between item handler and menu return
     REP #$20
-    LDA #$0008            ; Consume the use-item button again (the dialogue frame may have released it)
+    LDA #$4000            ; Consume the use-item button again (the dialogue frame may have released it)
     TSB $joypadHeld
     PLP 
     RTL 
@@ -608,7 +608,7 @@ UseItem_WindFlute {
     JMP $&UseItem_FluteConfigureController
 
   loc_0389D3:
-    LDA #$CFFC            ; Hide all buttons but Start/Select ($CFFC) from joypadCurrent during the melody
+    LDA #$CFF0            ; Hide all buttons but Start/Select ($CFFC) from joypadCurrent during the melody
     TSB $joypadMaskStd
 }
 
@@ -723,7 +723,7 @@ UseItem_LolaMelody {
     JMP $&code_038C14
 
   loc_038C0E:
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
 
   code_038C14:
@@ -1779,7 +1779,7 @@ FluteMusicActorController {
     JSR $&SetPlayerTransition
     LDA #$0800            ; playerFlags $0800 = special movement lock, prevents walking
     TSB $playerFlags
-    LDA #$CFFC            ; Hide all buttons but Start/Select ($CFFC) from joypadCurrent
+    LDA #$CFF0            ; Hide all buttons but Start/Select ($CFFC) from joypadCurrent
     TSB $joypadMaskStd
     COP [SetEntryHere]    ; Yield — re-enter each frame to poll music upload state
     LDA $musicTransitionState ; Wait for musicTransitionState == $FFFF (music upload complete, track started)
@@ -1808,7 +1808,7 @@ FluteMusicActorController {
     STA $0002, Y
     LDA #$&player_transition_handlers.PlayerWalkingIdlePose
     JSR $&SetPlayerTransition
-    LDA #$CFFC            ; Unhide the buttons: remove $CFFC from joypadMaskStd
+    LDA #$CFF0            ; Unhide the buttons: remove $CFFC from joypadMaskStd
     TRB $joypadMaskStd
     COP [SetSavedPtr] ( &FluteRestoreMusicPhase ) ; Set return point for after the melody-specific effect handler runs
     LDA $20               ; Dispatch to effect handler: DP $20 = melody index (0=Wind, 1=Lola, 2=Memory)

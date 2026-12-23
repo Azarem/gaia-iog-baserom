@@ -134,7 +134,7 @@ ProcessDodgeCallbacks {
     PHP 
     REP #$20
     LDA $joypadCurrent
-    BIT #$0080            ; $0080 = "A"-position bit of the remapped joypadCurrent: the engine's attack/action button (docs/cop/families/input.md)
+    BIT #$8000            ; $0080 = "A"-position bit of the remapped joypadCurrent: the engine's attack/action button (docs/cop/families/input.md)
     BEQ loc_03BBB2
     LDY #$0000
 

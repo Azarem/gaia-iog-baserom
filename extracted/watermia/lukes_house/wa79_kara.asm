@@ -73,11 +73,11 @@ code_07A5B7 {
 
 code_07A5CB {
     COP [SetFlagByte] ( #92 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_07A79C )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 }
 

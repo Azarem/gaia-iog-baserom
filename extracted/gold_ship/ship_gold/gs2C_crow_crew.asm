@@ -31,7 +31,7 @@ gs2C_crow_crew [
     LDA #$2000
     TRB $10
     COP [WaitOnFlagByte] ( #4F, #01 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [StartMusic] ( #03 )
     COP [WaitByte] ( #01 )
@@ -56,7 +56,7 @@ gs2C_crow_crew [
     REP #$20
     COP [WaitByte] ( #77 )
     COP [PrintDialogString] ( &dialogstring_0584FB )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
 } >
 ]

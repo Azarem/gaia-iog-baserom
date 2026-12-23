@@ -20,7 +20,7 @@ mu63_spirits [
     COP [BranchOnFlagByte] ( #7B, #01, &code_069AAE )
     COP [WaitOnFlagByte] ( #7B, #01 )
     COP [SpawnAfterAbsFlags] ( @code_069ABB, #$0080, #$0058, #$1000 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #0F )
     COP [StartMusic] ( #1B )
@@ -55,7 +55,7 @@ mu63_spirits [
     COP [SpawnThinker] ( @oneshot_backdrop_fade_out_1C.FadeBackdropOut1C )
     COP [WaitByte] ( #7F )
     STZ $srcCacheMusic+1
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [Die]
 } >
@@ -76,7 +76,7 @@ code_069AC1 {
     COP [BranchOnFlagByte] ( #7E, #01, &code_069B9D )
     COP [WaitOnFlagByte] ( #7E, #01 )
     COP [SpawnAfterAbsFlags] ( @code_069ABB, #$0180, #$0058, #$1000 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #0F )
     COP [StartMusic] ( #1B )
@@ -111,7 +111,7 @@ code_069AC1 {
     COP [SpawnThinker] ( @oneshot_backdrop_fade_out_1C.FadeBackdropOut1C )
     COP [WaitByte] ( #7F )
     STZ $srcCacheMusic+1
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [Die]
 }

@@ -330,7 +330,7 @@ code_0CF13B {
 
 code_0CF154 {
     COP [SetFlagByte] ( #04 )
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [SpawnListAppend] ( @SetPlayerIgnoreContactFlag, #00, #00, #$2000 )
     COP [SpawnListAppend] ( @code_0CF201, #00, #E0, #$2300 )

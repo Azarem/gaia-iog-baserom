@@ -27,13 +27,13 @@ ec11_countdown [
 ]
 
 code_09BDCB {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_09BE70 )
     COP [StartMusic] ( #1B )
     COP [WaitByte] ( #3B )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 
   code_09BDE4:

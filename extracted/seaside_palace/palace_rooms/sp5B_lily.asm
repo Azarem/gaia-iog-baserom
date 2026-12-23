@@ -23,7 +23,7 @@ sp5B_lily [
 ]
 
 code_068696 {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #0F )
     COP [StartMusic] ( #1B )
@@ -57,7 +57,7 @@ code_068696 {
     COP [SetFlagByte] ( #6F )
     LDA #$0000
     STA $srcCacheMusic+1
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 }
 

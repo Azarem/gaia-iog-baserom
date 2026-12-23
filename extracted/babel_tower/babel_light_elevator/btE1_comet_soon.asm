@@ -30,7 +30,7 @@ btE1_comet_soon [
 ]
 
 code_099641 {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [Decompress] ( @gfx_vampires, $tileStagingBuffer )
     COP [AdhocVramDma] ( $tileStagingBuffer, #$5000, #$0800 )
@@ -39,7 +39,7 @@ code_099641 {
     COP [AdhocVramDma] ( $7E8800, #$5C00, #$0800 )
     COP [CopyPalette] ( @pal_vampires, #10, #B0, #40 )
     COP [Decompress] ( @spm_vampires, $decompressedTilesets )
-    LDA #$DFFC
+    LDA #$DFF0
     TRB $joypadMaskStd
     STZ $srcCacheBgD+1
     STZ $srcCacheSprites+1
@@ -55,7 +55,7 @@ code_099641 {
     COP [MarkSolidHere]
     COP [SetInteractHandler] ( &code_099746 )
     COP [WaitOnFlagByte] ( #02, #01 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     LDY $playerActor
     LDA $0014, Y
@@ -97,7 +97,7 @@ code_099641 {
     COP [WaitByte] ( #31 )
     COP [SetFlagByte] ( #04 )
     COP [KillPrev]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [StageSpriteLoopMoveXY] ( #01, #0A, #02, #04 )
     COP [AnimLoop]

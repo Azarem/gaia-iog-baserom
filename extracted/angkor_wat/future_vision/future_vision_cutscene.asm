@@ -41,7 +41,7 @@ FutureVisionCutscene [
   actor-def < #00, #00, #18, {
 
   code_03A1FD:
-    LDA #$FFFC            ; Mask joypad $FFF0 — disable UI buttons during vision cutscene
+    LDA #$FFF0            ; Mask joypad $FFF0 — disable UI buttons during vision cutscene
     TSB $joypadMaskStd
     SEP #$20              ; Switch to 8-bit A for PPU register writes
     STZ $M7SEL            ; M7SEL = $00: no Mode 7 flip

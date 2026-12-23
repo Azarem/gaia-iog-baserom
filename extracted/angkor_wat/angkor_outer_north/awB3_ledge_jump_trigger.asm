@@ -26,7 +26,7 @@ awB3_ledge_jump_trigger [
 
 code_0898EF {
     COP [LoopStart] ( #14 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [LoopEnd]
     COP [PlaySoundBoth] ( #$0F0F )

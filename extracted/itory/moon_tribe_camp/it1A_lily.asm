@@ -22,13 +22,13 @@ it1A_lily [
     COP [SpawnAfterFlags] ( @code_04F77B, #$2000 )
     COP [SpawnAfterFlags] ( @code_04F828, #$2000 )
     COP [BranchOnFlagByte] ( #49, #01, &code_04F4C0 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [StageSpriteFrame] ( #1C )
     COP [AnimOnce]
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_04F53C )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     LDA #$1000
     TRB $10

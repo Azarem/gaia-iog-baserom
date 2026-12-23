@@ -73,7 +73,7 @@ code_04E619 {
 code_04E61E {
     COP [PrintDialogString] ( &dialogstring_04E778 )
     COP [SetFlagByte] ( #01 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     RTL 
 }

@@ -27,12 +27,12 @@ code_078D8F {
     LDA #$2000
     TSB $10
     COP [SetTilePos] ( #00, #01 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_078E2D )
     COP [GiveItem] ( #18, &code_078DB5 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 }
 
@@ -46,7 +46,7 @@ code_078DB5 {
 }
 
 code_078DBF {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [RemoveItem] ( #01 )
@@ -61,7 +61,7 @@ code_078DBF {
 
 code_078DDC {
     COP [PrintDialogString] ( &dialogstring_078F0B )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [Die]
 }
@@ -73,7 +73,7 @@ code_078DE8 {
 
 code_078DF0 {
     COP [PrintDialogString] ( &dialogstring_078F69 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [Die]
 }

@@ -1,10 +1,13 @@
 node_modules
 dist
 rebuilt
+rebuilt-jp
 package-lock.json
 extracted/**/*.bin
 extracted/**/*.bgm
 extracted/**/*.sfx
+extracted/**/*.fill
+extracted/**/*.packed
 **/mesen2-results/raw/**/*
 .env
 plans

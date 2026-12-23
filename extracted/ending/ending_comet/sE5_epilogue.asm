@@ -23,7 +23,7 @@ sE5_epilogue [
   actor-def < #1B, #00, #10, {
 
   code_0BD309:
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     LDA #$4001
     TSB $displayModeFlags

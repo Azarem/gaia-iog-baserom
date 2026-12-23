@@ -19,11 +19,11 @@ nvAD_kara [
     CLC 
     ADC #$0008
     STA $0014, Y
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_088B32 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetFlagByte] ( #AE )
     COP [StageSpriteLoopMoveY] ( #0F, #05, #12 )

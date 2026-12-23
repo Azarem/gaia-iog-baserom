@@ -24,7 +24,7 @@ gs2E_crew2 [
 ]
 
 code_0588F6 {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     LDA #$1000
     TRB $10

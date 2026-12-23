@@ -16,7 +16,7 @@ ir25_ceiling_tile [
     COP [NudgePosition] ( #08, #00 )
     COP [BranchOnFlagByte] ( #2F, #01, &code_09C38D )
     COP [WaitOnFlagByte] ( #2F, #01 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #3B )
     COP [PlaySoundBoth] ( #$1515 )
@@ -47,7 +47,7 @@ code_09C38D {
     TRB $10
     COP [SetPriorityMin]
     COP [ClearCollisionHere]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 

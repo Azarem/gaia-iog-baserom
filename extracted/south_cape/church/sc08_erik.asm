@@ -26,7 +26,7 @@ sc08_erik [
     COP [AnimOnce]
     COP [StageSpriteLoopMoveX] ( #11, #02, #01 )
     COP [AnimLoop]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 } >
 ]

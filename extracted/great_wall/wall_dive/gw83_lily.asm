@@ -30,7 +30,7 @@ code_07B68B {
     COP [SetFlagByte] ( #93 )
     LDA #$2000
     TRB $10
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [PrintDialogString] ( &dialogstring_07B6FF )
     COP [SetMetasprite] ( @spriteset_pickups_effects )
@@ -57,7 +57,7 @@ code_07B68B {
     TSB $10
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_07B731 )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     LDA #$0080
     TRB $displayModeFlags

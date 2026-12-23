@@ -23,7 +23,7 @@ ir1C_kara [
 ]
 
 code_09CEB7 {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [SetFlagByte] ( #01 )
     COP [StartMusic] ( #1B )

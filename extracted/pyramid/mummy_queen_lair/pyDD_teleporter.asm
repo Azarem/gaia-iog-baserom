@@ -75,7 +75,7 @@ code_0BADEF {
 code_0BAE18 {
     LDA #$0008
     TSB $12
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     LDA $14
     STA $moveXAlt, X
@@ -130,7 +130,7 @@ code_0BAE18 {
     COP [StageSpriteFrame] ( #1A )
     COP [AnimOnce]
     COP [ClearFlagByte] ( #01 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     LDY $playerActor
     LDA $0010, Y

@@ -158,7 +158,7 @@ PlayerIdleEntry {
     REP #$20
     TAX 
     LDA $joypadCurrent    ; Read joypad state; scan input priority: attack > D-pad (S/N/W/E) > L/R block > idle stand
-    BIT #$0080
+    BIT #$8000
     BNE loc_02C43F
     INX 
     INX 
@@ -280,7 +280,7 @@ IdleStandEastFlagged {
     LDA $playerSpeedEw    ; Check if player has started moving (speed nonzero) → restore saved ptr to re-dispatch
     ORA $playerSpeedNs
     BNE IdleAnimReturn
-    COP [BranchIfPressed] ( #$0FB0, &IdleAnimReturn ) ; Attack ($0080), D-pad ($0F00) or L/R ($0030) down and not consumed (mask $0FB0, bit 0 clear = joypadCurrent) -> back to idle re-dispatch
+    COP [BranchIfPressed] ( #$8F30, &IdleAnimReturn ) ; Attack ($0080), D-pad ($0F00) or L/R ($0030) down and not consumed (mask $0FB0, bit 0 clear = joypadCurrent) -> back to idle re-dispatch
     DEC $24
     BMI loc_02C4BD
     RTL 
@@ -455,7 +455,7 @@ WalkEast {
 ; Returns: Z = 0 means the on-slope flag is set, and every caller then branches over its L/R block check (BNE); Z = 1 (not on a slope) lets the caller test L/R for the block stance.
 
 CheckAttackWhileWalking {
-    COP [BranchIfPressed] ( #$0080, &WalkAbortToIdle ) ; Attack button down (mask $0080) -> abort the walk; zero speed on both axes below aborts it too
+    COP [BranchIfPressed] ( #$8000, &WalkAbortToIdle ) ; Attack button down (mask $0080) -> abort the walk; zero speed on both axes below aborts it too
     LDA $playerSpeedEw
     ORA $playerSpeedNs
     BNE WalkAbortToIdle
@@ -494,7 +494,7 @@ LedgeJumpEntry {
     TRB $10
     LDA #$0200
     TSB $10
-    LDA #$0008
+    LDA #$4000
     TSB $joypadMaskStd
     COP [StagePlayerMoveXY] ( #18, #00, #18 ) ; Take-off: StagePlayerMoveXY sprite #18, then (after AnimOnce) StagePlayerMoveY sprite #19 with force move #07
     COP [AnimOnce]
@@ -564,7 +564,7 @@ LedgeJumpLand {
     TRB $10
     LDA #$0008
     TSB $10
-    LDA #$0008
+    LDA #$4000
     TRB $joypadMaskStd
     JMP $&PlayerIdleEntry
 }
@@ -596,7 +596,7 @@ CheckLedgeJumpAttack {
     RTS 
 
   loc_02C6CE:
-    COP [BranchIfPressed] ( #$0080, &LedgeJumpDropAttack )
+    COP [BranchIfPressed] ( #$8000, &LedgeJumpDropAttack )
     RTS 
 }
 
@@ -651,7 +651,7 @@ LedgeJumpDropLand {
     TRB $10
     LDA #$0008
     TSB $10
-    LDA #$0008
+    LDA #$4000
     TRB $joypadMaskStd
     JMP $&PlayerIdleEntry
 }
@@ -733,7 +733,7 @@ CameraShakeFrame {
     TSB $10
     LDA #$0800
     TSB $playerFlags
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd    ; Mask $CFFC hides the D-pad too: Up/Down are read from joypadRaw with the bit-0 masks $0801 / $0401 below
     COP [StagePlayerMoveXY] ( #26, #00, #1B )
     COP [AnimOnce]
@@ -749,7 +749,7 @@ LadderClimbNorth {
     TSB $10
     LDA #$0800
     TSB $playerFlags
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [StagePlayerMoveXY] ( #28, #00, #19 )
     COP [AnimOnce]
@@ -846,7 +846,7 @@ LadderIdleNorthFlagged {
 LadderLandBottom {
     COP [StagePlayerMoveY] ( #29, #1A ) ; Ladder bottom landing: animate exit #29, unhide the buttons ($CFFC), restore $0008 in actor flags, return to the saved ptr
     COP [AnimOnce]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     LDA #$0008
     TSB $10
@@ -856,7 +856,7 @@ LadderLandBottom {
 LadderReachTop {
     COP [StagePlayerMoveY] ( #27, #1C ) ; Ladder top exit: animate exit #27, unhide the buttons ($CFFC), restore $0008 in actor flags, return to the saved ptr
     COP [AnimOnce]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     LDA #$0008
     TSB $10
@@ -1157,7 +1157,7 @@ MovingEastWest {
     JSR $&CheckRunAttack
     JSR $&SpeedThresholdEW
     BCS loc_02CACD
-    COP [BranchIfPressed] ( #$0080, &AttackEast )
+    COP [BranchIfPressed] ( #$8000, &AttackEast )
     COP [BranchIfPressed] ( #$0030, &BlockFromWalkEast )
 
   loc_02CACD:
@@ -1187,7 +1187,7 @@ MovingToWest {
     JSR $&CheckRunAttack
     JSR $&SpeedThresholdEW
     BCS loc_02CB05
-    COP [BranchIfPressed] ( #$0080, &AttackWest )
+    COP [BranchIfPressed] ( #$8000, &AttackWest )
     COP [BranchIfPressed] ( #$0030, &BlockFromWalkWest )
 
   loc_02CB05:
@@ -1238,7 +1238,7 @@ MovingNorthSouth {
     JSR $&CheckRunAttack
     JSR $&SpeedThresholdNS
     BCS loc_02CB55
-    COP [BranchIfPressed] ( #$0080, &AttackNorth )
+    COP [BranchIfPressed] ( #$8000, &AttackNorth )
     COP [BranchIfPressed] ( #$0030, &BlockFromWalkNorth )
 
   loc_02CB55:
@@ -1268,7 +1268,7 @@ MovingToSouth {
     JSR $&CheckRunAttack
     JSR $&SpeedThresholdNS
     BCS loc_02CB8D
-    COP [BranchIfPressed] ( #$0080, &AttackSouth )
+    COP [BranchIfPressed] ( #$8000, &AttackSouth )
     COP [BranchIfPressed] ( #$0030, &BlockFromWalkSouth )
 
   loc_02CB8D:
@@ -1296,7 +1296,7 @@ CheckRunAttack {
     LDA $playerFlags
     BIT #$1000            ; Skip on a slope (playerFlags $1000 set)
     BNE loc_02CBB4
-    COP [BranchIfPressed] ( #$0080, &RunAttackSpeedCheck ) ; Attack button down (mask $0080) -> RunAttackSpeedCheck, which needs |speed| >= 3 on either axis
+    COP [BranchIfPressed] ( #$8000, &RunAttackSpeedCheck ) ; Attack button down (mask $0080) -> RunAttackSpeedCheck, which needs |speed| >= 3 on either axis
 
   loc_02CBB4:
     RTS 
@@ -1457,7 +1457,7 @@ FreezeCameraForAttack {
 RunAttackFlagSetup {
     LDA #$0200            ; Psycho Slider flag setup: set $0200 actor flag, consume attack button, set $0802 playerFlags
     TSB $10
-    LDA #$0080
+    LDA #$8000
     TSB $joypadHeld
     LDA #$0802
     TSB $playerFlags
@@ -1475,7 +1475,7 @@ UnfreezeCameraAfterAttack {
 RunAttackCleanup {
     LDA #$0200            ; Psycho Slider cleanup: clear $0200 actor flag, consume attack button, clear $0002 playerFlags
     TRB $10
-    LDA #$0080
+    LDA #$8000
     TSB $joypadHeld
     LDA #$0002
     TRB $playerFlags
@@ -1550,7 +1550,7 @@ AttackSouthWallPush {
     RTL 
 
   loc_02CD52:
-    COP [BranchIfPressed] ( #$0080, &AttackSouth ) ; Animation ended: attack button pressed again ($0080) restarts AttackSouth (combo); otherwise AttackFinish
+    COP [BranchIfPressed] ( #$8000, &AttackSouth ) ; Animation ended: attack button pressed again ($0080) restarts AttackSouth (combo); otherwise AttackFinish
     JMP $&AttackFinish
 }
 
@@ -1613,7 +1613,7 @@ AttackNorthWallPush {
     RTL 
 
   loc_02CDD3:
-    COP [BranchIfPressed] ( #$0080, &AttackNorth )
+    COP [BranchIfPressed] ( #$8000, &AttackNorth )
     JMP $&AttackFinish
 }
 
@@ -1675,7 +1675,7 @@ AttackWestWallPush {
     RTL 
 
   loc_02CE51:
-    COP [BranchIfPressed] ( #$0080, &AttackWest )
+    COP [BranchIfPressed] ( #$8000, &AttackWest )
     JMP $&AttackFinish
 }
 
@@ -1737,7 +1737,7 @@ AttackEastWallPush {
     RTL 
 
   loc_02CECF:
-    COP [BranchIfPressed] ( #$0080, &AttackEast )
+    COP [BranchIfPressed] ( #$8000, &AttackEast )
     JMP $&AttackFinish
 }
 
@@ -1750,7 +1750,7 @@ AttackRedirect {
     LDA $joypadCurrent    ; Any D-pad direction held ($0F00)? If none go to AttackFinish; else un-consume the attack bit ($0080) in joypadHeld, then fall into AttackFinish
     BIT #$0F00
     BEQ AttackFinish
-    LDA #$0080
+    LDA #$8000
     TRB $joypadHeld
 }
 
@@ -1769,7 +1769,7 @@ AttackInit {
     LDA $joypadCurrent    ; Keep only the D-pad bits of joypadCurrent, set joypadHeld = D-pad | attack (both consumed), clear actor $0100, play the form SFX
     AND #$0F00
     STA $joypadCurrent
-    ORA #$0080
+    ORA #$8000
     STA $joypadHeld
     LDA #$0100
     TRB $10

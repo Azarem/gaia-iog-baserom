@@ -37,7 +37,7 @@ code_06D171 {
     COP [MarkSolidAbs] ( #0B, #0C )
     COP [WaitOnFlagByte] ( #01, #01 )
     COP [WaitOnFlagByte] ( #8A, #01 )
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     SEP #$20
     LDA #$00

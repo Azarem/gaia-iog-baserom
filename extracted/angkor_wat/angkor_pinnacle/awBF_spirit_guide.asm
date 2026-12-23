@@ -36,7 +36,7 @@ awBF_spirit_guide [
 ]
 
 code_089AD4 {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_089C5B )
@@ -62,7 +62,7 @@ code_089AD4 {
     COP [SetFlagByte] ( #BE )
 
   code_089B1F:
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [Die]
 }
@@ -73,7 +73,7 @@ code_089B27 {
 }
 
 code_089B31 {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_089EAB )
@@ -89,7 +89,7 @@ code_089B31 {
 }
 
 code_089B54 {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_089EFC )

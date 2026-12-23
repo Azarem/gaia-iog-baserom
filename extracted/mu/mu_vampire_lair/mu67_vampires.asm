@@ -175,7 +175,7 @@ code_0AF27E {
     LDA $sceneCurrent
     CMP #$0067
     BNE loc_0AF2A2
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [PlaySoundCh1] ( #0E )
     COP [WaitByte] ( #0E )
@@ -187,7 +187,7 @@ code_0AF27E {
     COP [WaitByte] ( #27 )
 
   loc_0AF2A2:
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     COP [WaitByte] ( #77 )
     COP [SetFlagByte] ( #02 )

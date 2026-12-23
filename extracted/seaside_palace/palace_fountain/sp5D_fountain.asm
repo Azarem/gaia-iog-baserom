@@ -29,14 +29,14 @@ sp5D_fountain [
 ]
 
 code_069412 {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_0694AA )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [WaitOnFlagByte] ( #0E, #01 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     LDY $playerActor
     LDA $0014, Y
@@ -74,7 +74,7 @@ code_069412 {
     COP [ClearFlagByte] ( #0F )
     COP [SetFlagByte] ( #70 )
     COP [ClearSolidAbs] ( #0D, #0F )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
 }
 

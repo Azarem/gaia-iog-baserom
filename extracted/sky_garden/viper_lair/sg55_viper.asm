@@ -135,12 +135,12 @@ sg55_viper [
     STA $reviveWarpBank
     LDA #$&binary_0AD93D
     STA $reviveWarpPtr
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #01 )
     COP [StartMusic] ( #0F )
     COP [WaitByte] ( #27 )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     LDA $playerYPos

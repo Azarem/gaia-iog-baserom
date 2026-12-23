@@ -117,7 +117,7 @@ RunActors_Normal {
     LDA $playerFlags
     BIT #$0008            ; Bit 3 ($0008) = combat lock; strip the attack button ($0080) from joypadCurrent while set
     BEQ loc_03CB07
-    LDA #$0080
+    LDA #$8000
     TRB $joypadCurrent
 
   loc_03CB07:

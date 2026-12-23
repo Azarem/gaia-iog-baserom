@@ -130,7 +130,7 @@ code_04C721 {
     LDA #$0301
     STA $gfxCacheIdxA
     COP [QueueMapChange] ( #0B, #$00E8, #$00A0, #83, #$3200 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [Die]
 }

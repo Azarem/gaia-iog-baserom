@@ -35,7 +35,7 @@ sg55_mystic_statue [
 
   loc_0ACE3F:
     COP [BranchOnFlagByte] ( #F9, #01, &code_0ACE81 )
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #3B )
     COP [PrintDialogString] ( &dialogstring_0ACF0E )

@@ -48,7 +48,7 @@ mu66_rama_spirits [
     LDA #$0005
     STA $0024, Y
     COP [WaitOnFlagByte] ( #0F, #01 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     SEP #$20
     LDA #$80

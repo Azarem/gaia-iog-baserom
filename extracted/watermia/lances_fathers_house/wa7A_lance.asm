@@ -16,13 +16,13 @@ wa7A_lance [
     COP [SetInteractHandler] ( &code_07AB6B )
     COP [MarkSolidHere]
     COP [WaitOnFlagByte] ( #02, #01 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [StartMusic] ( #1B )
     STZ $srcCacheMusic+1
     COP [WaitByte] ( #3B )
     COP [PrintDialogString] ( &dialogstring_07AB82 )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     COP [SetInteractHandler] ( &code_07AB6F )
     COP [WaitOnFlagByte] ( #90, #01 )
@@ -33,7 +33,7 @@ wa7A_lance [
 ]
 
 code_07AB34 {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [ClearSolidHere]
     COP [StageSpriteMoveX] ( #18, #02 )
@@ -49,7 +49,7 @@ code_07AB34 {
     COP [AnimOnce]
     COP [StageSpriteMoveY] ( #17, #11 )
     COP [AnimOnce]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 }
 

@@ -44,7 +44,7 @@ dm43_elevator [
 ]
 
 code_0AA5CE {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [SetEntryHere]
 
@@ -63,7 +63,7 @@ code_0AA5CE {
     BRA loc_0AA5D6
 
   loc_0AA5F5:
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 
@@ -76,7 +76,7 @@ code_0AA5CE {
 }
 
 code_0AA60D {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [SetEntryHere]
 
@@ -95,7 +95,7 @@ code_0AA60D {
     BRA loc_0AA615
 
   loc_0AA634:
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 

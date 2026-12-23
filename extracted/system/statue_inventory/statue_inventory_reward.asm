@@ -61,7 +61,7 @@ statue_inventory_reward [
 ; Actor entry (flow steps 1 and 2 of the block note): joypadMaskStd |= $FFFC (every button hidden), NudgePosition (8, 8), metasprite and flags setup, then the direct screen register writes.
 
   StatueRewardEntry:
-    LDA #$FFFC            ; Hide every button (build value $FFFC; transforms.json rewrites the vanilla $FFF0); the ceremony takes no input
+    LDA #$FFF0            ; Hide every button (build value $FFFC; transforms.json rewrites the vanilla $FFF0); the ceremony takes no input
     TSB $joypadMaskStd
     COP [NudgePosition] ( #08, #08 )
     COP [SetMetasprite] ( @inventory_spritemap )

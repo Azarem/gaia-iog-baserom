@@ -26,7 +26,7 @@ sc06_monologue [
 ]
 
 code_04A47B {
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     SEP #$20
     LDA #$04
@@ -47,12 +47,12 @@ code_04A47B {
 }
 
 code_04A4B4 {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #3B )
     COP [SetFlagByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_04A582 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 }
 

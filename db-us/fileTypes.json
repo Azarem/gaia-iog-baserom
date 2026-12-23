@@ -58,5 +58,10 @@
         "header": 4,
         "type": "Meta17",
         "compressed": true
+    },
+    "Filler": {
+        "extension": "fill",
+        "type": "Unknown",
+        "pinnedOnly": true
     }
 }

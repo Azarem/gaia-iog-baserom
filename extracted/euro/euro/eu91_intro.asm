@@ -20,7 +20,7 @@ eu91_intro [
     COP [BranchOnFlagByte] ( #A5, #01, &code_07BEB2 )
     LDA #$0008
     TSB $12
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     LDY $playerActor
     LDA $0010, Y
@@ -56,7 +56,7 @@ eu91_intro [
     LDA #$0404
     STA $gfxCacheIdxB
     COP [QueueMapChange] ( #96, #$00A0, #$0090, #03, #$1100 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 

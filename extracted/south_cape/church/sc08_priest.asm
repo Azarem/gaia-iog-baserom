@@ -23,7 +23,7 @@ sc08_priest [
 ]
 
 code_048AA3 {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     LDA #$0400
     STA $gfxCacheIdxB

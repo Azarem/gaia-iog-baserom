@@ -190,7 +190,7 @@ DiaryMainMenuEntry {
     COP [SetEntryHere]
     COP [BranchIfPressed] ( #$0800, &DiaryTabCursorUp ) ; Up → previous tab
     COP [BranchIfPressed] ( #$0400, &DiaryTabCursorDown ) ; Down → next tab
-    COP [BranchIfPressed] ( #$8000, &DiaryTabConfirm ) ; A → confirm selection
+    COP [BranchIfPressed] ( #$0080, &DiaryTabConfirm ) ; A → confirm selection
     RTL 
 }
 
@@ -286,8 +286,8 @@ DiaryStartJourney {
     COP [SetEntryFar] ( @DiaryStartSlotLoop ) ; Re-arm the slot loop (DiaryCameraPan set its own entry while panning)
     COP [BranchIfPressed] ( #$0800, &DiaryStartSlotUp ) ; Up → previous slot
     COP [BranchIfPressed] ( #$0400, &DiaryStartSlotDown ) ; Down → next slot
-    COP [BranchIfPressed] ( #$8000, &DiaryStartLoadConfirm ) ; A → confirm slot
-    COP [BranchIfPressed] ( #$4000, &DiaryStartCancel ) ; B → cancel, return to main menu
+    COP [BranchIfPressed] ( #$0080, &DiaryStartLoadConfirm ) ; A → confirm slot
+    COP [BranchIfPressed] ( #$8000, &DiaryStartCancel ) ; B → cancel, return to main menu
     RTL 
 }
 
@@ -400,10 +400,10 @@ DiaryStartLoadConfirm {
 
   DiaryNewGameSettingsLoop:
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$8300, &DiarySettingsToggle ) ; A / Left / Right: act on the current row
+    COP [BranchIfPressed] ( #$0380, &DiarySettingsToggle ) ; A / Left / Right: act on the current row
     COP [BranchIfPressed] ( #$0800, &DiarySettingsUp ) ; Up: previous row
     COP [BranchIfPressed] ( #$0400, &DiarySettingsDown ) ; Down: next row
-    COP [BranchIfPressed] ( #$4000, &DiaryNewGameCancel ) ; B: back to the slot list
+    COP [BranchIfPressed] ( #$8000, &DiaryNewGameCancel ) ; B: back to the slot list
     RTL 
 }
 
@@ -426,7 +426,7 @@ DiaryNewGameCancel {
 ; A / Left / Right on the arrangement screen. Row 0 (Start Journey): only A acts (DiarySettingsRow0StartGame -> DiaryNewGameStart). Row 1 (Sound): toggle $0D90 and redraw its text. Row 2 (Button Type): toggle $0D8E (DiarySettingsToggleButtonType) and redraw its legend.
 
 DiarySettingsToggle {
-    LDA #$8300
+    LDA #$0380
     TSB $joypadHeld
     LDA $0D98
     BEQ DiarySettingsRow0StartGame ; Row 0 (Start Journey): only A acts
@@ -439,7 +439,7 @@ DiarySettingsToggle {
     STA $0D90
     COP [PrintDialogStringAlt] ( &dialogstring_0BF625 )
     COP [RunBg3Script] ( @system_strings.consolestring_01EADC )
-    LDA #$8300
+    LDA #$0380
     TSB $joypadHeld
     JMP $&DiaryNewGameSettingsLoop
 
@@ -455,14 +455,14 @@ DiarySettingsToggle {
     STA $0D8E
     COP [PrintDialogStringAlt] ( &dialogstring_0BF630 )
     COP [RunBg3Script] ( @system_strings.consolestring_01EADC )
-    LDA #$8300
+    LDA #$0380
     TSB $joypadHeld
     JMP $&DiaryNewGameSettingsLoop
 
 ; Row 0 (or no value row): A starts the game.
 
   DiarySettingsRow0StartGame:
-    COP [BranchIfPressed] ( #$8000, &DiaryNewGameStart )
+    COP [BranchIfPressed] ( #$0080, &DiaryNewGameStart )
     RTL 
 }
 
@@ -737,8 +737,8 @@ DiarySndBtnTab {
     COP [SetEntryHereAndYield]
     COP [BranchIfPressed] ( #$0800, &DiaryEraseSlotUp )
     COP [BranchIfPressed] ( #$0400, &DiaryEraseSlotDown )
-    COP [BranchIfPressed] ( #$8000, &DiarySndBtnSlotConfirm )
-    COP [BranchIfPressed] ( #$4000, &DiarySndBtnCancel )
+    COP [BranchIfPressed] ( #$0080, &DiarySndBtnSlotConfirm )
+    COP [BranchIfPressed] ( #$8000, &DiarySndBtnCancel )
     RTL 
 }
 
@@ -790,10 +790,10 @@ DiarySndBtnSlotConfirm {
 
   DiarySndBtnEditLoop:
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$8300, &DiarySndBtnOptionToggle )
+    COP [BranchIfPressed] ( #$0380, &DiarySndBtnOptionToggle )
     COP [BranchIfPressed] ( #$0800, &DiarySettingsUp )
     COP [BranchIfPressed] ( #$0400, &DiarySettingsDown )
-    COP [BranchIfPressed] ( #$4000, &DiarySndBtnEditCancel )
+    COP [BranchIfPressed] ( #$8000, &DiarySndBtnEditCancel )
     RTL 
 }
 
@@ -866,7 +866,7 @@ DiarySndBtnOptionToggle {
     STA $0D90
     COP [PrintDialogStringAlt] ( &dialogstring_0BF625 )
     COP [RunBg3Script] ( @system_strings.consolestring_01EADC )
-    LDA #$8300
+    LDA #$0380
     TSB $joypadHeld
     JMP $&DiarySndBtnEditLoop
 
@@ -882,14 +882,14 @@ DiarySndBtnOptionToggle {
     STA $0D8E
     COP [PrintDialogStringAlt] ( &dialogstring_0BF630 )
     COP [RunBg3Script] ( @system_strings.consolestring_01EADC )
-    LDA #$8300
+    LDA #$0380
     TSB $joypadHeld
     JMP $&DiarySndBtnEditLoop
 
 ; Row 0 (End Changes): A saves via DiarySndBtnSaveConfirm.
 
   DiarySndBtnRow0SaveChanges:
-    COP [BranchIfPressed] ( #$8000, &DiarySndBtnSaveConfirm )
+    COP [BranchIfPressed] ( #$0080, &DiarySndBtnSaveConfirm )
     RTL 
 }
 
@@ -1040,8 +1040,8 @@ DiaryCopyTab {
     COP [SetEntryHereAndYield]
     COP [BranchIfPressed] ( #$0800, &DiaryCopySourceUp )
     COP [BranchIfPressed] ( #$0400, &DiaryCopySourceDown )
-    COP [BranchIfPressed] ( #$8000, &DiaryCopySourceConfirm )
-    COP [BranchIfPressed] ( #$4000, &DiaryCopyCancel )
+    COP [BranchIfPressed] ( #$0080, &DiaryCopySourceConfirm )
+    COP [BranchIfPressed] ( #$8000, &DiaryCopyCancel )
     RTL 
 }
 
@@ -1091,7 +1091,7 @@ DiaryCopySourceDown {
 
 DiaryCopyCancel {
     COP [PlaySoundCh2] ( #0D )
-    LDA #$4000
+    LDA #$8000
     TSB $joypadHeld
     JSR $&DiaryMenuClearVram
     JMP $&DiaryMainMenuEntry
@@ -1138,8 +1138,8 @@ DiaryCopySourceConfirm {
     COP [SetEntryHereAndYield]
     COP [BranchIfPressed] ( #$0800, &DiaryCopyTargetUp )
     COP [BranchIfPressed] ( #$0400, &DiaryCopyTargetDown )
-    COP [BranchIfPressed] ( #$8000, &DiaryCopyExecute )
-    COP [BranchIfPressed] ( #$4000, &DiaryCopyTargetCancel )
+    COP [BranchIfPressed] ( #$0080, &DiaryCopyExecute )
+    COP [BranchIfPressed] ( #$8000, &DiaryCopyTargetCancel )
     RTL 
 }
 
@@ -1292,8 +1292,8 @@ DiaryEraseTab {
     COP [SetEntryHereAndYield]
     COP [BranchIfPressed] ( #$0800, &DiaryEraseSlotUp )
     COP [BranchIfPressed] ( #$0400, &DiaryEraseSlotDown )
-    COP [BranchIfPressed] ( #$8000, &DiaryEraseSlotConfirm )
-    COP [BranchIfPressed] ( #$4000, &DiaryEraseCancel )
+    COP [BranchIfPressed] ( #$0080, &DiaryEraseSlotConfirm )
+    COP [BranchIfPressed] ( #$8000, &DiaryEraseCancel )
     RTL 
 }
 
@@ -1414,7 +1414,7 @@ diary_erase_confirm_table [
 ; No / cancel: consume the press and return to the Erase tab. The vanilla button-remap restore that follows in the line-tracked text is stripped from the plain extraction by transforms.json.
 
 DiaryEraseDecline {
-    LDA #$4000
+    LDA #$8000
     TSB $joypadHeld
     JMP $&DiaryEraseTab
 }
@@ -1512,7 +1512,7 @@ DiaryMenuClearVram {
 
 DiaryCursorNav_noref {
     COP [BranchIfPressed] ( #$8000, &DiaryCursorConfirm )
-    COP [BranchIfPressed] ( #$0020, &DiaryCursorCancel )
+    COP [BranchIfPressed] ( #$6040, &DiaryCursorCancel )
     COP [BranchIfPressed] ( #$0800, &DiaryCursorMoveUp )
     COP [BranchIfPressed] ( #$0400, &DiaryCursorMoveDown )
     LDA $14

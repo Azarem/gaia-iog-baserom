@@ -109,7 +109,7 @@ code_0B8060 {
 
   loc_0B8073:
     COP [WaitOnFlagWord] ( #$016A, #01 )
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #3B )
     COP [PrintDialogString] ( &dialogstring_0B80B5 )
@@ -222,12 +222,12 @@ code_0B81BE {
     COP [ClearSolidAbs] ( #10, #2A )
     COP [ClearSolidAbs] ( #0F, #2B )
     COP [ClearSolidAbs] ( #10, #2B )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1F )
     COP [StartMusic] ( #0F )
     COP [WaitByte] ( #3B )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
 
   code_0B81E3:

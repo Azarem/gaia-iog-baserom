@@ -59,7 +59,7 @@
 GameOverSequence {
     LDA #$0040            ; Player $10 |= $0040: dead (read by shadow_shimmer)
     TSB $10
-    LDA #$FFFC            ; Mask every button and the D-pad (Start and Select too)
+    LDA #$FFF0            ; Mask every button and the D-pad (Start and Select too)
     TSB $joypadMaskStd
     COP [WaitByte] ( #20 ) ; WaitByte #20 = 33 ticks
     COP [SpawnThinker] ( @DeathPaletteFadeThinker ) ; Palette bundles $10 then $0E
@@ -231,7 +231,7 @@ GameOverSparkleOrbitB {
 ; Actor spawned by player_character at the start of the scene after a death (gameOverWakeupFlag set). Masks the joypad except Select and Start, clears the flag, waits 3 ticks (WaitByte #02), prints the line for characterForm (0 Will, 1 Freedan, 2 Shadow), unmasks and dies. The label sits inside the GameOverSparkleOrbitB block but is a separate entry.
 
   DeathWakeupMessage:
-    LDA #$CFFC            ; Mask every button except Select and Start
+    LDA #$CFF0            ; Mask every button except Select and Start
     TSB $joypadMaskStd
     STZ $gameOverWakeupFlag ; Consume the flag set by GameOverSequence
     COP [WaitByte] ( #02 )
@@ -256,7 +256,7 @@ GameOverSparkleOrbitB {
 ; Unmask the joypad ($CFFC) and die.
 
   DeathWakeupUnmask:
-    LDA #$CFFC            ; Unmask
+    LDA #$CFF0            ; Unmask
     TRB $joypadMaskStd
     COP [Die]
 }

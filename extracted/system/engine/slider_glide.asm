@@ -412,13 +412,13 @@ LockPlayerForGlide {
 
 UnlockPlayerAfterGlide {
     STZ $abilityDamageBonus ; Zero abilityDamageBonus ($09E0), the ability damage bonus set for the slide; the slide's own cleanup is skipped, so zero it here
-    LDA #$CFFC            ; Clear the consumed-button bits from joypadMaskStd (the mask differs from the vanilla ROM after the button remap)
+    LDA #$CFF0            ; Clear the consumed-button bits from joypadMaskStd (the mask differs from the vanilla ROM after the button remap)
     TRB $joypadMaskStd
     LDA #$0008            ; $10 bit $0008 = collision-aware movement back on
     TSB $10
     LDA #$0200            ; Clear $0200 (ignore enemy contact, set by RunAttackFlagSetup)
     TRB $10
-    LDA #$0080            ; Consume the attack press in joypadHeld (the bit differs from the vanilla ROM after the button remap) so no new attack starts on exit
+    LDA #$8000            ; Consume the attack press in joypadHeld (the bit differs from the vanilla ROM after the button remap) so no new attack starts on exit
     TSB $joypadHeld
     LDA #$0002            ; Clear playerFlags $0002 (body slam/charge attack flag)
     TRB $playerFlags

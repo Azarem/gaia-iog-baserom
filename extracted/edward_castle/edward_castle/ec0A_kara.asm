@@ -54,7 +54,7 @@ code_04CBAA {
 }
 
 code_04CBBD {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [PrintDialogString] ( &dialogstring_04CC96 )
     COP [WaitByte] ( #1D )
@@ -72,7 +72,7 @@ code_04CBBD {
     COP [WaitOnFlagByte] ( #03, #00 )
     COP [PrintDialogString] ( &dialogstring_04CDC0 )
     COP [SetFlagByte] ( #19 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 }
 

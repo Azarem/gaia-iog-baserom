@@ -26,7 +26,7 @@ na4B_buried_tile [
     COP [WaitOnFlagByte] ( #09, #01 )
     COP [SetInteractHandler] ( &code_05E6AD )
     COP [WaitOnFlagByte] ( #0F, #01 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     LDA #$00E0
     STA $orbitAngle, X

@@ -95,12 +95,12 @@ code_05D7CB {
     ADC #$0003
     STA $jewelsCollected
     CLD 
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #77 )
     COP [ClearFlagByte] ( #00 )
     COP [PrintDialogString] ( &dialogstring_05D819 )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     LDA #$0080
     TSB $displayModeFlags

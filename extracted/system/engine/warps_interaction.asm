@@ -441,7 +441,7 @@ ChestOpeningActor {
     TXA 
     TYX 
     TAY 
-    LDA #$CFFC            ; Mask $CFFC in joypadMaskStd: every button except Select/Start
+    LDA #$CFF0            ; Mask $CFFC in joypadMaskStd: every button except Select/Start
     TSB $joypadMaskStd
     LDY $playerActor      ; Player: flag $1000 (keeps running) and switch to the idle animation state
     LDA $0012, Y
@@ -486,7 +486,7 @@ ChestOpeningActor {
     STA $0002, Y
     LDA #$&player_transition_handlers.RestorePlayerControlDirect
     JSR $&SetAnimStatePointer
-    LDA #$CFFC            ; Unmask the joypad ($CFFC)
+    LDA #$CFF0            ; Unmask the joypad ($CFFC)
     TRB $joypadMaskStd
     COP [SpawnAfterFlags] ( @hdma_dma_spc.SpcTransferMusicData, #$2000 ) ; Child 2: SpcTransferMusicData for the saved scene music
     CPY #$1FC0

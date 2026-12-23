@@ -5,6 +5,7 @@
     "sfxType": "Striped",
     "sfxPack": "Individual",
     "uncompress": true,
+  "keepPacked": true,
     "memoryMode": "Hi",
     "cpuMode": "Fast",
     "chipset": 2,

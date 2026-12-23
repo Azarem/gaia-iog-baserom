@@ -30,7 +30,7 @@ sF0_class_dismissed [
     STA $backdropColors
     REP #$20
     STZ $actorLimitThreshold
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [SpawnAfter] ( @code_09DC2D )
     COP [SpawnAfterAbsFlags] ( @code_09DC63, #$0098, #$0078, #$1000 )

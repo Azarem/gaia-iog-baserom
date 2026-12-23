@@ -56,7 +56,7 @@ code_0999CB {
 }
 
 code_0999CC {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #0F )
     LDY $playerActor
@@ -102,7 +102,7 @@ code_0999CC {
     COP [PrintDialogString] ( &dialogstring_099A70 )
     LDA #$0800
     TSB $10
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetInteractHandler] ( &code_099A49 )
     COP [SetEntryHere]

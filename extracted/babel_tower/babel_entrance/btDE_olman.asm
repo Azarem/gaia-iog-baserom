@@ -32,7 +32,7 @@ btDE_olman [
     COP [MarkSolidHere]
     COP [SetInteractHandler] ( &code_0988D2 )
     COP [WaitOnFlagByte] ( #01, #01 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [SetInteractHandler] ( #$0000 )
     COP [SpawnAfterOffsetFlags] ( @code_0988DA, #$0000, #$FFE0, #$1800 )
@@ -75,7 +75,7 @@ code_098891 {
     LDY $playerActor
     LDA #$0001
     STA $0028, Y
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_098CAA )

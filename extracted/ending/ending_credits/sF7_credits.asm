@@ -78,7 +78,7 @@ sF7_credits [
     REP #$20
     LDA #$0000
     STA $cgramPalette
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [Decompress] ( @gfx_sc02_main_characters, $mode7Tilemap )
     LDY #$4000

@@ -35,10 +35,12 @@
         "names": "node src/index.ts names",
         "flags": "node src/index.ts flags",
         "export": "node src/index.ts export",
-        "test": "node --test \"test/*.test.ts\""
+        "test": "node --test \"test/*.test.ts\"",
+        "test:rom": "node --env-file-if-exists=.env.local src/index.ts test",
+        "test:rom-jp": "node --env-file-if-exists=.env.local src/index.ts test-jp"
     },
     "dependencies": {
-        "@gaialabs/core": "1.0.12"
+        "@gaialabs/core": "1.0.14"
     },
     "devDependencies": {
         "@types/node": "^24.0.0",

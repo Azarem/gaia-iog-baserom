@@ -18,7 +18,7 @@ fr32_showman [
     COP [MarkSolidHere]
     COP [SetInteractHandler] ( &code_05BDB6 )
     COP [WaitOnFlagByte] ( #0F, #01 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [StageSpriteLoop] ( #04, #3C )
     COP [AnimLoop]
@@ -29,7 +29,7 @@ fr32_showman [
     COP [AnimLoop]
     COP [StageSpriteLoopMoveX] ( #08, #04, #04 )
     COP [AnimLoop]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [Die]
 } >

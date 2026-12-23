@@ -23,7 +23,7 @@ sFC_title_start_handler [
 ; Title-scene variant: suppress the buttons, wait 540 ticks (WaitWord #$021B), then join the shared poll loop.
 
   TitleStartDelayedInit:
-    LDA #$FFFC            ; Suppress nearly all buttons in joypadCurrent (Start is polled from joypadRaw)
+    LDA #$FFF0            ; Suppress nearly all buttons in joypadCurrent (Start is polled from joypadRaw)
     TSB $joypadMaskStd
     COP [WaitWord] ( #$021B ) ; WaitWord #$021B = 540 ticks (~9 sec) before accepting input
     BRA TitleStartPollLoop ; Join the shared poll loop
@@ -36,7 +36,7 @@ sFC_title_start_poll [
 ; Prologue-scene variant (spawned as sFC_title_start_poll): suppress the buttons and poll immediately.
 
   TitleStartPollInit:
-    LDA #$FFFC            ; Suppress nearly all buttons in joypadCurrent (Start is polled from joypadRaw)
+    LDA #$FFF0            ; Suppress nearly all buttons in joypadCurrent (Start is polled from joypadRaw)
     TSB $joypadMaskStd
 
 ; Shared poll loop: re-enter every frame; Start (read from joypadRaw) -> TitleToDiaryTransition, otherwise RTL.

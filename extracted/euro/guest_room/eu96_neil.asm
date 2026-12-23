@@ -16,13 +16,13 @@ eu96_neil [
     COP [BranchOnFlagByte] ( #AA, #01, &code_07DB5F )
     COP [BranchOnFlagByte] ( #A4, #01, &code_07DB5D )
     COP [SetFlagByte] ( #A4 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_07DBE9 )
     COP [StageSpriteLoopMoveY] ( #16, #02, #01 )
     COP [AnimLoop]
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 } >
 ]
@@ -32,7 +32,7 @@ code_07DB5D {
 }
 
 code_07DB5F {
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [SetTilePos] ( #0A, #11 )
     COP [WaitByte] ( #1D )
@@ -62,7 +62,7 @@ code_07DB5F {
     COP [PrintDialogString] ( &dialogstring_07DDD2 )
     COP [SetFlagByte] ( #AB )
     COP [SetInteractHandler] ( &code_07DBE4 )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 

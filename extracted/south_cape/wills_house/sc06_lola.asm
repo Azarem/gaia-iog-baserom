@@ -94,7 +94,7 @@ code_049934 {
     COP [WaitOnFlagByte] ( #0B, #01 )
     COP [PrintDialogString] ( &dialogstring_049B82 )
     COP [SetFlagByte] ( #3E )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 
   loc_049954:
@@ -124,7 +124,7 @@ code_049968 {
 }
 
 code_049985 {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [SetFlagByte] ( #35 )
     COP [StartMusic] ( #19 )
@@ -142,7 +142,7 @@ code_049985 {
   loc_0499AA:
     COP [StartMusic] ( #1C )
     COP [WaitByte] ( #59 )
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
 }
 
@@ -167,7 +167,7 @@ code_0499C0 {
 
 code_0499C5 {
     COP [PrintDialogString] ( &dialogstring_049B18 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [SetFlagByte] ( #0A )
     RTL 

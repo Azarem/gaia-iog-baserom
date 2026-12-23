@@ -22,11 +22,11 @@ ec0C_force_hint [
     RTL 
 
   loc_04DCA8:
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #27 )
     COP [PrintDialogString] ( &dialogstring_04DCBD )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 
   loc_04DCBB:

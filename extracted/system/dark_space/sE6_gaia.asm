@@ -102,7 +102,7 @@ code_list_08D7E2 [
 ; Leaves the Dark Space: masks input, hides the player, plays the dissolve at his spot, waits 30 ticks (WaitByte #1D) and fills the warp words from $0B12 / $0B08 / $0B0C / $0B10 (see the block note). The scene change itself is done by the warp words and the next frame's transition.
 
 DarkSpaceExit {
-    LDA #$FFFC            ; Mask all joypad input
+    LDA #$FFF0            ; Mask all joypad input
     TSB $joypadMaskStd
     LDY $playerActor
     LDA $0010, Y          ; Hide player sprite (bit 13)
@@ -578,10 +578,10 @@ DS_AuraToShadow {
 ; Gaia talk: 6-tick pause (WaitByte #05) with input masked, voice sparkle on, intro text on the first visit (event flag $DC), then GaiaHealAndHints.
 
 GaiaDialogueEntry {
-    LDA #$FFFC            ; Brief input mask
+    LDA #$FFF0            ; Brief input mask
     TSB $joypadMaskStd
     COP [WaitByte] ( #05 ) ; WaitByte #05 = 6 ticks
-    LDA #$FFFC            ; Unmask input
+    LDA #$FFF0            ; Unmask input
     TRB $joypadMaskStd
     LDY $06               ; $06 = the last child spawned = GaiaVoiceSparkle
     LDA #$FFFF            ; Voice sparkle on ($24 = $FFFF)
@@ -599,7 +599,7 @@ GaiaHealAndHints {
     CMP $playerMaxHp      ; Already at full HP?
     BEQ GaiaHintSearchStart ; Yes → skip healing
     COP [PrintDialogString] ( &dialogstring_08DE4D ) ; "It looks like you're hurt..."
-    LDA #$FFFC            ; Mask input during heal
+    LDA #$FFF0            ; Mask input during heal
     TSB $joypadMaskStd
     LDA #$0028            ; Heal request 40: UpdateHUD adds 1 HP per 8 frames (SFX $0D) until HP = max
     STA $hpToHeal
@@ -683,7 +683,7 @@ GaiaHintNotFoundSave {
 ; Save prompt, shared end of every hint handler: unmask input, 'Record what's happened so far?' with Record / Don't record.
 
   GaiaSavePrompt:
-    LDA #$FFFC            ; Unmask input for menu navigation
+    LDA #$FFF0            ; Unmask input for menu navigation
     TRB $joypadMaskStd
     COP [PrintDialogString] ( &dialogstring_08DDCB ) ; "Record what's happened so far?"
     COP [DialogueOptions] ( #02, #02, &code_list_08DBAB ) ; 2 options, cursor at 2nd
@@ -705,10 +705,10 @@ GaiaSaveConfirm {
     LDA $0D8C             ; Current save slot number
     JSL $@save_system.SaveGameState_Scene ; Write event flags to SRAM
     COP [PlaySoundCh1] ( #29 ) ; Save confirmation jingle
-    LDA #$FFFC            ; Mask input during jingle
+    LDA #$FFF0            ; Mask input during jingle
     TSB $joypadMaskStd
     COP [WaitByte] ( #3B ) ; WaitByte #3B = 60 ticks for the jingle
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [PrintDialogString] ( &dialogstring_08DDFE ) ; "Continue your journey?"
     COP [DialogueOptions] ( #02, #01, &code_list_08DBD4 ) ; Yes/No
@@ -742,7 +742,7 @@ GaiaThenRest {
     LDY $06
     LDA #$0000            ; Voice sparkle off ($24 = 0)
     STA $0024, Y
-    LDA #$FFFC            ; Mask input during animation
+    LDA #$FFF0            ; Mask input during animation
     TSB $joypadMaskStd
     LDY $playerActor
     LDA $0010, Y          ; Hide player sprite
@@ -996,7 +996,7 @@ GaiaHint_AuraItem {
     COP [BranchIfHasItem] ( #24, &GaiaHint_AuraDesc )
     COP [GiveItem] ( #24, &GaiaHint_AuraFull )
     COP [PrintDialogString] ( &dialogstring_08E66C )
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [StartMusic] ( #18 )
     COP [WaitByte] ( #59 )
@@ -1205,7 +1205,7 @@ AbilityOrbActor {
 ; The player stands at the statue: input masked, 6 ticks (WaitByte #05), LookupAbilityForm decides the form. Will ability: Freedan / Shadow -> Transform_FreedanToWill. Freedan ability: Will -> Transform_WillToFreedanAlt, Shadow -> Transform_ShadowToFreedan, Freedan -> nothing. Then it waits for playerFlags $0800 to clear, grants the ability, flies the orb to the player, plays the fanfare and the two texts, restores the music and unmasks.
 
 AbilityAcquisitionDispatch {
-    LDA #$FFFC            ; Mask input
+    LDA #$FFF0            ; Mask input
     TSB $joypadMaskStd
     COP [WaitByte] ( #05 ) ; Brief pause
     JSR $&LookupAbilityForm ; A = 0: Will ability (low nibble), 1: Freedan ability (high nibble)
@@ -1281,7 +1281,7 @@ AbilityAcquisitionDispatch {
 
   AbilityGrantSequence:
     COP [LoopStart] ( #08 ) ; 8-frame pause with input masked
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [SetEntryHere]
     COP [AnimOneFrame]
@@ -1329,7 +1329,7 @@ AbilityAcquisitionDispatch {
     STA $0024, Y
     COP [StartMusic] ( #16 ) ; Back to the room music: track $16 (bgm_space_beyond_time)
     COP [WaitByte] ( #3B )
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [Die]
 }
@@ -1463,7 +1463,7 @@ AuraItemInteraction {
 ; No reference in extracted code; baserom/patches/APUWaitFixes.patch.asm rewrites AuraItemGrant (AuraItemGrant!) and uses AuraItemInventoryFull and dialogstring_08EFEF. The extracted block gives item $24 (or branches to AuraItemInventoryFull), flies the item to the player, plays music track $17 and shows the 'You have the Aura!' text.
 
 AuraItemGrant {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #05 )
     COP [GiveItem] ( #24, &AuraItemInventoryFull )
@@ -1506,7 +1506,7 @@ AuraItemGrant {
     LDY $26
     LDA #$0000
     STA $0024, Y
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
 }
 
@@ -1526,7 +1526,7 @@ AuraItemInventoryFull {
     COP [PrintDialogString] ( &dialogstring_08F060 )
     LDA #$0800
     TSB $10
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     COP [SetEntryHere]
@@ -1558,10 +1558,10 @@ FreedanTransformDialogue {
     LDA $characterForm
     CMP #$0001            ; Already Freedan?
     BEQ FreedanTransformReturnToLoop ; Yes → skip (return to caller)
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #05 )
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [BranchOnFlagByte] ( #F7, #01, &FreedanTransformPrompt )
     COP [SetFlagByte] ( #F7 )
@@ -1741,10 +1741,10 @@ WillRevertDialogue {
 ; The player is not Will: pause 6 ticks (WaitByte #05), show the prompt.
 
   WillRevertNotWillPrompt:
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #05 )
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [PrintDialogString] ( &dialogstring_08F357 )
     COP [DialogueOptions] ( #02, #01, &code_list_08F2FF )
@@ -1869,10 +1869,10 @@ ShadowTransformDialogue {
     LDA $characterForm
     CMP #$0002            ; Already Shadow?
     BEQ ShadowTransformLocked ; Yes → nothing to do
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #05 )
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [BranchOnFlagByte] ( #DD, #01, &ShadowTransformPrompt )
     COP [SetFlagByte] ( #DD )

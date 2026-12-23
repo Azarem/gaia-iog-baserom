@@ -51,13 +51,13 @@ sc02_seth [
 ]
 
 code_04B4BD {
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     LDA #$0000
     JSL $@SetPlayerIdleFacing
     COP [SetEntryHereAndYield]
     COP [PrintDialogString] ( &dialogstring_04B652 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetFlagByte] ( #05 )
     COP [SetInteractHandler] ( &code_04B5AC )

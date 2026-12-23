@@ -839,13 +839,13 @@ DialogCmd_ClearBox {
 ; Marks the button mask $C040 as consumed in joypadHeld (so a button already held when the command starts is ignored until released and pressed again), then loops WaitOneFrame until one of those bits appears in joypadCurrent. $C040 = logical bits $8000, $4000 and $0040, the confirm, cancel and item-palette buttons after the remap stage (see the diary-menu layouts and vblank_joypad); it excludes the attack bit $0080. While waiting it draws a blinking cursor via DrawDialogueCursor (carry set = animate). On a press, the pressed bits are stored in joypadHeld (consumed), the cursor is erased (carry clear), and DialogCmd_ClearBox prepares the next page.
 
 DialogCmd_WaitForButton {
-    LDA #$C040            ; Mark mask $C040 consumed in joypadHeld: a button already held must be released and pressed again
+    LDA #$C080            ; Mark mask $C040 consumed in joypadHeld: a button already held must be released and pressed again
     TSB $joypadHeld
 
   loc_03E6AA:
     JSR $&WaitOneFrame
     LDA $joypadCurrent
-    AND #$C040            ; $C040 = logical bits $8000 | $4000 | $0040 (confirm, cancel, item palette); not the attack bit $0080
+    AND #$C080            ; $C040 = logical bits $8000 | $4000 | $0040 (confirm, cancel, item palette); not the attack bit $0080
     BNE loc_03E6C1
     SEC                   ; SEC = animate blinking cursor, CLC = erase cursor
     JSR $&DrawDialogueCursor
@@ -869,13 +869,13 @@ DialogCmd_WaitForButton {
 ; Marks $C040 as consumed in joypadHeld, then loops WaitOneFrame until one of those bits appears in joypadCurrent. The pressed bits are stored in joypadHeld (consumed) and the command returns without drawing a cursor or clearing the box.
 
 DialogCmd_WaitForAnyInput {
-    LDA #$C040            ; Mark mask $C040 consumed (needs a fresh press)
+    LDA #$CFF0            ; Mark mask $C040 consumed (needs a fresh press)
     TSB $joypadHeld
 
   loc_03E6D8:
     JSR $&WaitOneFrame
     LDA $joypadCurrent
-    AND #$C040            ; Poll the same $C040 logical bits
+    AND #$CFFF            ; Poll the same $C040 logical bits
     BEQ loc_03E6D8
     STA $joypadHeld
     RTS 

@@ -16,11 +16,11 @@ mtA0_intro [
   code_07E760:
     COP [BranchOnFlagByte] ( #A7, #01, &code_07E77C )
     COP [SetFlagByte] ( #A7 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_07E77E )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 } >
 ]

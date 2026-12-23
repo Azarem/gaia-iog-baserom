@@ -216,14 +216,14 @@ code_09ABF5 {
     RTL 
 
   loc_09AC17:
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [SetFlagByte] ( #F5 )
     COP [AdhocVramDma] ( $mode7Tilemap, #$5000, #$0800 )
     COP [AdhocVramDma] ( $7EE800, #$5400, #$0800 )
     COP [AdhocVramDma] ( $thinkerExtendedData, #$5800, #$0800 )
     COP [AdhocVramDma] ( $7EF800, #$5C00, #$0800 )
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [SpawnListAppend] ( @code_09AC55, #00, #00, #$0012 )
     COP [Die]

@@ -34,17 +34,17 @@ av75_voice_rooms [
     AND #$0010
     BNE loc_06D90B
     INC $0AA6
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_06DA14 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 
 
   loc_06D90B:
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_06DA6B )
@@ -169,7 +169,7 @@ code_06D9DE {
     BRA code_06DA0C
 
   code_06DA0C:
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [Die]
 }

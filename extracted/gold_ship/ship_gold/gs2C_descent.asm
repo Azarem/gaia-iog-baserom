@@ -21,7 +21,7 @@ gs2C_descent [
 
   code_05817C:
     COP [BranchOnFlagByte] ( #4C, #01, &code_0581FD )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [SetFlagWord] ( #$0185 )
     SEP #$20
@@ -58,14 +58,14 @@ gs2C_descent [
 
 code_0581DD {
     COP [LoopStart] ( #3C )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [LoopEnd]
     COP [SpawnThinker] ( @oneshot_backdrop_fade_out_1C.FadeBackdropOut1C )
     COP [WaitByte] ( #BF )
     COP [SetFlagByte] ( #4C )
     COP [PrintDialogString] ( &dialogstring_0581FF )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
 }
 

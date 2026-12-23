@@ -97,7 +97,7 @@ GlobalInputHandler {
     LDA $joypadCurrent    ; Check Select ($2000) → inventory screen
     BIT #$2000
     BNE loc_03803B
-    BIT #$0008            ; Item-use bit: logical $0008 here (physical B gives $4008), $4000 in the vanilla game (physical B in Type 1) → use equipped item
+    BIT #$4000            ; Item-use bit: logical $0008 here (physical B gives $4008), $4000 in the vanilla game (physical B in Type 1) → use equipped item
     BEQ loc_038039
     JMP $&item_use_system.ItemUseDispatch ; JMP to ItemUseDispatch — control transfers without return address push
 

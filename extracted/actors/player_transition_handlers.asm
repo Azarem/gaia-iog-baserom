@@ -121,7 +121,7 @@ PlayerPoseHoldExit {
 ; Fall into the scene (awBD_fall_trigger): hide the buttons, lock the player, leave collision-aware movement, freeze the camera; 4 ticks (WaitByte #03) out of the depth sort, Y -= 128, then 8 passes of fall anim $19 with Y chain 7 (+4 px per frame), landing SFX $2C and frame $1C. Then restore $10 / camera / buttons and return to PlayerIdleEntry (which clears the $0800 lock). Measured with the entry word poked to this routine the way awBD_fall_trigger enters it: the player drops +4 px per frame with a hold every fifth frame and rests exactly on the starting Y at frame 43 (432 and 288 in the two cases), with no overshoot.
 
 PlayerFallFromHeight {
-    LDA #$CFFC            ; Mask $CFFC in joypadMaskStd: every button except Select / Start is hidden
+    LDA #$CFF0            ; Mask $CFFC in joypadMaskStd: every button except Select / Start is hidden
     TSB $joypadMaskStd
     LDA #$0800
     TSB $playerFlags      ; playerFlags $0800: script / ability lock (released by PlayerIdleEntry)
@@ -148,7 +148,7 @@ PlayerFallFromHeight {
     TRB $10               ; Clear $10 bit $0200
     LDA #$0200
     TRB $layerPriorityFlag ; Unfreeze the camera
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd    ; Unmask the buttons
     STZ $08               ; No pending wait
     JML $@player_character.PlayerIdleEntry ; Control returns; PlayerIdleEntry clears playerFlags $2800

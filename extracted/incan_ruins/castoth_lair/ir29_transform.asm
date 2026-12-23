@@ -24,7 +24,7 @@ ir29_transform [
     RTL 
 
   loc_09CF98:
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [StageBgChange] ( #1F )
     COP [ApplyBgChange]
@@ -33,11 +33,11 @@ ir29_transform [
     COP [WaitByte] ( #77 )
     LDA $characterForm
     BEQ loc_09CFE5
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #59 )
     COP [PrintDialogString] ( &dialogstring_09CFED )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     LDY $playerActor
     LDA #$*sE6_gaia.Transform_FreedanToWill
@@ -53,7 +53,7 @@ ir29_transform [
     RTL 
 
   loc_09CFE5:
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
 } >
 ]

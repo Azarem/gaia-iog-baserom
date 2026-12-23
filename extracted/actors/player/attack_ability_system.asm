@@ -139,14 +139,14 @@ code_02B7BD {
     RTL 
 
   loc_02B7D7:
-    COP [BranchIfPressed] ( #$0081, &WillAttackDispatch ) ; Mask $0081 tests joypadRaw (bit 0 = raw selector): $0080 is the logical attack bit (physical A here), so a held attack button branches to WillAttackDispatch
+    COP [BranchIfPressed] ( #$8001, &WillAttackDispatch ) ; Mask $0081 tests joypadRaw (bit 0 = raw selector): $0080 is the logical attack bit (physical A here), so a held attack button branches to WillAttackDispatch
     RTL 
 }
 
 WillAttackDispatch {
     LDA #$0001            ; Set attack-request flag ($0001) — attack button accepted, ability flow starting
     TSB $playerFlags
-    LDA #$0080            ; Mark attack button as consumed in joypad held tracker to prevent re-trigger
+    LDA #$8000            ; Mark attack button as consumed in joypad held tracker to prevent re-trigger
     TSB $joypadHeld
     LDA $characterForm    ; Check character form — Will (0) continues here, Freedan (1) jumps to FreedanAttackDispatch
     BEQ loc_02B7F2
@@ -160,7 +160,7 @@ WillAttackDispatch {
 
   loc_02B7FB:
     COP [LoopStart] ( #28 ) ; Begin 40-frame ($28 hex) button-hold detection loop — must hold to commit
-    COP [BranchIfNotPressed] ( #$0081, &code_02B7BD ) ; Attack no longer held in joypadRaw during the 40-frame hold: cancel back to the idle label
+    COP [BranchIfNotPressed] ( #$8001, &code_02B7BD ) ; Attack no longer held in joypadRaw during the 40-frame hold: cancel back to the idle label
     COP [LoopEnd]         ; Hold period complete — player committed to charged attack
     JSR $&SavePlayerPosition ; Snapshot player position for palette FX actor reference point
     COP [SpawnListAppend] ( @WillAttackPaletteFX, #00, #00, #$2C00 ) ; Spawn Will's charge-up palette FX actor (cycles palettes #2A → #2B)
@@ -169,7 +169,7 @@ WillAttackDispatch {
     STA $24
     COP [SetEntryHere]    ; COP re-entry for per-frame charge loop
     JSR $&ValidateAttackContinue ; Per-frame abort check: game over, script lock, stance or forced walk interrupts the charge
-    COP [BranchIfNotPressed] ( #$0081, &AttackCleanup ) ; Attack released (joypadRaw) during the charge: AttackCleanup, no ability fires
+    COP [BranchIfNotPressed] ( #$8001, &AttackCleanup ) ; Attack released (joypadRaw) during the charge: AttackCleanup, no ability fires
     DEC $24               ; Decrement charge timer each frame
     BMI loc_02B829        ; Timer expired (negative) → proceed to ability selection phase
     RTL 
@@ -180,13 +180,13 @@ WillAttackDispatch {
     BNE loc_02B83D        ; Spin Dash unlocked → enter extended charge with L/R selection
     COP [SetEntryHere]    ; Without Spin Dash: simple hold loop — release fires Psycho Dash
     JSR $&ValidateAttackContinue
-    COP [BranchIfNotPressed] ( #$0081, &LaunchPsychoDash ) ; Attack released → launch Psycho Dash (default Will charged ability)
+    COP [BranchIfNotPressed] ( #$8001, &LaunchPsychoDash ) ; Attack released → launch Psycho Dash (default Will charged ability)
     RTL 
 
   loc_02B83D:
     COP [SetEntryHere]    ; With Spin Dash: extended charge with chargeable gate check
     JSR $&ValidateAttackContinue
-    COP [BranchIfNotPressed] ( #$0081, &LaunchPsychoDash ) ; Attack released → launch Psycho Dash (still the default on release)
+    COP [BranchIfNotPressed] ( #$8001, &LaunchPsychoDash ) ; Attack released → launch Psycho Dash (still the default on release)
     JSR $&CheckAttackChargeable ; Carry clear = body animation index 0–3 or $10–$13 and the sprite override (playerFlags bit 15) clear; only then may L/R launch Spin Dash
     BCC loc_02B84E        ; Carry clear: go on to the L/R test; carry set: yield and keep charging
     RTL 
@@ -218,7 +218,7 @@ FreedanAttackDispatch {
 
   loc_02B876:
     COP [LoopStart] ( #28 ) ; Begin 40-frame ($28 hex) button-hold period — same duration as Will
-    COP [BranchIfNotPressed] ( #$0081, &code_02B7BD ) ; Released during hold → cancel back to idle
+    COP [BranchIfNotPressed] ( #$8001, &code_02B7BD ) ; Released during hold → cancel back to idle
     COP [LoopEnd]
     JSR $&SavePlayerPosition ; Snapshot player position for Freedan palette FX reference
     COP [SpawnListAppend] ( @FreedanAttackPaletteFX, #00, #00, #$2C00 ) ; Spawn Freedan's charge-up palette FX actor (cycles palettes #4B → #2C)
@@ -227,8 +227,8 @@ FreedanAttackDispatch {
     STA $24
     COP [SetEntryHere]    ; COP re-entry for Freedan per-frame charge loop
     JSR $&ValidateAttackContinue
-    COP [BranchIfNotPressed] ( #$0081, &AttackCleanup ) ; Attack released during charge → abort to cleanup
-    COP [BranchIfPressed] ( #$0030, &AttackCleanup ) ; L or R ($0030 in this ROM, joypadCurrent) during the charge aborts to AttackCleanup; the vanilla ROM mask also listed the Y and A face bits
+    COP [BranchIfNotPressed] ( #$8001, &AttackCleanup ) ; Attack released during charge → abort to cleanup
+    COP [BranchIfPressed] ( #$40B0, &AttackCleanup ) ; L or R ($0030 in this ROM, joypadCurrent) during the charge aborts to AttackCleanup; the vanilla ROM mask also listed the Y and A face bits
     DEC $24               ; Decrement Freedan charge timer each frame
     BMI loc_02B8AA
     RTL 
@@ -239,13 +239,13 @@ FreedanAttackDispatch {
     BNE loc_02B8BE
     COP [SetEntryHere]    ; Without Aura Barrier: simple wait-for-release loop
     JSR $&ValidateAttackContinue
-    COP [BranchIfNotPressed] ( #$0081, &LaunchDarkFriar ) ; Release → launch Dark Friar (only available Freedan ability)
+    COP [BranchIfNotPressed] ( #$8001, &LaunchDarkFriar ) ; Release → launch Dark Friar (only available Freedan ability)
     RTL 
 
   loc_02B8BE:
     COP [SetEntryHere]    ; With Aura Barrier: extended selection with D-pad guard and L/R trigger
     JSR $&ValidateAttackContinue
-    COP [BranchIfNotPressed] ( #$0081, &LaunchDarkFriar ) ; Release → launch Dark Friar (still the default ability on release)
+    COP [BranchIfNotPressed] ( #$8001, &LaunchDarkFriar ) ; Release → launch Dark Friar (still the default ability on release)
     COP [BranchIfPressed] ( #$0F00, &AttackChargeReturn ) ; D-pad ($0F00) during charge → return without action (prevents Aura trigger while moving)
     COP [BranchIfPressed] ( #$0030, &LaunchAuraBarrier ) ; L or R ($0030, joypadCurrent) launches Aura Barrier (needs the stationary check in LaunchAuraBarrier)
 }
@@ -759,7 +759,7 @@ DarkFriarTrailEastWest {
     LDA $0B1C             ; $0B1C = Dark Friar upgrade level: 2 = fully upgraded with player redirect
     CMP #$0002
     BNE loc_02BCE4
-    COP [BranchIfPressed] ( #$0081, &DarkFriarDisableCollide ) ; Level 2 and attack held (joypadRaw): DarkFriarDisableCollide, which clears the callback and falls through into DarkFriarOnHit (detonate on demand)
+    COP [BranchIfPressed] ( #$8001, &DarkFriarDisableCollide ) ; Level 2 and attack held (joypadRaw): DarkFriarDisableCollide, which clears the callback and falls through into DarkFriarOnHit (detonate on demand)
 
   loc_02BCE4:
     COP [SetEntryHereAndYield] ; Set re-entry and yield — continue bounce/travel loop next frame
@@ -1262,7 +1262,7 @@ PsychoDashTrailEast {
     COP [Die]             ; Self-destruct — east trail lifecycle complete
 
   SpinDashMain:
-    LDA #$0080            ; Mark attack button as consumed in joypad held tracker
+    LDA #$8000            ; Mark attack button as consumed in joypad held tracker
     TSB $joypadHeld
     LDA #$2002            ; Set bits 1+13 ($2002) in player flags — body slam/charge attack active ($0002) + guard/channel stance ($2000)
     TSB $playerFlags
@@ -1293,7 +1293,7 @@ PsychoDashTrailEast {
     LSR 
     STA $24
     COP [SetEntryHere]    ; Re-entry for button-hold monitoring during charge tick phase
-    COP [BranchIfNotPressed] ( #$0081, &SpinDashAbort ) ; Attack released (joypadRaw) during the charge ticks: abort
+    COP [BranchIfNotPressed] ( #$8001, &SpinDashAbort ) ; Attack released (joypadRaw) during the charge ticks: abort
     JSR $&SpinDashChargeTick ; One tick: a fresh L or R press (alternating by the parity of $26) lowers the charge level
     DEC $24
     BMI loc_02C0CB

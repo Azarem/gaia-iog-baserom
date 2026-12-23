@@ -13,11 +13,11 @@ eu92_rofsky [
   code_07D5EA:
     COP [BranchOnFlagByte] ( #9E, #01, &code_07D606 )
     COP [SetFlagByte] ( #9E )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_07D6C2 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
 } >
 ]

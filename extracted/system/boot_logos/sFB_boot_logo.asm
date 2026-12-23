@@ -56,7 +56,7 @@ sFB_boot_logo [
     LDA #$10              ; TM = $10: only the sprite layer (bit 4 = OBJ) on the main screen, no BG
     STA $TM
     REP #$20
-    LDA #$FFFC            ; Joypad mask: the ROM has $FFF0 and transforms.json widens it, hiding every pad bit incl. Start and Select
+    LDA #$FFF0            ; Joypad mask: the ROM has $FFF0 and transforms.json widens it, hiding every pad bit incl. Start and Select
     TSB $joypadMaskStd
     SEP #$20
     LDA $STAT78           ; STAT78 ($213F): PPU2 version and refresh rate

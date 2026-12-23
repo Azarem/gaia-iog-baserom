@@ -20,11 +20,11 @@ sE9_mansion_intro [
     STA $CGADSUB
     REP #$20
     COP [SetFlagByte] ( #29 )
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_08FCBE )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
 } >
 ]

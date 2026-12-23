@@ -191,7 +191,7 @@ ir29_castoth [
     LDA #$&binary_0A9C0F
     STA $reviveWarpPtr
     JSL $@func_0AA37B
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PlaySoundBoth] ( #$0E0E )
@@ -200,7 +200,7 @@ ir29_castoth [
     COP [WaitByte] ( #27 )
     COP [StartMusic] ( #0F )
     COP [WaitByte] ( #3B )
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     JSL $@func_0AA391
     COP [SpawnListAppend] ( @camera_drift.CameraDriftLoopSimple, #00, #00, #$2000 )

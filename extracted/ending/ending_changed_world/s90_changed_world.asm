@@ -19,7 +19,7 @@ s90_changed_world [
   actor-def < #00, #00, #30, {
 
   code_0BDE43:
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     LDA #$4001
     TSB $displayModeFlags

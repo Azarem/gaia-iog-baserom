@@ -69,7 +69,7 @@ MusicJingleActor {
     TXA 
     TYX 
     TAY 
-    LDA #$FFFC            ; Mask every button and the D-pad (bits 2-15) while the jingle loads
+    LDA #$FFF0            ; Mask every button and the D-pad (bits 2-15) while the jingle loads
     TSB $joypadMaskStd
     COP [SetEntryHere]    ; Yield — resume next frame to poll transfer state
     LDA $musicTransitionState ; Check if music transfer has completed ($FFFF = done)
@@ -100,7 +100,7 @@ MusicJingleActor {
 ; After the SPC reply: unmasks the joypad again, spawns a second SpcTransferMusicData whose chatPtr is the scene music index saved in orbitAngle (so the scene track is reloaded) and polls musicTransitionState; at $FFFF it continues at MusicJingleWaitFinal. Pool exhaustion branches to MusicLoadCleanup.
 
   MusicJingleSpcReady:
-    LDA #$FFFC            ; SPC replied $FF: unmask the buttons again
+    LDA #$FFF0            ; SPC replied $FF: unmask the buttons again
     TRB $joypadMaskStd
     COP [SpawnAfterFlags] ( @hdma_dma_spc.SpcTransferMusicData, #$2000 ) ; Spawn the second SpcTransferMusicData to reload the scene music
     CPY #$1FC0            ; Check spawn success ($1FC0 = pool exhausted)

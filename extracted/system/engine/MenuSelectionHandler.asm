@@ -50,10 +50,10 @@ MenuSelectionHandler {
     JSR $&DrawMenuCursor
     JSR $&DialogStringRenderer.WaitOneFrame
     LDA $joypadCurrent
-    BIT #$CF00            ; Any of Up/Down/Left/Right ($0F00), confirm ($8000) or cancel ($4000); Start is not accepted
+    BIT #$CF80            ; Any of Up/Down/Left/Right ($0F00), confirm ($8000) or cancel ($4000); Start is not accepted
     BEQ MenuSelection_PollLoop
     PHA 
-    LDA #$CFFC            ; Marks the nav/action bits consumed in joypadHeld (the D-pad still repeats: joypadMaskInv = $0F00, set by DialogueOptions)
+    LDA #$CFF0            ; Marks the nav/action bits consumed in joypadHeld (the D-pad still repeats: joypadMaskInv = $0F00, set by DialogueOptions)
     TSB $joypadHeld
     PLA 
     BIT #$0800            ; Priority: Up, Down, Left/Right, confirm, cancel
@@ -68,7 +68,7 @@ MenuSelectionHandler {
     JMP $&MenuSelection_LeftRight
 
   loc_03E87F:
-    BIT #$8000            ; Confirm bit: $8000 is set by the A button (default remap gives A $8080)
+    BIT #$8080            ; Confirm bit: $8000 is set by the A button (default remap gives A $8080)
     BNE MenuSelection_Confirm
     BIT #$4000            ; Cancel bit: $4000 is set by the B button (default remap gives B $4008)
     BEQ MenuSelection_PollLoop

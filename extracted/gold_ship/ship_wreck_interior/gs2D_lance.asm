@@ -27,7 +27,7 @@ gs2D_lance [
 ]
 
 code_058FE0 {
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [PrintDialogString] ( &dialogstring_05913D )
     COP [WaitByte] ( #3B )
@@ -43,7 +43,7 @@ code_058FE0 {
     COP [AnimLoop]
     COP [StageSpriteMoveY] ( #07, #02 )
     COP [AnimOnce]
-    LDA #$EFFC
+    LDA #$EFF0
     TRB $joypadMaskStd
     COP [StageSpriteLoopMoveX] ( #08, #04, #02 )
     COP [AnimLoop]

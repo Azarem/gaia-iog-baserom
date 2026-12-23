@@ -105,7 +105,7 @@ WorldMapController [
     JSL $@flag_helpers.ClearAllWramFlags ; Clear all WRAM event flags for clean world map state
     COP [SpawnThinkerParam] ( #0B, @actor_pool.PaletteResetAndKillThinker ) ; Same palette reset thinker spawned a second time (reason not known)
     COP [SpawnAfterFlags] ( @ArrivalAndTravelSetup, #$3800 ) ; Spawn ArrivalAndTravelSetup as linked child with flags $3800
-    LDA #$FFFC            ; Suppress nearly all buttons in joypadCurrent (shipped $FFFC, vanilla $FFF0); Start is still read from joypadRaw
+    LDA #$FFF0            ; Suppress nearly all buttons in joypadCurrent (shipped $FFFC, vanilla $FFF0); Start is still read from joypadRaw
     TSB $joypadMaskStd
     LDA $worldMapChoiceId ; Menu trip (choice id set) or scripted trip (0: nothing to dispatch, this actor dies below)
     BEQ WorldMapControllerDie ; No destination → skip to Die (idle arrival only)

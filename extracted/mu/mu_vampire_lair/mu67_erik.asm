@@ -35,7 +35,7 @@ mu67_erik [
 ]
 
 code_06A2EF {
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #17 )
     COP [StartMusic] ( #1B )

@@ -34,11 +34,11 @@ code_08A4D1 {
 
 code_08A4D6 {
     COP [SetFlagByte] ( #B6 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_08A4EF )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 

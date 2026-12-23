@@ -3,7 +3,8 @@ import { dirname, join, resolve } from 'path';
 import { existsSync, readdirSync, readFileSync } from 'fs';
 import { createHash } from 'crypto';
 import { DbBlock, DbFile, DbGroup, DbStringType, DbStruct, CopDef, DbFileType, AsmBlock, saveFileAsText, RomProcessingConstants, crc32_buffer } from '@gaialabs/core';
-import { DbRootUtils } from '@gaialabs/core';
+import { DbRootUtils, testByteExact } from '@gaialabs/core';
+import type { ByteExactOptions } from '@gaialabs/core';
 import type { DbAddressingMode, DbConfig, DbGameRomModule } from '@gaialabs/core';
 import { snes } from '@gaialabs/core';
 import { merge } from './merge.ts';
@@ -218,6 +219,33 @@ export async function rebuildJp(inPath: string, outPath: string, baseRomPath: st
     await DbRootUtils.rebuildAllContent(dbRoot, [inPath, baseRomPath, ...(modulePaths || [])], outPath);
 }
 
+/** What the US asm cannot express exactly */
+const BYTE_EXACT_US: ByteExactOptions = {
+    config: { sfxPack: undefined }, // sound effects as one striped run
+    rawRanges: {
+        // Commands $6E-$7F do not exist: the pointer table holds code bytes there (`#$0000` in the asm) and goes on after them
+        cop_dispatch: [[0x008561, 0x008585, '&Code']],
+        // Scenes $B1, $B7, $BC and $BE have no end of their own: their actor lists run on into the next scene's
+        scene_actors: [[0x0CCBD8, 0x0CCCA5], [0x0CD005, 0x0CD092], [0x0CD1F4, 0x0CD29A], [0x0CD339, 0x0CD392]],
+        // The last scene, $FF: its list ends with $12 where every other list ends with 0
+        scene_meta: [[0x0DAFD5, 0x0DAFFF]],
+        // Backdrop colours: 15 frames of 3 bytes (RGB), not words
+        palette_bundles: [[0x16C58F, 0x16C5BC], [0x16C5C3, 0x16C5F0]],
+    },
+    dropRewrites: [378169], // a pointer into the middle of a string of fr39_lily
+};
+
+/** Byte-exact test, for automated tests only: rebuilds the extract alone, pinned, with exact asm, and compares it with the original ROM */
+export async function testPinned(region: 'us' | 'jp' = 'us', romPath?: string): Promise<boolean> {
+    const result = region === 'jp'
+        ? await testByteExact(jp, {
+            romPath: romPath ?? process.env.ROM_PATH_JP, romVariable: 'ROM_PATH_JP',
+            outPath: './rebuilt-jp/pinned-test.smc', extractedPath: './extracted-jp', extractCommand: 'npm run extract-jp', mapping: {},
+        })
+        : await testByteExact(db, { romPath: romPath ?? process.env.ROM_PATH, mapping: BYTE_EXACT_US });
+    return result.passed;
+}
+
 // CLI handler - only execute when run directly (not when imported as a module)
 // Check if this module is being run directly
 const isMainModule = resolve(process.argv[1] || '') === fileURLToPath(import.meta.url);
@@ -266,6 +294,14 @@ if (isMainModule) {
                     console.log('Output Path:', args[1] || '../extracted-jp');
                     await extractJP(args[0], args[1]);
                     console.log('ROM extraction completed successfully!');
+                    break;
+                case 'test':
+                    console.log('Starting byte-exact test...');
+                    if (!await testPinned('us', args[0])) process.exit(1);
+                    break;
+                case 'test-jp':
+                    console.log('Starting JP byte-exact test...');
+                    if (!await testPinned('jp', args[0])) process.exit(1);
                     break;
                 case 'rebuild':
                     console.log('Starting ROM rebuild...');
@@ -358,7 +394,7 @@ if (isMainModule) {
                 }
                 default:
                     console.error('Unknown command:', command);
-                    console.log('Available commands: extract, extract-jp, rebuild, rebuild-jp, merge, names, flags, export');
+                    console.log('Available commands: extract, extract-jp, rebuild, rebuild-jp, test, test-jp, merge, names, flags, export');
                     process.exit(1);
             }
         } catch (error) {

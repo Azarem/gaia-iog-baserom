@@ -227,10 +227,10 @@ SystemInitConstants [
   wram-init < $gfxCacheIdxA, #$0404 >   ;16
   wram-init < $remapL, #$0020 >   ;17
   wram-init < $remapR, #$0010 >   ;18
-  wram-init < $remapB, #$4008 >   ;19
-  wram-init < $remapA, #$8080 >   ;1A
-  wram-init < $remapY, #$0040 >   ;1B
-  wram-init < $remapX, #$0004 >   ;1C
+  wram-init < $remapB, #$8000 >   ;19
+  wram-init < $remapA, #$0080 >   ;1A
+  wram-init < $remapY, #$4000 >   ;1B
+  wram-init < $remapX, #$0040 >   ;1C
   wram-init < $remapSelect, #$2000 >   ;1D
   wram-init < $remapStart, #$1000 >   ;1E
   wram-init < $0B14, #$003C >   ;1F

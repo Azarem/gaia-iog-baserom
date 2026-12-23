@@ -27,7 +27,7 @@ mu67_neil [
 ]
 
 code_06A757 {
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [SetFlagByte] ( #04 )

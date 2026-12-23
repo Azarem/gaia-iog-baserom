@@ -23,7 +23,7 @@ pyDD_mystic_statue [
     RTL 
 
   loc_08CE1D:
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #3B )
     COP [PrintDialogString] ( &dialogstring_08CE60 )

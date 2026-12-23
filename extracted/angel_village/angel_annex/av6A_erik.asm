@@ -24,7 +24,7 @@ av6A_erik [
 code_06C4D7 {
     COP [SetTilePos] ( #0F, #0C )
     COP [MarkSolidHere]
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [SetInteractHandler] ( &code_06C525 )
     COP [ClearSolidHere]
@@ -39,7 +39,7 @@ code_06C4D7 {
     COP [MarkSolidHere]
     COP [PrintDialogString] ( &dialogstring_06C568 )
     COP [SetFlagByte] ( #A9 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetEntryHere]
     RTL 

@@ -232,7 +232,7 @@ UseItemTab {
     STA $itemAbilityIndex ; itemAbilityIndex for BG3 item detail strings
     COP [RunBg3Script] ( @system_strings.consolestring_01E9D0 )
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$C000, &UseItemConfirm ) ; Mask $C000: A or B (confirm or cancel bit) equips the cursor slot; the tab has no cancel
+    COP [BranchIfPressed] ( #$C040, &UseItemConfirm ) ; Mask $C000: A or B (confirm or cancel bit) equips the cursor slot; the tab has no cancel
     COP [BranchIfPressed] ( #$0800, &UseItemCursorUp )
     COP [BranchIfPressed] ( #$0400, &UseItemCursorDown )
     COP [BranchIfPressed] ( #$0200, &UseItemCursorLeft )
@@ -302,7 +302,7 @@ UseItemCursorRight {
 ; Confirm item selection in the Use tab. Consumes the confirm and cancel bits ($C000), stores $1A → inventoryEquippedIndex. Empty slot (item byte 0): inventoryEquippedIndex = $1A = $FFFF and inventoryEquippedType = 0. Otherwise stores the item ID in inventoryEquippedType. Both paths return to InventoryMainLoop.
 
 UseItemConfirm {
-    LDA #$C000            ; Consume the confirm and cancel bits ($C000)
+    LDA #$C040            ; Consume the confirm and cancel bits ($C000)
     TSB $joypadHeld
     COP [PlaySoundCh2] ( #11 )
     LDA $1A
@@ -344,7 +344,7 @@ ArrangeItemsTab {
   ArrangeSourceLoop:
     JSR $&PositionGridCursor ; Position grid selection cursor at slot $22
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$4000, &ArrangeCancelTab ) ; Mask $4000: the cancel bit (physical B by default) leaves the Arrange tab
+    COP [BranchIfPressed] ( #$4040, &ArrangeCancelTab ) ; Mask $4000: the cancel bit (physical B by default) leaves the Arrange tab
     COP [BranchIfPressed] ( #$8000, &ArrangePickTarget ) ; Confirm bit (physical A by default) picks the source slot
     PEA $&ArrangeSourceLoop-1 ; Push resume address for shared grid navigation
     COP [BranchIfPressed] ( #$0800, &GridCursorUp )
@@ -377,8 +377,8 @@ ArrangePickTarget {
   ArrangeTargetLoop:
     JSR $&PositionGridCursor ; Position target cursor during swap pick
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$4000, &ArrangeCancelTarget ) ; Cancel target pick (Y/X)
-    COP [BranchIfPressed] ( #$8044, &ArrangePerformSwap ) ; Mask $8044 also accepts the X and Y bits of the default remap; the vanilla ROM tests only the confirm bit
+    COP [BranchIfPressed] ( #$4040, &ArrangeCancelTarget ) ; Cancel target pick (Y/X)
+    COP [BranchIfPressed] ( #$8000, &ArrangePerformSwap ) ; Mask $8044 also accepts the X and Y bits of the default remap; the vanilla ROM tests only the confirm bit
     PEA $&ArrangeTargetLoop-1
     COP [BranchIfPressed] ( #$0800, &GridCursorUp )
     COP [BranchIfPressed] ( #$0400, &GridCursorDown )
@@ -464,7 +464,7 @@ ArrangeCancelTarget {
 
 ArrangeCancelTab {
     COP [KillNext]        ; Cancel Arrange tab — kill cursor, return to main loop
-    LDA #$4000            ; Consume the cancel bit ($4000)
+    LDA #$4040            ; Consume the cancel bit ($4000)
     TSB $joypadHeld
     JMP $&InventoryMainLoop
 }
@@ -493,7 +493,7 @@ DiscardItemTab {
   DiscardGridLoop:
     JSR $&PositionGridCursor
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$4000, &DiscardCancelTab ) ; Mask $4000: the cancel bit (physical B by default) leaves the Discard tab
+    COP [BranchIfPressed] ( #$4040, &DiscardCancelTab ) ; Mask $4000: the cancel bit (physical B by default) leaves the Discard tab
     COP [BranchIfPressed] ( #$8000, &DiscardAttempt ) ; Confirm bit (physical A by default) tries to discard the slot
     PEA $&DiscardGridLoop-1
     COP [BranchIfPressed] ( #$0800, &GridCursorUp )
@@ -558,7 +558,7 @@ DiscardAttempt {
 ; Cancel the Discard tab. Consumes the cancel bit ($4000), kills the cursor, shows the equip cursor again, returns to InventoryMainLoop.
 
 DiscardCancelTab {
-    LDA #$4000            ; Consume the cancel bit ($4000), kill the cursor, show the equip cursor again
+    LDA #$4040            ; Consume the cancel bit ($4000), kill the cursor, show the equip cursor again
     TSB $joypadHeld
     COP [KillNext]
     JSR $&ShowEquipCursor
@@ -593,7 +593,7 @@ StatusViewTab {
     COP [SetEntryHereAndYield] ; Status view input poll entry point
     COP [BranchIfPressed] ( #$0800, &StatusCursorUp ) ; Up moves status cursor (wrap row 0 → 2)
     COP [BranchIfPressed] ( #$0400, &StatusCursorDown )
-    COP [BranchIfPressed] ( #$C000, &StatusConfirmExit ) ; Mask $C000: A or B leaves the Status tab
+    COP [BranchIfPressed] ( #$C040, &StatusConfirmExit ) ; Mask $C000: A or B leaves the Status tab
     RTL 
 }
 
@@ -637,7 +637,7 @@ StatusCursorDown {
 
 StatusConfirmExit {
     COP [PlaySoundCh2] ( #11 ) ; A or B exits the Status tab (confirm SFX)
-    LDA #$C000            ; Consume the confirm and cancel bits ($C000)
+    LDA #$C040            ; Consume the confirm and cancel bits ($C000)
     TSB $joypadHeld
     COP [KillNext]
     JMP $&InventoryMainLoop
@@ -1411,7 +1411,7 @@ YesNoDrawCursor {
 YesNoClearCursor {
     LDA #$0001            ; Clear Yes/No cursor tile positions
     TSB $displayModeFlags ; Mark BG3 tilemap dirty (displayModeFlags bit 0)
-    LDA #$2060            ; Blank tile (tile $2060 here) at the No cell ($7F0896) and the Yes cell ($7F0916)
+    LDA #$2040            ; Blank tile (tile $2060 here) at the No cell ($7F0896) and the Yes cell ($7F0916)
     STA $7F0896
     STA $7F0916
     RTS 
@@ -1424,7 +1424,7 @@ TabSelectionLoop {
     COP [BranchIfPressed] ( #$8000, &TabConfirm ) ; Confirm bit (A) confirms the tab
     COP [BranchIfPressed] ( #$0800, &TabSelectUp )
     COP [BranchIfPressed] ( #$0400, &TabSelectDown )
-    COP [BranchIfPressed] ( #$6000, &TabCancel ) ; Mask $6000: B or Select cancels (the vanilla ROM tests a different mask)
+    COP [BranchIfPressed] ( #$6040, &TabCancel ) ; Mask $6000: B or Select cancels (the vanilla ROM tests a different mask)
     LDA $1C               ; Tab cursor blink counter increment
     INC $1C
     BIT #$000F
@@ -1524,7 +1524,7 @@ TabDrawCursor {
 TabClearCursor {
     LDA #$0001            ; Clear all four tab cursor positions on BG3
     TSB $displayModeFlags
-    LDA #$2060            ; Blank tile (tile $2060 here) at each of the four tab cursor cells
+    LDA #$2040            ; Blank tile (tile $2060 here) at each of the four tab cursor cells
     STA $7F0784
     STA $7F0804
     STA $7F0884

@@ -19,11 +19,11 @@ it1B_trial [
 
   code_04F898:
     COP [BranchOnFlagWord] ( #$011C, #01, &code_04F902 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_04F941 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     LDA #$2200
     STA $0E
@@ -76,11 +76,11 @@ code_04F902 {
     RTL 
 
   loc_04F91E:
-    LDA #$FFFC
+    LDA #$FFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #1D )
     COP [PrintDialogString] ( &dialogstring_04FA65 )
-    LDA #$FFFC
+    LDA #$FFF0
     TRB $joypadMaskStd
     COP [PlaySoundBoth] ( #$0F0F )
     COP [StageBgChange] ( #1C )

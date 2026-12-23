@@ -355,12 +355,12 @@ code_059ABA {
     COP [SpawnAfterFlags] ( @code_0597EB, #$2800 )
     LDA #$0001
     STA $playerHp
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [WaitByte] ( #01 )
     COP [PrintDialogString] ( &dialogstring_059D07 )
     COP [PrintDialogString] ( &dialogstring_05A291 )
-    LDA #$CFFC
+    LDA #$CFF0
     TRB $joypadMaskStd
     COP [SetInteractHandler] ( &code_059B26 )
     COP [MarkSolidHere]
@@ -400,7 +400,7 @@ code_059B26 {
 code_059B3B {
     LDA #$4001
     TSB $displayModeFlags
-    LDA #$EFFC
+    LDA #$EFF0
     TSB $joypadMaskStd
     COP [SpawnThinker] ( @code_059BAF )
     TXA 
@@ -532,7 +532,7 @@ code_059C7A {
     COP [SetInteractHandler] ( &code_059CE3 )
     COP [MarkSolidHere]
     COP [WaitOnFlagByte] ( #01, #01 )
-    LDA #$CFFC
+    LDA #$CFF0
     TSB $joypadMaskStd
     COP [StageSpriteFrame] ( #12 )
     COP [AnimOnce]
