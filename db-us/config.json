@@ -6,6 +6,7 @@
   "sfxPack": "Individual",
   "uncompress": true,
   "keepPacked": true,
+  "allowCrossBank": ["unused_follow_chain"],
   "memoryMode": "Hi",
   "cpuMode": "Fast",
   "chipset": 2,
