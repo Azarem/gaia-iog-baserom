@@ -3,7 +3,10 @@
 ; Same structure as Imas: chain prop, "Cut the chain!" before the chain breaks, a thank-you dialog after. He asks Will to visit his home village across the ocean and help the villagers regain their strength. Dies at spawn when flag $5E is set (tested once, not waited on); Sam's talk handler sets $5E.
 ---------------------------------------------
 
+?BANK 05
+
 ?INCLUDE 'dm_mine_static_prop'
+?INCLUDE 'dm47_imas'
 
 ---------------------------------------------
 
@@ -11,7 +14,7 @@ dm47_remus [
   actor-def < #28, #00, #10, {
 
   code_05D15D:
-    COP [BranchOnFlagByte] ( #5E, #01, &dm47_remus_destroy )
+    COP [BranchOnFlagByte] ( #5E, #01, &dm47_imas.dm47_imas_destroy )
     COP [SpawnAfterFlags] ( @dm_mine_static_prop, #$0100 )
     LDA #$0200
     TSB $12
@@ -44,8 +47,3 @@ code_05D18E {
 dialogstring_05D193 `[DEF][TPL:5]Remus:[N]Cut the chain![PAL:0][END]`
 
 dialogstring_05D1AE `[DEF][TPL:5]Remus: Thank you. Our [N]home village is far  [N]across the ocean. [FIN]If you could go there,[N]help the villagers to[N]regain their strength.[PAL:0][END]`
----------------------------------------------
-
-dm47_remus_destroy {
-    COP [Die]
-}

@@ -8,7 +8,7 @@
 
 **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 
-> **This baserom's input values.** The extracted asm already contains the values after `db-us/transforms.json` rewrote the `inventory_menu` block (`#$4040`→`#$4000`, `#$6040, &TabCancel`→`#$6000`, `#$C040`→`#$C000`, `#$8000, &ArrangePerformSwap`→`#$8044`, `LDA #$2040`→`LDA #$2060`). Masks written below are the literal values in the asm. The vanilla ROM tests different masks and uses tile `$2040` for the blank cursor cell.
+> **Input values.** Masks written below are the literal values in the asm, which are those of the original ROM. [`InputMasks.patch.asm`](../../../baserom/player-input/InputMasks.patch.asm) changes them at build time, together with the default remap and the blank cursor tile.
 
 ---
 
@@ -27,24 +27,23 @@
 
 ## Buttons and frame model
 
-*Evidence: [ASM] (asm comments) + [XREF] (`transforms.json`, `cop_handlers_input.asm`)*
+*Evidence: [ASM] (asm comments) + [XREF] (`cop_handlers_input.asm`)*
 
 | Mask in asm | Used for | Where |
 |---|---|---|
-| `$8000` | confirm bit | tab bar (`TabSelectionLoop`), Arrange source pick, Discard attempt, Yes/No prompt |
-| `$4000` | cancel bit | Arrange / Discard grid loops (leave the tab), Arrange target loop |
-| `$C000` | confirm **or** cancel | `UseItemTab` (no separate cancel), `StatusViewTab` (A or B leaves) |
-| `$6000` | cancel **or** Select | `TabSelectionLoop` → `TabCancel` |
-| `$8044` | confirm bit plus the X (`$0004`) and Y (`$0040`) bits of the default remap | `ArrangePickTarget` target loop → `ArrangePerformSwap` (the vanilla ROM tests only `$8000` here) |
+| `$8000` | confirm bit | tab bar (`TabSelectionLoop`), Arrange source pick, Arrange swap (`ArrangePerformSwap`), Discard attempt, Yes/No prompt |
+| `$4040` | cancel bits `$4000` and `$0040` | Arrange / Discard grid loops (leave the tab), Arrange target loop |
+| `$C040` | confirm **or** cancel | `UseItemTab` (no separate cancel), `StatusViewTab` (either leaves) |
+| `$6040` | cancel **or** Select | `TabSelectionLoop` → `TabCancel` |
 | `$0800` / `$0400` / `$0200` / `$0100` | Up / Down / Left / Right | all navigation |
 
-- **[ASM]** `BranchIfPressed` tests `joypadCurrent` (`$0656`): the logical, remapped bits, with consumed bits hidden. The baserom remap defaults give physical A the value `$8080`, B `$4008`, X `$0004`, Y `$0040`, Select `$2000` (asm comment citing `db-us/transforms.json`). So A confirms, B cancels, and X / Y are software-only bits that the menu ignores except for the `$8044` swap mask. The diary menu can rebind the buttons.
-- **[ASM]** `TSB joypadHeld` (`$0658`) consumes the given bits until the physical button is released. The code consumes exactly the bit it matched, so consuming `$8000` leaves the `$0080` half of A's value visible (never tested here).
+- **[ASM]** `BranchIfPressed` tests `joypadCurrent` (`$0656`): the logical, remapped bits, with consumed bits hidden. In the Type 1 map (set when a game starts) physical A gives `$8000`, B `$4000`, Y `$0040` and X nothing, so A confirms and B or Y cancels; in the identity map B confirms and Y or X cancels. The diary menu can rebind the buttons.
+- **[ASM]** `TSB joypadHeld` (`$0658`) consumes the given bits until the physical button is released. The code consumes exactly the bit it matched, so other bits that the same button feeds stay visible.
 - **[ASM]** D-pad consumption is wider than the direction: Up consumes `$0B00` (Up, Left, Right) and Down consumes `$0700` (Down, Left, Right), so one diagonal press moves one step. Left (`$0200`) and Right (`$0100`) consume only themselves. In the tab bar, Yes/No prompt and Status tab the code consumes only the direction it matched (`$0800` / `$0400`).
 - **[XREF]** Held-direction repeat comes from the engine, not from this file: `OpenInventoryScreen` sets `joypadMaskInv` (`$065C`) to `$0F00`, and `vblank_joypad.asm` documents that consumed D-pad bits in that mask repeat in `joypadCurrent` on the 12th call after consumption and every 12 calls while the code keeps consuming them.
 - **[ASM]** Frame model: every handler is a COP script that yields with `SetEntryHereAndYield` or `SetEntryHere` + `RTL` and resumes at the saved entry point next frame. An `RTL` is therefore the idle path of a frame, not an exit.
 - **[ASM]** `BranchIfPressed` jumps to its target rather than calling it. The `PEA &Loop-1` / `PLA` pattern in the Arrange and Discard loops uses that: the D-pad targets (`GridCursor*`) end in `RTS`, which pops the pushed address and resumes at the loop head; if no button matched, `PLA` discards the pushed address and `RTL` ends the frame.
-- **[XREF]** On open, `GlobalInputHandler` consumes Select (`$2000`) in `joypadHeld` before `OpenInventoryScreen`, and `SaveGameState` does not clear `joypadHeld`. **[INFERRED]** So the Select press that opened the inventory does not immediately reach `TabCancel`'s `$6000` test; Select must be released and pressed again.
+- **[XREF]** On open, `GlobalInputHandler` consumes Select (`$2000`) in `joypadHeld` before `OpenInventoryScreen`, and `SaveGameState` does not clear `joypadHeld`. **[INFERRED]** So the Select press that opened the inventory does not immediately reach `TabCancel`'s `$6040` test; Select must be released and pressed again.
 
 ---
 
@@ -130,7 +129,7 @@ Operands such as `#0D`, `#10` are written exactly as the asm prints them (hex by
 - **`TabConfirm`:** consume `$8000`, `TabDrawCursor`, carry set.
 - **`TabCancel`:** `SetFlagByte ( #00 )`, carry clear. It does **not** consume the cancel bits, so `InventoryMainLoop` passes through it every frame until the overlay ends.
 - **`TabDrawCursor`:** calls `TabClearCursor`, then writes tile `$202B` to `bg3TilemapBuffer + (inventoryTabIndex × $80) + $0584`.
-- **`TabClearCursor`:** `displayModeFlags |= $0001`; writes the blank tile (`$2060` in this baserom) to `$7F0784`, `$7F0804`, `$7F0884`, `$7F0904`.
+- **`TabClearCursor`:** `displayModeFlags |= $0001`; writes the blank tile (`$2040`) to `$7F0784`, `$7F0804`, `$7F0884`, `$7F0904`.
 - **[INFERRED]** The offsets are `$80` apart. If BG3 is a 32×32 tilemap with 2-byte entries (`BG3SC = $78` is set in the overlay), that is two tilemap rows per tab, which matches Up / Down moving between tabs. The asm does not state the layout.
 
 ---
@@ -152,7 +151,7 @@ Operands such as `#0D`, `#10` are written exactly as the asm prints them (hex by
 
 - **Setup:** `HideEquipCursor`; spawn `SelectionCursorActor` (`#$0802`) → `$20`; `$22 = 0`. `ArrangeSourceReset`: `$1C = 0`; scripts `01E90B`, `01EA14`, `01E98C`.
 - **`ArrangeSourceLoop`:** `PositionGridCursor`; yield; `$4000` → `ArrangeCancelTab`; `$8000` → `ArrangePickTarget`; `PEA ArrangeSourceLoop-1`; D-pad → `GridCursor*`; `PLA`; `RTL`.
-- **`ArrangePickTarget`:** SFX `#11`; consume `$8000`; save `$20` → `$2C` and `$22` → `$2E`; spawn a second `SelectionCursorActor` → `$20`; scripts `01E90B`, `01EA14`, `01E9A6`. **`ArrangeTargetLoop`:** `$4000` → `ArrangeCancelTarget`; `$8044` → `ArrangePerformSwap`; D-pad as above. The target cursor starts at the source slot (`$22` is unchanged).
+- **`ArrangePickTarget`:** SFX `#11`; consume `$8000`; save `$20` → `$2C` and `$22` → `$2E`; spawn a second `SelectionCursorActor` → `$20`; scripts `01E90B`, `01EA14`, `01E9A6`. **`ArrangeTargetLoop`:** `$4040` → `ArrangeCancelTarget`; `$8000` → `ArrangePerformSwap`; D-pad as above. The target cursor starts at the source slot (`$22` is unchanged).
 - **`ArrangePerformSwap`:**
   1. Consume `$8000`. If `$22 == $2E`, return to `ArrangeTargetLoop` (a swap with itself is ignored).
   2. SFX `#11`; 8-bit swap of `inventorySlots[$22]` and `[$2E]` through `XBA`.
@@ -252,7 +251,7 @@ Each preview runs once when the cursor lands on a tab (and on the first pass, si
 - **`YesNoPromptLoop`** (once per frame; carry set = answered): `$8000` → `YesNoConfirm` (B does not cancel); `$0800` → `YesNoSelectUp`; `$0400` → `YesNoSelectDown`; otherwise the `$1C` blink as in the tab bar (`YesNoDrawCursor` / `YesNoClearCursor`), carry clear.
 - **`YesNoSelectUp` / `Down`:** SFX `#10`, consume `$0800` / `$0400`, `$28 ± 1` with `AND #$0001` (so both directions toggle 0 ↔ 1), `$1C = 0`, `YesNoDrawCursor`, carry clear. **`YesNoConfirm`:** consume `$8000`, `YesNoDrawCursor`, carry set.
 - **`YesNoDrawCursor`:** `YesNoClearCursor`, then writes tile `$202B` to `bg3TilemapBuffer + ($28 × $80) + $0696`.
-- **`YesNoClearCursor`:** `displayModeFlags |= $0001`; blank tile (`$2060` here) to `$7F0896` (No cell) and `$7F0916` (Yes cell).
+- **`YesNoClearCursor`:** `displayModeFlags |= $0001`; blank tile (`$2040`) to `$7F0896` (No cell) and `$7F0916` (Yes cell).
 
 ---
 

@@ -72,7 +72,7 @@ Will answered Yes to Lily's 'Moon Tribe?' question; Kara starts her walk.
   - extracted/itory/lilys_house/it17_lily.asm:75 {321058}
   - extracted/itory/lilys_house/it17_kara.asm:16 {319938}
 
-Notes: Producer: the talk handler of it17_lily (also locks the joypad with $CFFC). Consumer: it17_kara main script. Pairs with scratch $02 and $03 of the same scene.
+Notes: Producer: the talk handler of it17_lily (also locks the joypad with $CFF0). Consumer: it17_kara main script. Pairs with scratch $02 and $03 of the same scene.
 
 Sites (2):
 
@@ -133,7 +133,7 @@ Index 3, byte `$0A00` mask `$08`, D1 scene scratch, scope: scenes $15, grade **V
 
 Kara printed her 'My feet hurt' line; Lily goes on.
 
-- **Set:** it15_lily leaves WaitOnFlagByte(#03, #01), unlocks the joypad ($EFFC), sets persistent $2B and walks off.
+- **Set:** it15_lily leaves WaitOnFlagByte(#03, #01), unlocks the joypad ($EFF0), sets persistent $2B and walks off.
 - **Clear:** it15_lily waits with the joypad locked.
 - **Evidence:**
   - extracted/itory/itory_village/it15_kara.asm:37 {319663}

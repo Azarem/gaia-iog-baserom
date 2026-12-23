@@ -124,7 +124,7 @@
 
 ---------------------------------------------
 
-; Trigger dodge callbacks when the attack/action button ($0080 bit of joypadCurrent) is pressed.
+; Trigger dodge callbacks when the attack/action button ($8000 bit of joypadCurrent) is pressed.
 ; 
 ; Iterates the actor render list ($0C00). For each actor without exclusion flags ($D460 = death|orb|COP|overlay|pause bits), checks if onDodgeCallback ($7F1002,X) is set. If so, overwrites the actor's entry point ($0000,X) with the callback address and clears the callback to prevent re-trigger.
 ; 
@@ -134,7 +134,7 @@ ProcessDodgeCallbacks {
     PHP 
     REP #$20
     LDA $joypadCurrent
-    BIT #$8000            ; $0080 = "A"-position bit of the remapped joypadCurrent: the engine's attack/action button (docs/cop/families/input.md)
+    BIT #$8000            ; $8000 of the remapped joypadCurrent: the engine's attack/action button (docs/cop/families/input.md)
     BEQ loc_03BBB2
     LDY #$0000
 

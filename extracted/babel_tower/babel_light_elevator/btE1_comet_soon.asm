@@ -37,7 +37,7 @@ code_099641 {
     COP [AdhocVramDma] ( $7E7800, #$5400, #$0800 )
     COP [AdhocVramDma] ( $7E8000, #$5800, #$0800 )
     COP [AdhocVramDma] ( $7E8800, #$5C00, #$0800 )
-    COP [CopyPalette] ( @pal_vampires, #10, #B0, #40 )
+    COP [CopyPalette] ( @pal_vampires, #00, #A0, #50 )
     COP [Decompress] ( @spm_vampires, $decompressedTilesets )
     LDA #$DFF0
     TRB $joypadMaskStd

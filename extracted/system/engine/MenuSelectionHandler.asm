@@ -1,15 +1,15 @@
 ; Choice-menu cursor for the dialog option op (COP #BE, cop_handlers_dialog.DialogueOptions, its only caller; 92 script sites) (256073–256610, Bank 03).
 ; 
-; The button bits in this file are the logical bits the remap produces, not the raw pad bits: with the default remap (system_init) the A button gives $8080 (confirm is $8000) and the B button gives $4008 (cancel is $4000). The raw pad word has B = $8000, Y = $4000, Start = $1000, Select = $2000 (vblank_joypad).
+; The button bits in this file are the logical bits the remap produces, not the raw pad bits: in the Type 1 map the A button gives $8000 (confirm) and the B button $4000 (cancel); in the identity map B gives $8000, A $0080 (also accepted as confirm) and Y $4000. The raw pad word has B = $8000, Y = $4000, Start = $1000, Select = $2000 (vblank_joypad).
 ; 
 ; === Parameter ===
 ; A on entry (read from the script as one 16-bit word): low byte = packed layout, high byte = first text row. Packed byte: low nibble C = items in the first column, high nibble N = total items when there are two columns; N = 0 means a single column of C items. First operand byte over the 92 script sites: $02 (69 sites; second byte 0-3), $04 (8), $03 (4), $32 (4: 3 items, 2 + 1), $42 (3: 4 items, 2 + 2), $01 (3), $63 (1: 6 items, 3 + 3).
 ; Stack frame in the handler: SP+1/2 = selection (0-based, starts at 0), SP+3 = packed byte, SP+4 = first row, then the saved X and D. Inside DrawMenuCursor every offset is 2 higher (JSR return address).
 ; 
 ; === Input ===
-; Polls joypadCurrent once per frame (DrawMenuCursor, then WaitOneFrame) against the mask $CF00: Up $0800, Down $0400, Left or Right $0300, confirm $8000 (the A button), cancel $4000 (the B button). Start is not accepted, and 'L/R' means the D-pad. Priority: Up, Down, Left/Right, confirm, cancel.
-; The bits $CFFC are then added to joypadHeld, which marks them consumed. That does not suppress the D-pad repeat: DialogueOptions sets joypadMaskInv = $0F00, so the consumed D-pad bits repeat every 12 joypad updates while held (vblank_joypad).
-; The vanilla code tests $8080 for confirm (the B or A button), masks with $CF80 and consumes with $CFF0; db-us/transforms.json rewrites them to $8000, $CF00 and $CFFC, and every value in these notes is the rewritten one.
+; Polls joypadCurrent once per frame (DrawMenuCursor, then WaitOneFrame) against the mask $CF80: Up $0800, Down $0400, Left or Right $0300, confirm $8080, cancel $4000. Start is not accepted, and 'L/R' means the D-pad. Priority: Up, Down, Left/Right, confirm, cancel.
+; The bits $CFF0 are then added to joypadHeld, which marks them consumed. That does not suppress the D-pad repeat: DialogueOptions sets joypadMaskInv = $0F00, so the consumed D-pad bits repeat every 12 joypad updates while held (vblank_joypad).
+; baserom/player-input/InputMasks.patch.asm narrows the confirm test and the poll mask, and widens the consume mask.
 ; - Up: previous item; from item 0 it wraps to the LAST item of the second column (or of the only column), and from the top of column 2 it goes to the bottom of column 1 (not symmetric with Down).
 ; - Down: next item inside the current column; wraps to the top of the SAME column.
 ; - Left and Right do the same thing: toggle the column (index + C when that item exists, index - C from the second column); the sound plays only when the column changed.
@@ -68,9 +68,9 @@ MenuSelectionHandler {
     JMP $&MenuSelection_LeftRight
 
   loc_03E87F:
-    BIT #$8080            ; Confirm bit: $8000 is set by the A button (default remap gives A $8080)
+    BIT #$8080            ; Confirm: $8000 or $0080 (A in the Type 1 map, A or B in the identity map)
     BNE MenuSelection_Confirm
-    BIT #$4000            ; Cancel bit: $4000 is set by the B button (default remap gives B $4008)
+    BIT #$4000            ; Cancel: $4000 (B in the Type 1 map, Y in the identity map)
     BEQ MenuSelection_PollLoop
     JSR $&ReadMenuSelection ; B = cancel: restore tiles via ReadMenuSelection, return 0
     PLA 

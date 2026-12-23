@@ -1,6 +1,6 @@
 ; Player attack and ability companion actor system (Bank 02).
 ; 
-; Runs as a companion actor spawned before the movement controller via SpawnBefore. Each frame, checks player state (alive, not in hurt/knockback/dialogue) and listens for the attack button. The COP mask is $0081: bit 0 only tells BranchIfPressed/BranchIfNotPressed to test joypadRaw (the physical level, which still reports a button that was consumed through joypadHeld) instead of joypadCurrent, and $0080 is the logical attack bit, physical A in this ROM (db-us/transforms.json rewrites the vanilla ROM masks of this block; the vanilla attack mask differs). Dispatches to character-specific attack flows based on characterForm ($0AD4): Will (form 0) uses WillAttackDispatch, Freedan (form 1) uses FreedanAttackDispatch. Forms 2+ return immediately and cannot attack through this code path.
+; Runs as a companion actor spawned before the movement controller via SpawnBefore. Each frame, checks player state (alive, not in hurt/knockback/dialogue) and listens for the attack button. The COP mask is $8001: bit 0 only tells BranchIfPressed/BranchIfNotPressed to test joypadRaw (the physical level, which still reports a button that was consumed through joypadHeld) instead of joypadCurrent, and $8000 is the logical attack bit, shared with interact and confirm: physical A in the Type 1 map, physical B in the identity map (baserom/player-input/InputMasks.patch.asm gives attack a bit of its own). Dispatches to character-specific attack flows based on characterForm ($0AD4): Will (form 0) uses WillAttackDispatch, Freedan (form 1) uses FreedanAttackDispatch. Forms 2+ return immediately and cannot attack through this code path.
 ; 
 ; Both characters share a 40-frame ($28 hex) initial button-hold detection period via COP LoopInit. If the player releases during this window, the attack cancels back to idle.
 ; 
@@ -14,7 +14,7 @@
 ; 
 ; Freedan's attack system (FreedanAttackDispatch):
 ; - Extended charge timer: 100 frames ($0064)
-; - Additional cancel: L/R ($0030, tested in joypadCurrent) during the charge aborts to AttackCleanup; the vanilla ROM mask also listed the Y and A face bits, which the transform drops because the attack button is logical $0080 here
+; - Additional cancel: L/R or the bits $4000 / $0080 (mask $40B0, tested in joypadCurrent) during the charge abort to AttackCleanup
 ; - Ability gate: abilityBitmask bit 5 ($0020) unlocks Aura Barrier
 ; - Without bit 5: release → Dark Friar
 ; - With bit 5: D-pad during charge → cancel (AttackChargeReturn); L/R ($0030) → Aura Barrier; release → Dark Friar
@@ -106,7 +106,7 @@
 ; 
 ; Major sections within this part:
 ; 
-; 1. Attack Dispatcher (178099–178432): AttackSystemEntry checks player state each frame and listens for the attack button (mask $0081, held level in joypadRaw). WillAttackDispatch handles Will's 40-frame hold + 120-frame charge with ability bitmask gating for Psycho Dash/Spin Dash. FreedanAttackDispatch handles Freedan's 40-frame hold + 100-frame charge with Dark Friar/Aura Barrier selection. LaunchPsychoDash, LaunchSpinDash, LaunchDarkFriar, and LaunchAuraBarrier validate and hijack the player actor function pointer.
+; 1. Attack Dispatcher (178099–178432): AttackSystemEntry checks player state each frame and listens for the attack button (mask $8001, held level in joypadRaw). WillAttackDispatch handles Will's 40-frame hold + 120-frame charge with ability bitmask gating for Psycho Dash/Spin Dash. FreedanAttackDispatch handles Freedan's 40-frame hold + 100-frame charge with Dark Friar/Aura Barrier selection. LaunchPsychoDash, LaunchSpinDash, LaunchDarkFriar, and LaunchAuraBarrier validate and hijack the player actor function pointer.
 ; 
 ; 2. Attack Helpers (178433–178558): AttackCleanup kills spawned FX and restores palette. SetPlayerActorFunc overwrites the player actor's entry point. ValidateAttackReady checks $3A00 flags and facing direction. ValidateAttackContinue does per-frame $2B00 checks. SavePlayerPosition snapshots position. CheckAttackChargeable returns carry clear only while playerFlags $8000 is clear and the player body animation index is 0-3 or $10-$13.
 ; 
@@ -139,7 +139,7 @@ code_02B7BD {
     RTL 
 
   loc_02B7D7:
-    COP [BranchIfPressed] ( #$8001, &WillAttackDispatch ) ; Mask $0081 tests joypadRaw (bit 0 = raw selector): $0080 is the logical attack bit (physical A here), so a held attack button branches to WillAttackDispatch
+    COP [BranchIfPressed] ( #$8001, &WillAttackDispatch ) ; Mask $8001 tests joypadRaw (bit 0 = raw selector): $8000 is the logical attack bit, so a held attack button branches to WillAttackDispatch
     RTL 
 }
 
@@ -228,7 +228,7 @@ FreedanAttackDispatch {
     COP [SetEntryHere]    ; COP re-entry for Freedan per-frame charge loop
     JSR $&ValidateAttackContinue
     COP [BranchIfNotPressed] ( #$8001, &AttackCleanup ) ; Attack released during charge → abort to cleanup
-    COP [BranchIfPressed] ( #$40B0, &AttackCleanup ) ; L or R ($0030 in this ROM, joypadCurrent) during the charge aborts to AttackCleanup; the vanilla ROM mask also listed the Y and A face bits
+    COP [BranchIfPressed] ( #$40B0, &AttackCleanup ) ; L, R, $4000 or $0080 (mask $40B0, joypadCurrent) during the charge aborts to AttackCleanup
     DEC $24               ; Decrement Freedan charge timer each frame
     BMI loc_02B8AA
     RTL 

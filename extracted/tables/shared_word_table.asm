@@ -50,38 +50,38 @@ shared_word_table [
 ---------------------------------------------
 ; Index $00 'Crystal '. No vanilla [LU:0] tag.
 
-shared_word_crystal |Crystal |
+shared_word_crystal |Crystal█|
 
-shared_word_diamond |Diamond |
+shared_word_diamond |Diamond█|
 
-shared_word_dark |Dark |
+shared_word_dark |Dark█|
 
 ---------------------------------------------
 ; Index $03 'Hieroglyph '. No vanilla [LU:3] tag (the plate descriptions spell 'hieroglyph' out in plain text).
 
-shared_word_hieroglyph |Hieroglyph |
+shared_word_hieroglyph |Hieroglyph█|
 
-shared_word_inca |Inca |
+shared_word_inca |Inca█|
 
-shared_word_mystery |Mystery |
+shared_word_mystery |Mystery█|
 
-shared_word_prison |Prison |
+shared_word_prison |Prison█|
 
-shared_word_plate |Plate |
+shared_word_plate |Plate█|
 
-shared_word_psycho |Psycho |
+shared_word_psycho |Psycho█|
 
-shared_word_restores |Restores |
+shared_word_restores |Restores█|
 
-shared_word_rearrange |Rearrange |
+shared_word_rearrange |Rearrange█|
 
-shared_word_select |Select |
+shared_word_select |Select█|
 
-shared_word_statue |Statue |
+shared_word_statue |Statue█|
 
 ---------------------------------------------
 ; Index $0D 'Uses '. No vanilla [LU:D] tag.
 
-shared_word_uses |Uses |
+shared_word_uses |Uses█|
 
-shared_word_from |from |
+shared_word_from |from█|

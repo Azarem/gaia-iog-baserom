@@ -1,6 +1,6 @@
 ; Lance in Luke's house (scene $79): the party proposal and the later gifts.
 ; 
-; With $97 clear and $96 clear: if $91 is set, or $90 is clear (he has not met his father yet), Lance dies at spawn. With $90 set and $91 clear he locks the player ($CFFC), moves the player's Y by -2, prints "Let's have Lilly's birthday party while we're all together.", sets scratch $01 (Lily's cue), waits for scratch $03 (set by Kara), prints "Ah, Lilly. Can I talk to you for a minute? I'll wait outside.", walks and sets scratch $04.
+; With $97 clear and $96 clear: if $91 is set, or $90 is clear (he has not met his father yet), Lance dies at spawn. With $90 set and $91 clear he locks the player ($CFF0), moves the player's Y by -2, prints "Let's have Lilly's birthday party while we're all together.", sets scratch $01 (Lily's cue), waits for scratch $03 (set by Kara), prints "Ah, Lilly. Can I talk to you for a minute? I'll wait outside.", walks and sets scratch $04.
 ; 
 ; With $97 clear and $96 set he stands at tile (07,09) with "I made my father very happy before. I think he will slowly recover.".
 ; 

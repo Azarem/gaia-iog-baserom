@@ -4,6 +4,8 @@
 ; explore the village.
 ---------------------------------------------
 
+?BANK 06
+
 !moveXAlt                       7F0018
 !moveYAlt                       7F001A
 

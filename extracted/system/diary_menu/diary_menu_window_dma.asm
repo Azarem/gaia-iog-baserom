@@ -5,7 +5,7 @@
 ; === TABLES ===
 ; 
 ; Each dma-channel entry is one HDMA step: line count, WH0 (left), WH1 (right); the assembler appends the $00 terminator, so an array is 3n + 1 bytes and an empty array is a lone terminator (no band). WH0 = $FF with WH1 = $00 is an empty window (left > right), i.e. no band on those lines.
-; - No part notes on diary_band_empty / diary_band_slot1 on purpose: the transforms.json rule for this block swaps those two labels with a regex that needs them adjacent, and a note line between them stops it matching (the ROM then loses a byte). diary_band_empty is the empty table (terminator only, no band); diary_band_slot1 is the slot-1 band.
+; - diary_band_empty is the empty table (terminator only, no band); diary_band_slot1 is the slot-1 band.
 ; - Slot bands (31 lines tall, x = $10-$F0): diary_band_slot1 starts at line 79 (slot 1), diary_band_slot2 at line 111 (slot 2), diary_band_slot3 at line 143 (slot 3; two empty entries of $10 + $7F lines because one count cannot exceed $7F).
 ; - Tab / row bands (15 lines tall, x = $30-$D0): diary_band_tab0 at line 79, diary_band_tab1 at 95, diary_band_tab2 at 111, diary_band_tab3 at 127. diary_band_empty and diary_band_tab_empty are the empty tables.
 ; 

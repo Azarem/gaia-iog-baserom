@@ -5,7 +5,10 @@
 ; Sam's main script waits on WaitOnFlagByte ( #5E, #01 ), locks the joypad, starts music #1E, waits 120 ticks (WaitByte #77) and polls APUIO1 for $FF (the track has finished). If Will holds the Wind Melody (#08), Sam asks for it and the Prison Key as souvenirs and removes #02 and #08; otherwise he asks for the Prison Key and removes #02. The joypad is then unlocked. Imas and Remus read $5E only once, at spawn.
 ---------------------------------------------
 
+?BANK 05
+
 ?INCLUDE 'dm_mine_static_prop'
+?INCLUDE 'dm47_imas'
 ?INCLUDE 'f_inventory_full'
 
 !joypadMaskStd                  065A
@@ -17,7 +20,7 @@ dm47_sam [
   actor-def < #28, #00, #10, {
 
   code_05D226:
-    COP [BranchOnFlagByte] ( #5E, #01, &dm47_sam_destroy )
+    COP [BranchOnFlagByte] ( #5E, #01, &dm47_imas.dm47_imas_destroy )
     COP [SpawnAfterFlags] ( @dm_mine_static_prop, #$0100 )
     LDA #$0200
     TSB $12
@@ -102,8 +105,3 @@ dialogstring_05D377 `[DEF]You've learned[N]the Memory Melody![FIN][TPL:5]Sam: [N
 dialogstring_05D40C `[DEF]You've learned[N]the Memory Melody![FIN][TPL:5]Sam: [N]I need a favor... [FIN]May I have the Prison[N]Key as a souvenir[N]of meeting you?[FIN]I'm sure I'll never[N]use it again.[END]`
 
 dialogstring_05D48E `[DEF][TPL:5]I'll never forget you![PAL:0][END]`
----------------------------------------------
-
-dm47_sam_destroy {
-    COP [Die]
-}

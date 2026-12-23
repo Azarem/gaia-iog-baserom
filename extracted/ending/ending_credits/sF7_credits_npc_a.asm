@@ -45,7 +45,7 @@ code_09E28A {
 
 code_09E291 {
     LDA #$0031
-    JSL $@CreditPositionLookup
+    JSR $&CreditPositionLookup
 }
 
 code_09E297 {
@@ -104,7 +104,7 @@ code_09E2D4 {
 
 code_09E2DC {
     LDA #$0031
-    JSL $@CreditPositionLookup
+    JSR $&CreditPositionLookup
 }
 
 code_09E2E2 {
@@ -127,7 +127,7 @@ code_09E2F1 {
 
 code_09E2F9 {
     LDA #$0035
-    JSL $@CreditPositionLookup
+    JSR $&CreditPositionLookup
 
   loc_09E2FF:
     COP [StageSpriteMoveX] ( #08, #02 )

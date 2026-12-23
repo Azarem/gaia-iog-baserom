@@ -3,6 +3,8 @@
 ; $A7 set (the Mt. Kress entrance intro has played): the actor dies at spawn. Otherwise: 'I am the explorer, Friezer. I, too, plan on leaving my name in history as the discoverer of the Tower of Babel.'.
 ---------------------------------------------
 
+?BANK 07
+
 ---------------------------------------------
 
 eu9A_friezer [

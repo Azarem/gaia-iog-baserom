@@ -98,7 +98,7 @@ Index 183, byte `$0A16` mask `$80`, D2 story / world events, scope: everywhere, 
 The narration 'Setting one foot inside, the floating crystal started to glow!' of the crystal shrine (scene $BC) has been shown.
 
 - **Set:** awBC_blinding_light skips the narration (and the player lock) and runs only the palette-flash loop.
-- **Clear:** The actor sets the flag, locks the player ($CFFC), waits 29 frames, prints the narration, unlocks and then falls into the flash loop.
+- **Clear:** The actor sets the flag, locks the player ($CFF0), waits 29 frames, prints the narration, unlocks and then falls into the flash loop.
 - **Runtime:** FR40_20261106: FL32-36 scene $BC set: Scene $BC: arrival free (mask $0000, moves d+0+38 u+0-40 l-8+0 r+16+0) | clear: Scene $BC: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 29 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/angkor_wat/angkor_shrine_crystal/awBC_blinding_light.asm:19 {563743}
@@ -141,7 +141,7 @@ Index 189, byte `$0A17` mask `$20`, D2 story / world events, scope: everywhere, 
 
 The spirit guide on the pinnacle (scene $BF) has shown Will the vision (scene $C0, future_vision_cutscene); after the return the aftermath plays.
 
-- **Set:** At the next load of scene $BF awBF_spirit_guide runs the aftermath (player lock $FFFC, 'Huh? What was that?' dialog, two palette flashes, gives the Gorgon Flower); it is set while the vision is queued.
+- **Set:** At the next load of scene $BF awBF_spirit_guide runs the aftermath (player lock $FFF0, 'Huh? What was that?' dialog, two palette flashes, gives the Gorgon Flower); it is set while the vision is queued.
 - **Clear:** awBF_spirit_guide stands as a statue with the interact handler ('Will.. I've been waiting for you to come for thousands of years...').
 - **Evidence:**
   - extracted/angkor_wat/angkor_pinnacle/awBF_spirit_guide.asm:113 {564081}

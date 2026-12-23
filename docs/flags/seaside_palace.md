@@ -77,7 +77,7 @@ Index 14, byte `$0A01` mask `$40`, D1 scene scratch, scope: scenes $5D, grade **
 
 The Purification Stone has been used on the fountain: UseItem_PurificationStone sets it and the fountain actor waits for it.
 
-- **Set:** sp5D_fountain locks the joypad ($EFFC), runs the purification cutscene and sets $70 at its end.
+- **Set:** sp5D_fountain locks the joypad ($EFF0), runs the purification cutscene and sets $70 at its end.
 - **Clear:** sp5D_fountain waits after Lilly's 'strange fountain' dialog.
 - **Evidence:**
   - extracted/seaside_palace/palace_fountain/sp5D_fountain.asm:41 {431141}
@@ -130,7 +130,7 @@ Will's arrival narration in the Seaside Palace ('The next thing he knew, Will wa
   - extracted/seaside_palace/palace_main/sp5A_monologue.asm:35 {427199}
   - plans/extracted-audit/mesen2-results/FR40_20261106.md:556 (FL32-28)
 
-Notes: The same actor file serves scenes $5F ($77) and $61 ($7C); the actor locks the joypad ($CFFC) at spawn in every scene and releases it before it dies.
+Notes: The same actor file serves scenes $5F ($77) and $61 ($7C); the actor locks the joypad ($CFF0) at spawn in every scene and releases it before it dies.
 
 Sites (2):
 

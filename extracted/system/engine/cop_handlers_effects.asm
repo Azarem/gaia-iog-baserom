@@ -53,7 +53,7 @@
 
 ; COP #5F with one word (WRAM table base) and one byte (wave period n, scanlines per HDMA entry). Builds the four indirect-HDMA tables described in the block note: 256/n entries each, line count n | $80 (repeat mode), every entry pointing at the same n data words at table + $0100. Scales the entry count with UnsignedDivide, caches the base in spritesetPtr and resets the delay counter (animScratch+2) and phase (retPtr1) to 0.
 ; 
-; In this build the handler also stores the post-operand script pointer in the actor's $00/$02 entry fields before RTI (the two untagged LDA $0C / STA $02 / LDA $0A / STA $00 lines come from a transforms.json patch).
+; With baserom/fixes-tweaks/ScriptBank.patch.asm the handler also stores the post-operand script pointer in the actor's $00/$02 entry fields before RTI.
 
 InitSineHdma {
     PHY 
@@ -140,8 +140,6 @@ InitSineHdma {
     PLA 
     TAX 
     TCD 
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S

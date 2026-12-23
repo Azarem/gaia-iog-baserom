@@ -12,11 +12,11 @@
 ; 
 ; The main loop (InventoryMainLoop) runs TabSelectionLoop for tab navigation. Tab changes dispatch to TabHover* routines (preview) via SwitchCase on TabHoverDispatch. Tab confirmation dispatches to TabAction* routines via TabActionDispatch.
 ; 
-; === BUTTONS AND FRAME MODEL (this baserom) ===
+; === BUTTONS AND FRAME MODEL ===
 ; 
-; BranchIfPressed tests joypadCurrent, the remapped logical bits. The menu uses two face-button bits: $8000 = confirm, $4000 = cancel. The baserom remap defaults (db-us/transforms.json) give physical A the value $8080, physical B $4008, X $0004, Y $0040 and Select $2000, so A confirms, B cancels, and X and Y are software-only bits that the menu ignores (except the widened swap mask, see ArrangePickTarget). A test with $C000 (UseItemTab, StatusViewTab) accepts A or B; the tab bar cancels on $6000 (B or Select). The diary menu can rebind the buttons, and the vanilla ROM tests different masks.
+; BranchIfPressed tests joypadCurrent, the remapped logical bits. The menu uses $8000 = confirm and $4040 = cancel ($4000 or $0040). In the Type 1 map (set when a game starts) physical A gives $8000, B $4000, Y $0040 and X nothing, so A confirms and B or Y cancels; in the identity map B confirms and Y or X cancels. A test with $C040 (UseItemTab, StatusViewTab) accepts confirm or cancel; the tab bar cancels on $6040 (cancel or Select). baserom/player-input/InputMasks.patch.asm changes these masks and the default map.
 ; 
-; Consumption: TSB $joypadHeld masks the given bits out of joypadCurrent until the physical button is released. The code consumes exactly the bit it matched, so a consume of $8000 leaves the $0080 half of A's value visible (never tested here). A D-pad consume is wider than its direction: Up consumes $0B00 (Up, Left and Right) and Down consumes $0700 (Down, Left and Right), so one diagonal press moves one step; Left ($0200) and Right ($0100) consume only themselves.
+; Consumption: TSB $joypadHeld masks the given bits out of joypadCurrent until the physical button is released. The code consumes exactly the bit it matched, so other bits that the same button feeds stay visible. A D-pad consume is wider than its direction: Up consumes $0B00 (Up, Left and Right) and Down consumes $0700 (Down, Left and Right), so one diagonal press moves one step; Left ($0200) and Right ($0100) consume only themselves.
 ; 
 ; Frame model: every handler is a COP script that yields with SetEntryHereAndYield / SetEntryHere + RTL and resumes at the saved entry point next frame. An RTL is therefore the idle path of a frame, never "exit the menu". The menu closes when TabCancel sets exit flag byte #00, which the main loop of inventory_overlay polls.
 ; 
@@ -57,7 +57,7 @@
 ;   Bit 4 ($0010): 0 → draw cursor, 1 → clear cursor.
 ;   Result: cursor toggles visibility every 16 frames.
 ; 
-; Tab cursor writes tile $202B (arrow glyph) to BG3 tilemap at $7F0200 + computed offset. Clear writes a blank tile to all 4 tab cursor positions (tile $2060 in this baserom; db-us/transforms.json rewrites the vanilla constant). YesNo cursor uses the same pattern at different offsets.
+; Tab cursor writes tile $202B (arrow glyph) to BG3 tilemap at $7F0200 + computed offset. Clear writes a blank tile to all 4 tab cursor positions (tile $2040; baserom/player-input/InputMasks.patch.asm changes it to match its menu text). YesNo cursor uses the same pattern at different offsets.
 ; 
 ; === ACTOR VISIBILITY ===
 ; 
@@ -232,7 +232,7 @@ UseItemTab {
     STA $itemAbilityIndex ; itemAbilityIndex for BG3 item detail strings
     COP [RunBg3Script] ( @system_strings.consolestring_01E9D0 )
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$C040, &UseItemConfirm ) ; Mask $C000: A or B (confirm or cancel bit) equips the cursor slot; the tab has no cancel
+    COP [BranchIfPressed] ( #$C040, &UseItemConfirm ) ; Mask $C040: confirm or cancel equips the cursor slot; the tab has no cancel
     COP [BranchIfPressed] ( #$0800, &UseItemCursorUp )
     COP [BranchIfPressed] ( #$0400, &UseItemCursorDown )
     COP [BranchIfPressed] ( #$0200, &UseItemCursorLeft )
@@ -302,7 +302,7 @@ UseItemCursorRight {
 ; Confirm item selection in the Use tab. Consumes the confirm and cancel bits ($C000), stores $1A → inventoryEquippedIndex. Empty slot (item byte 0): inventoryEquippedIndex = $1A = $FFFF and inventoryEquippedType = 0. Otherwise stores the item ID in inventoryEquippedType. Both paths return to InventoryMainLoop.
 
 UseItemConfirm {
-    LDA #$C040            ; Consume the confirm and cancel bits ($C000)
+    LDA #$C040            ; Consume the confirm and cancel bits ($C040)
     TSB $joypadHeld
     COP [PlaySoundCh2] ( #11 )
     LDA $1A
@@ -344,8 +344,8 @@ ArrangeItemsTab {
   ArrangeSourceLoop:
     JSR $&PositionGridCursor ; Position grid selection cursor at slot $22
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$4040, &ArrangeCancelTab ) ; Mask $4000: the cancel bit (physical B by default) leaves the Arrange tab
-    COP [BranchIfPressed] ( #$8000, &ArrangePickTarget ) ; Confirm bit (physical A by default) picks the source slot
+    COP [BranchIfPressed] ( #$4040, &ArrangeCancelTab ) ; Mask $4040: a cancel bit ($4000 or $0040) leaves the Arrange tab
+    COP [BranchIfPressed] ( #$8000, &ArrangePickTarget ) ; Confirm bit (physical A in the Type 1 map) picks the source slot
     PEA $&ArrangeSourceLoop-1 ; Push resume address for shared grid navigation
     COP [BranchIfPressed] ( #$0800, &GridCursorUp )
     COP [BranchIfPressed] ( #$0400, &GridCursorDown )
@@ -356,7 +356,7 @@ ArrangeItemsTab {
 }
 
 ---------------------------------------------
-; Second phase of Arrange: pick the swap target. Saves the source cursor ($20 → $2C, $22 → $2E), spawns a second SelectionCursorActor, draws the target strings. B ($4000) → ArrangeCancelTarget; mask $8044 → ArrangePerformSwap. The vanilla ROM tests only the confirm bit here; the transform widens it to $8044, which also accepts the X ($0004) and Y ($0040) bits of the default remap.
+; Second phase of Arrange: pick the swap target. Saves the source cursor ($20 → $2C, $22 → $2E), spawns a second SelectionCursorActor, draws the target strings. Cancel ($4040) → ArrangeCancelTarget; confirm ($8000) → ArrangePerformSwap. baserom/player-input/InputMasks.patch.asm lets X and Y confirm the swap too.
 
 ArrangePickTarget {
     COP [PlaySoundCh2] ( #11 ) ; Source slot picked — play confirm sound
@@ -372,13 +372,13 @@ ArrangePickTarget {
     COP [RunBg3Script] ( @system_strings.consolestring_01EA14 )
     COP [RunBg3Script] ( @system_strings.consolestring_01E9A6 )
 
-; Second-phase Arrange poll after a source slot is saved in $2E/$2C: positions the target cursor, B cancels target pick, confirm mask $8044 runs ArrangePerformSwap, else grid navigation loops.
+; Second-phase Arrange poll after a source slot is saved in $2E/$2C: positions the target cursor, B cancels target pick, confirm ($8000) runs ArrangePerformSwap, else grid navigation loops.
 
   ArrangeTargetLoop:
     JSR $&PositionGridCursor ; Position target cursor during swap pick
     COP [SetEntryHereAndYield]
     COP [BranchIfPressed] ( #$4040, &ArrangeCancelTarget ) ; Cancel target pick (Y/X)
-    COP [BranchIfPressed] ( #$8000, &ArrangePerformSwap ) ; Mask $8044 also accepts the X and Y bits of the default remap; the vanilla ROM tests only the confirm bit
+    COP [BranchIfPressed] ( #$8000, &ArrangePerformSwap ) ; Confirm bit: swap the two slots
     PEA $&ArrangeTargetLoop-1
     COP [BranchIfPressed] ( #$0800, &GridCursorUp )
     COP [BranchIfPressed] ( #$0400, &GridCursorDown )
@@ -464,7 +464,7 @@ ArrangeCancelTarget {
 
 ArrangeCancelTab {
     COP [KillNext]        ; Cancel Arrange tab — kill cursor, return to main loop
-    LDA #$4040            ; Consume the cancel bit ($4000)
+    LDA #$4040            ; Consume the cancel bits ($4040)
     TSB $joypadHeld
     JMP $&InventoryMainLoop
 }
@@ -493,8 +493,8 @@ DiscardItemTab {
   DiscardGridLoop:
     JSR $&PositionGridCursor
     COP [SetEntryHereAndYield]
-    COP [BranchIfPressed] ( #$4040, &DiscardCancelTab ) ; Mask $4000: the cancel bit (physical B by default) leaves the Discard tab
-    COP [BranchIfPressed] ( #$8000, &DiscardAttempt ) ; Confirm bit (physical A by default) tries to discard the slot
+    COP [BranchIfPressed] ( #$4040, &DiscardCancelTab ) ; Mask $4040: a cancel bit ($4000 or $0040) leaves the Discard tab
+    COP [BranchIfPressed] ( #$8000, &DiscardAttempt ) ; Confirm bit (physical A in the Type 1 map) tries to discard the slot
     PEA $&DiscardGridLoop-1
     COP [BranchIfPressed] ( #$0800, &GridCursorUp )
     COP [BranchIfPressed] ( #$0400, &GridCursorDown )
@@ -558,7 +558,7 @@ DiscardAttempt {
 ; Cancel the Discard tab. Consumes the cancel bit ($4000), kills the cursor, shows the equip cursor again, returns to InventoryMainLoop.
 
 DiscardCancelTab {
-    LDA #$4040            ; Consume the cancel bit ($4000), kill the cursor, show the equip cursor again
+    LDA #$4040            ; Consume the cancel bits ($4040), kill the cursor, show the equip cursor again
     TSB $joypadHeld
     COP [KillNext]
     JSR $&ShowEquipCursor
@@ -593,7 +593,7 @@ StatusViewTab {
     COP [SetEntryHereAndYield] ; Status view input poll entry point
     COP [BranchIfPressed] ( #$0800, &StatusCursorUp ) ; Up moves status cursor (wrap row 0 → 2)
     COP [BranchIfPressed] ( #$0400, &StatusCursorDown )
-    COP [BranchIfPressed] ( #$C040, &StatusConfirmExit ) ; Mask $C000: A or B leaves the Status tab
+    COP [BranchIfPressed] ( #$C040, &StatusConfirmExit ) ; Mask $C040: confirm or cancel leaves the Status tab
     RTL 
 }
 
@@ -637,7 +637,7 @@ StatusCursorDown {
 
 StatusConfirmExit {
     COP [PlaySoundCh2] ( #11 ) ; A or B exits the Status tab (confirm SFX)
-    LDA #$C040            ; Consume the confirm and cancel bits ($C000)
+    LDA #$C040            ; Consume the confirm and cancel bits ($C040)
     TSB $joypadHeld
     COP [KillNext]
     JMP $&InventoryMainLoop
@@ -1406,12 +1406,12 @@ YesNoDrawCursor {
 }
 
 ---------------------------------------------
-; Clear the two Yes/No cursor cells ($7F0896 = No row, $7F0916 = Yes row) with the blank tile (tile $2060 in this baserom). Sets displayModeFlags bit 0 to flag the BG3 tilemap as dirty.
+; Clear the two Yes/No cursor cells ($7F0896 = No row, $7F0916 = Yes row) with the blank tile (tile $2040). Sets displayModeFlags bit 0 to flag the BG3 tilemap as dirty.
 
 YesNoClearCursor {
     LDA #$0001            ; Clear Yes/No cursor tile positions
     TSB $displayModeFlags ; Mark BG3 tilemap dirty (displayModeFlags bit 0)
-    LDA #$2040            ; Blank tile (tile $2060 here) at the No cell ($7F0896) and the Yes cell ($7F0916)
+    LDA #$2040            ; Blank tile (tile $2040) at the No cell ($7F0896) and the Yes cell ($7F0916)
     STA $7F0896
     STA $7F0916
     RTS 
@@ -1424,7 +1424,7 @@ TabSelectionLoop {
     COP [BranchIfPressed] ( #$8000, &TabConfirm ) ; Confirm bit (A) confirms the tab
     COP [BranchIfPressed] ( #$0800, &TabSelectUp )
     COP [BranchIfPressed] ( #$0400, &TabSelectDown )
-    COP [BranchIfPressed] ( #$6040, &TabCancel ) ; Mask $6000: B or Select cancels (the vanilla ROM tests a different mask)
+    COP [BranchIfPressed] ( #$6040, &TabCancel ) ; Mask $6040: cancel ($4000 or $0040) or Select cancels
     LDA $1C               ; Tab cursor blink counter increment
     INC $1C
     BIT #$000F
@@ -1519,12 +1519,12 @@ TabDrawCursor {
 }
 
 ---------------------------------------------
-; Clear the four tab cursor cells ($7F0784 / $0804 / $0884 / $0904) with the blank tile (tile $2060 in this baserom). Sets displayModeFlags bit 0.
+; Clear the four tab cursor cells ($7F0784 / $0804 / $0884 / $0904) with the blank tile (tile $2040). Sets displayModeFlags bit 0.
 
 TabClearCursor {
     LDA #$0001            ; Clear all four tab cursor positions on BG3
     TSB $displayModeFlags
-    LDA #$2040            ; Blank tile (tile $2060 here) at each of the four tab cursor cells
+    LDA #$2040            ; Blank tile (tile $2040) at each of the four tab cursor cells
     STA $7F0784
     STA $7F0804
     STA $7F0884

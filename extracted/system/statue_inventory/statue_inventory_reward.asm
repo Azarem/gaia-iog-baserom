@@ -16,7 +16,7 @@
 ; Flag = event flag index: flag N is bit (N AND 7) of byte $0A00 + N / 8, so $F8-$FD are bits 0-5 of the single byte $0A1F. Sprite = animation index ($28) in inventory_spritemap. Match = the globalScriptIndex value for which this entry is the statue being awarded (it equals the row number).
 ; 
 ; === ACTOR FLOW ===
-; 1. Entry: joypadMaskStd |= $FFFC (every button hidden; this build's value, the vanilla $FFF0 is rewritten by transforms.json, probably to cover the remapped X bit $0004), NudgePosition(8, 8) plus (0, -8) when bit 4 of the spawn parameter is set (same record encoding and positions as inventory_statue_slot), metasprite inventory_spritemap. Initial flags $3000: hidden, and running in the display-filtered pass.
+; 1. Entry: joypadMaskStd |= $FFF0 (every button hidden; baserom/player-input/InputMasks.patch.asm widens the mask to cover the software-only bits), NudgePosition(8, 8) plus (0, -8) when bit 4 of the spawn parameter is set (same record encoding and positions as inventory_statue_slot), metasprite inventory_spritemap. Initial flags $3000: hidden, and running in the display-filtered pass.
 ; 2. Screen setup by direct register writes: BG1 tilemap at VRAM word $0800 (BG1SC $08), BG2 tilemap at $0C00 (BG2SC $0C), main screen BG1 + BG2 + OBJ (TM $13), sub screen BG1 + OBJ (TS $11), colour math with the sub screen as the source (CGWSEL $82) added onto BG2 only (CGADSUB $02). There is no BGMODE write. srcCacheBgD+1 ($0676-$0677) is cleared to invalidate graphics cache slot D.
 ; 3. Every copy: index = low nibble of the parameter. TestFlagRaw(flag): set -> StatueRewardAlreadyClaimed (statue shown, idle). Otherwise match against globalScriptIndex: different -> StatueRewardNotThisStatue (stays hidden, idle).
 ; 4. The matching copy: SetFlagRaw (statue collected for good; inventory_statue_slot shows it from now on), animation frame set (still hidden), then 8 StatueRewardOrbitalSparkle actors with start angles $21, $41, ... $E1, $0101 (the loop ends when the angle word reaches $0101; only the low byte is an angle, so they are $20 apart).
@@ -58,10 +58,10 @@
 statue_inventory_reward [
   actor-def < #00, #00, #30, {
 
-; Actor entry (flow steps 1 and 2 of the block note): joypadMaskStd |= $FFFC (every button hidden), NudgePosition (8, 8), metasprite and flags setup, then the direct screen register writes.
+; Actor entry (flow steps 1 and 2 of the block note): joypadMaskStd |= $FFF0 (every button hidden), NudgePosition (8, 8), metasprite and flags setup, then the direct screen register writes.
 
   StatueRewardEntry:
-    LDA #$FFF0            ; Hide every button (build value $FFFC; transforms.json rewrites the vanilla $FFF0); the ceremony takes no input
+    LDA #$FFF0            ; Hide every button; the ceremony takes no input
     TSB $joypadMaskStd
     COP [NudgePosition] ( #08, #08 )
     COP [SetMetasprite] ( @inventory_spritemap )

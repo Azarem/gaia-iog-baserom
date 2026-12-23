@@ -7,6 +7,10 @@
 ; beyond language.
 ---------------------------------------------
 
+?BANK 08
+
+?INCLUDE 'nvAC_hand_man'
+
 ---------------------------------------------
 
 nvAC_staring_man1 [
@@ -71,7 +75,7 @@ nvAC_staring_man2 [
   actor-def < #1A, #00, #18, {
 
   code_08925F:
-    COP [BranchOnFlagByte] ( #AF, #00, &nvAC_staring_man2_destroy )
+    COP [BranchOnFlagByte] ( #AF, #00, &nvAC_hand_man.nvAC_hand_man1_destroy )
     COP [MarkSolidHere]
     COP [SetInteractHandler] ( &code_088EC2 )
     COP [WaitOnFlagByte] ( #03, #01 )
@@ -96,8 +100,3 @@ nvAC_staring_man2 [
     RTL 
 } >
 ]
----------------------------------------------
-
-nvAC_staring_man2_destroy {
-    COP [Die]
-}

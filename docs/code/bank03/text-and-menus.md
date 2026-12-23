@@ -206,8 +206,8 @@ selection; SP+5 = starting row offset. Sets DP = 0, resets the blink counter
 | Up (`$0800`) | decrement (row-aware wrap) |
 | Down (`$0400`) | increment (row-aware wrap) |
 | L/R (`$0300`) | page ± column count |
-| A/Start (`$8080`) | confirm — sound `#11`, result + 1, carry set |
-| B (`$4000`) | cancel — `ReadMenuSelection`, result 0 |
+| Confirm (`$8080`) | confirm — sound `#11`, result + 1, carry set |
+| Cancel (`$4000`) | cancel — `ReadMenuSelection`, result 0 |
 
 ### Subroutines
 

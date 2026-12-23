@@ -24,7 +24,7 @@ code_09E4E5 {
 
 code_09E4E8 {
     LDA #$0025
-    JSL $@CreditPositionLookup
+    JSR $&CreditPositionLookup
 
   loc_09E4EE:
     COP [StageSpriteMoveX] ( #00, #12 )
@@ -76,7 +76,7 @@ code_09E523 {
 
 code_09E52A {
     LDA #$0022
-    JSL $@CreditPositionLookup
+    JSR $&CreditPositionLookup
 
   loc_09E530:
     COP [StageSpriteMoveX] ( #23, #02 )

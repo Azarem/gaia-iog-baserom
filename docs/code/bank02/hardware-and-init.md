@@ -320,7 +320,7 @@ Saves **`P`** and **16-bit `A`** (`PHP`, `REP #$20`, `PHA`, `SEP #$20`), then br
 
 **Joypad inject:** If **`joypadInject` (`$09AC`) ≠ 0**, copy to **`joypadCurrent` (`$0656`)**, clear **`$09AC`**, restore **`A`/`P`**, **`RTL`** — no remapping, no **`joypadHeld`** / repeat / **`joypadMaskStd`**; **`joypadRaw` unchanged**.
 
-**Remapping:** Start from **`joypadRaw` AND `#$0F00`** into **`joypadRemapped` (`$065E`)**. For each **`remap*`** word **`$0DA6`–`$0DB4`**, if remap value non-zero and corresponding physical bit set in **`joypadRaw`**, **`TSB joypadRemapped`**. Physical bits (asm comment): Start `$1000`, Select `$2000`, B `$8000`, Y `$4000`, A `$0080`, X `$0040`, L `$0020`, R `$0010`. Defaults for face buttons may differ in this ROM after **`db-us/transforms.json`** (see **`SystemInitConstants`**).
+**Remapping:** Start from **`joypadRaw` AND `#$0F00`** into **`joypadRemapped` (`$065E`)**. For each **`remap*`** word **`$0DA6`–`$0DB4`**, if remap value non-zero and corresponding physical bit set in **`joypadRaw`**, **`TSB joypadRemapped`**. Physical bits (asm comment): Start `$1000`, Select `$2000`, B `$8000`, Y `$4000`, A `$0080`, X `$0040`, L `$0020`, R `$0010`. By default each button gives its own bit (see **`SystemInitConstants`**); [`InputMasks.patch.asm`](../../../baserom/player-input/InputMasks.patch.asm) changes the four face-button defaults.
 
 **Consumption + output:** **`joypadRemapped` → `joypadCurrent` and → `joypadRaw`** (logical mask overwrites raw until next NMI stores JOY1L). **`joypadHeld` (`$0658`) AND= remapped** (keeps consumed bits still pressed). Auto-repeat: if result non-zero, **`AND joypadMaskInv` (`$065C`)**; if still non-zero, **`INC joypadRepeatCounter` (`$0662`)**; at **`CMP #$000C`**, **`TRB joypadHeld`** with **`joypadMaskInv`**. If no eligible held consumption, **`STZ joypadRepeatCounter`**. Finally **`TRB joypadCurrent`** with **`joypadHeld`**, then with **`joypadMaskStd` (`$065A`)**.
 
@@ -564,7 +564,7 @@ Then loop **`SystemInitConstants`**: load destination word; **`BMI`** ends table
 
 *Evidence: [ASM] + [INFERRED] (meanings of some values from file header comment)*
 
-34 entries **`wram-init < dest, value >`** (`;00`–`;21`), then terminator (**negative destination word**). Table includes map/tilemap bases, collision pointers, **`$003A`/`$003C` → `scene_meta`**, RAM stub bytes **`$0402`/`$0406`**, **`$005E`/`$0060`/`$0062`**, gfx cache indices, **`remap*`** words (face-button defaults may match **`transforms.json`** rewrites), **`$0B14`**, **`inventoryEquippedIndex = $FFFF`**, **`$0B04 = 0`**.
+34 entries **`wram-init < dest, value >`** (`;00`–`;21`), then terminator (**negative destination word**). Table includes map/tilemap bases, collision pointers, **`$003A`/`$003C` → `scene_meta`**, RAM stub bytes **`$0402`/`$0406`**, **`$005E`/`$0060`/`$0062`**, gfx cache indices, **`remap*`** words (each button gives its own bit), **`$0B14`**, **`inventoryEquippedIndex = $FFFF`**, **`$0B04 = 0`**.
 
 **Source:** see [`system_init.asm`](../../../extracted/system/engine/system_init.asm) **`SystemInitConstants`** block (lines 204–239).
 

@@ -4,6 +4,8 @@
 ; about?" Playful dialog as the party arrives at the village.
 ---------------------------------------------
 
+?BANK 06
+
 ---------------------------------------------
 
 av69_kara [

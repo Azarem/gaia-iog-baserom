@@ -13,7 +13,7 @@
 ; 
 ; === FLAG BITS USED ===
 ; 
-; Player actor flags $10: $0008 = normal collision-aware movement (cleared while a script moves the player, set again at the end), $0200 = ignore enemy contact (CombatCollision_InnerLoop mask $76E0; the Psycho Slider, the lunge, the Aura Barrier and the death handler set it too), $2000 = hidden: SortActorsByDepth skips the actor and PlayerIdleEntry yields without acting (StartForcedWalk, DarkSpaceMonitorStartWarp and the fall, jump and aura-sink routines of this file set it on the player), $0040 = death flag. playerFlags $0800 = script / ability lock. layerPriorityFlag ($06EE) bit $0200 = camera frozen. joypadMaskStd |= $CFFC hides every button except Select / Start.
+; Player actor flags $10: $0008 = normal collision-aware movement (cleared while a script moves the player, set again at the end), $0200 = ignore enemy contact (CombatCollision_InnerLoop mask $76E0; the Psycho Slider, the lunge, the Aura Barrier and the death handler set it too), $2000 = hidden: SortActorsByDepth skips the actor and PlayerIdleEntry yields without acting (StartForcedWalk, DarkSpaceMonitorStartWarp and the fall, jump and aura-sink routines of this file set it on the player), $0040 = death flag. playerFlags $0800 = script / ability lock. layerPriorityFlag ($06EE) bit $0200 = camera frozen. joypadMaskStd |= $CFF0 hides every button except Select / Start.
 ---------------------------------------------
 
 ?INCLUDE 'player_character'
@@ -121,7 +121,7 @@ PlayerPoseHoldExit {
 ; Fall into the scene (awBD_fall_trigger): hide the buttons, lock the player, leave collision-aware movement, freeze the camera; 4 ticks (WaitByte #03) out of the depth sort, Y -= 128, then 8 passes of fall anim $19 with Y chain 7 (+4 px per frame), landing SFX $2C and frame $1C. Then restore $10 / camera / buttons and return to PlayerIdleEntry (which clears the $0800 lock). Measured with the entry word poked to this routine the way awBD_fall_trigger enters it: the player drops +4 px per frame with a hold every fifth frame and rests exactly on the starting Y at frame 43 (432 and 288 in the two cases), with no overshoot.
 
 PlayerFallFromHeight {
-    LDA #$CFF0            ; Mask $CFFC in joypadMaskStd: every button except Select / Start is hidden
+    LDA #$CFF0            ; Mask $CFF0 in joypadMaskStd: every button except Select / Start is hidden
     TSB $joypadMaskStd
     LDA #$0800
     TSB $playerFlags      ; playerFlags $0800: script / ability lock (released by PlayerIdleEntry)

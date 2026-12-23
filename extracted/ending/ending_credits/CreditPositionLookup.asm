@@ -20,7 +20,7 @@ CreditPositionLookup {
     LDA $@word_09E901, X
     STA $16
     PLX 
-    RTL 
+    RTS 
 }
 
 word_09E901 [

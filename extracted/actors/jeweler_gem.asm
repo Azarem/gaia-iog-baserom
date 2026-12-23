@@ -2,7 +2,7 @@
 ; 
 ; === SPAWN (JewelerGemEntry) ===
 ; 
-; Event flag $E8 is the Solid Arm flag: sEA_solid_arm sets it before its intro dialog (after the scene's lock and the WaitWord #$0120 wait, with no fight needed), so from the first entry into scene $EA on, Gem no longer appears (JewelerDie) in the six scenes that spawn him ($01, $32, $6B, $7B, $9B, $C3). Otherwise the spawn parameter in $0E picks an 8-frame animation group (all six records pass #01, which gives group 0): the animation index $28 is set to group x 8 + 2 (it is an animation index, not a sprite frame). $0E is then replaced by $3000, the OAM attribute word. Gem marks his tile solid, registers JewelerInteract as his chatPtr and idles on a bare RTL; the shared talk handler in global_ambient_dispatcher runs JewelerInteract when the player presses the interact button (A in this build) facing him.
+; Event flag $E8 is the Solid Arm flag: sEA_solid_arm sets it before its intro dialog (after the scene's lock and its waits, with no fight needed), so from the first entry into scene $EA on, Gem no longer appears (JewelerDie) in the six scenes that spawn him ($01, $32, $6B, $7B, $9B, $C3). Otherwise the spawn parameter in $0E picks an 8-frame animation group (all six records pass #01, which gives group 0): the animation index $28 is set to group x 8 + 2 (it is an animation index, not a sprite frame). $0E is then replaced by $3000, the OAM attribute word. Gem marks his tile solid, registers JewelerInteract as his chatPtr and idles on a bare RTL; the shared talk handler in global_ambient_dispatcher runs JewelerInteract when the player presses the interact button (A in the Type 1 map) facing him.
 ; 
 ; === REWARD TIERS (JewelerInteract, JewelerCheck*) ===
 ; 
@@ -52,7 +52,7 @@ jeweler_gem [
     LDA #$3000            ; $0E = $3000: the OAM attribute word (replaces the spawn parameter)
     STA $0E
     COP [MarkSolidHere]   ; Make Gem's tile solid so the player cannot walk through him
-    COP [SetInteractHandler] ( &JewelerInteract ) ; chatPtr = JewelerInteract: run by the talk handler in global_ambient_dispatcher when the player presses the interact button (A in this build) facing Gem
+    COP [SetInteractHandler] ( &JewelerInteract ) ; chatPtr = JewelerInteract: run by the talk handler in global_ambient_dispatcher when the player presses the interact button (A in the Type 1 map) facing Gem
     COP [SetEntryHere]    ; Idle: every later frame re-enters here and returns; Gem only reacts through the chatPtr
     RTL 
 } >

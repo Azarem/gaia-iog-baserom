@@ -1,6 +1,6 @@
 ; South Cape fisherman NPC on the south shore, with the strange pot.
 ; 
-; At spawn one RNG byte picks the layout: below $C8 he stands at tile (06,2F) and says 'Gosh. I can't pull it up...'; $C8-$EF puts him at tile (0B,33), mirrored, with 'Even if I move to another place I can't pull it up...'; $F0 and above puts him at tile (29,30) beside the pot actor e_sc01_pot ('He lifted the strange teapot.'), unless flag $D7 is set, in which case the second layout is used.
+; At spawn one RNG byte picks the layout: below $C8 he stands at tile (06,2F) and says 'Gosh. I can't pull it up...'; $C8-$F7 puts him at tile (0B,33), mirrored, with 'Even if I move to another place I can't pull it up...'; $F8 and above puts him at tile (29,30) beside the pot actor e_sc01_pot ('He lifted the strange teapot.'), unless flag $D7 is set, in which case the second layout is used.
 ; 
 ; The pot's interact handler gives item $01 (Red Jewel) once, prints 'You've found a Red Jewel!' and sets flag $D7. A full inventory jumps to hidden_red_jewel.HiddenRedJewelInventoryFull before the flag is set.
 ; 
@@ -20,7 +20,7 @@ sc01_fisherman [
     LDA #$0200
     TSB $12
     COP [RngByte]
-    CMP #$00F0
+    CMP #$00F8
     BCS loc_0483AA
     CMP #$00C8
     BCS code_048393

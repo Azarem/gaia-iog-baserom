@@ -385,7 +385,7 @@
             "rom": "O"
           },
           "queue": ["FL29-01"],
-          "notes": "The eight player_character branches (idle S/N/W/E, ladder idle S/N, shimmy detach R/L) are the only readers that can run in scene $E1 (fl_scope scene 225); FL30 owns the player side. The elevator locks the joypad ($CFFC) before the wait, so the player stands in its idle pose during the ride; whether the pose switch is visible is the runtime item. Original kind (mapped to the controlled list): pose-switch. Engine layer (D-A3): the player idle code of sys_player_alt_idle_active (index $0000) reads this bit here as well; the scene meaning above is why the bit is set in this scene."
+          "notes": "The eight player_character branches (idle S/N/W/E, ladder idle S/N, shimmy detach R/L) are the only readers that can run in scene $E1 (fl_scope scene 225); FL30 owns the player side. The elevator locks the joypad ($CFF0) before the wait, so the player stands in its idle pose during the ride; whether the pose switch is visible is the runtime item. Original kind (mapped to the controlled list): pose-switch. Engine layer (D-A3): the player idle code of sys_player_alt_idle_active (index $0000) reads this bit here as well; the scene meaning above is why the bit is set in this scene."
         },
         {
           "name": "sys_inventory_exit_req",
@@ -475,7 +475,7 @@
           "kinds": ["handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "While $25 is clear, sc06_lily leaves WaitOnFlagByte(#01, #01), locks the joypad ($CFFC) and walks in, and sc06_kara_return moves on to its WaitOnFlagByte(#02, #01).",
+            "set": "While $25 is clear, sc06_lily leaves WaitOnFlagByte(#01, #01), locks the joypad ($CFF0) and walks in, and sc06_kara_return moves on to its WaitOnFlagByte(#02, #01).",
             "clear": "Both actors keep waiting; the door-block actor e_sc06_actor_04AF48 keeps the front door shut."
           },
           "requires": [33, 37],
@@ -518,7 +518,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-RUNTIME",
           "effects": {
-            "set": "Before the throne scene: ec0A_kara leaves WaitOnFlagByte(#01, #01), sets $1A and prints 'Who is it?'; ec0A_kara_guard has locked the joypad ($CFFC) in the same talk handler; ec0A_barrel_roast leaves its wait and becomes interactable. After the throne scene ($21 set): Will talked to Kara (code_04CC66 sets it); Kara leaves her wait at {314400}, clears her solid mark, becomes the escort and spawns EscortFollowPathTracker; the barrel becomes interactable; the cellar helper (code_04CF5C) stops printing the 'now's the time' hint and tests for the roast.",
+            "set": "Before the throne scene: ec0A_kara leaves WaitOnFlagByte(#01, #01), sets $1A and prints 'Who is it?'; ec0A_kara_guard has locked the joypad ($CFF0) in the same talk handler; ec0A_barrel_roast leaves its wait and becomes interactable. After the throne scene ($21 set): Will talked to Kara (code_04CC66 sets it); Kara leaves her wait at {314400}, clears her solid mark, becomes the escort and spawns EscortFollowPathTracker; the barrel becomes interactable; the cellar helper (code_04CF5C) stops printing the 'now's the time' hint and tests for the roast.",
             "clear": "Kara, the Kara-door guard and the barrel keep waiting; the cellar helper prints the 'If you want to take her away, now's the time...' line when Will presses the button on the steps."
           },
           "evidence": [
@@ -627,7 +627,7 @@
             "extracted/itory/lilys_house/it17_lily.asm:75 {321058}",
             "extracted/itory/lilys_house/it17_kara.asm:16 {319938}"
           ],
-          "notes": "Producer: the talk handler of it17_lily (also locks the joypad with $CFFC). Consumer: it17_kara main script. Pairs with scratch $02 and $03 of the same scene."
+          "notes": "Producer: the talk handler of it17_lily (also locks the joypad with $CFF0). Consumer: it17_kara main script. Pairs with scratch $02 and $03 of the same scene."
         },
         {
           "name": "ir_entrance_kara_arrived",
@@ -725,7 +725,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "gs2D_lily leaves WaitOnFlagByte(#01, #01), is placed at tile (1D,0D) and walks; gs2D_lance leaves its wait and moves to tile (0F,0D); the mummy handler skips the joypad lock on later talks.",
-            "clear": "Lilly and Lance stay at their spawn tiles; the first talk with the mummy locks the joypad ($CFFC) and sets the flag."
+            "clear": "Lilly and Lance stay at their spawn tiles; the first talk with the mummy locks the joypad ($CFF0) and sets the flag."
           },
           "evidence": [
             "extracted/gold_ship/ship_wreck_interior/gs2D_mummy.asm:31 {363320}",
@@ -868,7 +868,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "na4B_lily, na4B_kara, na4B_lance and na4B_erik leave their first wait; Neil installs his 'Don't be in such a hurry. Wait for everyone else.' interact handler.",
-            "clear": "The NPCs wait at their spawn positions; the joypad is locked ($CFFC) by Neil until he sets the byte."
+            "clear": "The NPCs wait at their spawn positions; the joypad is locked ($CFF0) by Neil until he sets the byte."
           },
           "evidence": [
             "extracted/nazca/nazca/na4B_neil.asm:22 {387155}",
@@ -877,7 +877,7 @@
             "extracted/nazca/nazca/na4B_lance.asm:17 {388774}",
             "extracted/nazca/nazca/na4B_erik.asm:16 {389630}"
           ],
-          "notes": "Producer na4B_neil locks $CFFC at spawn (na4B_neil.asm line 19, ROM offset 387145), prints the speech, sets the byte and unlocks ($CFFC) at line 24 (ROM offset 387161)."
+          "notes": "Producer na4B_neil locks $CFF0 at spawn (na4B_neil.asm line 19, ROM offset 387145), prints the speech, sets the byte and unlocks ($CFF0) at line 24 (ROM offset 387161)."
         },
         {
           "name": "sg_descent_neil_line_done",
@@ -989,7 +989,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "Phase 0 ($0AA6 = 0): st68_erik, st68_lance and st68_kara leave their first wait and walk to their camp positions; st68_lily waits #3F ticks and changes frame; all four install their interact handlers. Phase 2 ($0AA6 = 2): st68_kara leaves its first wait and starts the Morse-code finale (sound #1E taps, music #06, dialog, ClearAllWramFlags, QueueMapChange #69).",
-            "clear": "The NPCs wait; the joypad stays locked ($CFFC) in the narrating phase."
+            "clear": "The NPCs wait; the joypad stays locked ($CFF0) in the narrating phase."
           },
           "evidence": [
             "extracted/angel_village/undersea_tunnel/st68_neil.asm:34 {436985}",
@@ -1011,7 +1011,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "av69_lily, av69_neil and av69_erik leave their third wait and run their movement; av69_lily then speaks 'Will, let's go' and sets scratch $02.",
-            "clear": "The three NPCs wait; the joypad is locked ($CFFC) by av69_lance until $75 is set."
+            "clear": "The three NPCs wait; the joypad is locked ($CFF0) by av69_lance until $75 is set."
           },
           "evidence": [
             "extracted/angel_village/angel_entrance/av69_lance.asm:29 {441015}",
@@ -1089,7 +1089,7 @@
           "kinds": ["handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "code_079637 leaves its wait, locks the player ($EFFC), clears its solidity (two tiles), installs a new interact handler (code_0796A4), walks and then unlocks.",
+            "set": "code_079637 leaves its wait, locks the player ($EFF0), clears its solidity (two tiles), installs a new interact handler (code_0796A4), walks and then unlocks.",
             "clear": "code_079637 stays solid at (4C8,C0) with the handler code_079677."
           },
           "evidence": [
@@ -1607,7 +1607,7 @@
           "kinds": ["handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "ec0A_kara_guard leaves WaitOnFlagByte(#02, #01), shows frame #1C, waits #1D, prints the 'shabby boy ... let him in' dialog, clears his solid marks and releases the joypad lock ($CFFC TRB).",
+            "set": "ec0A_kara_guard leaves WaitOnFlagByte(#02, #01), shows frame #1C, waits #1D, prints the 'shabby boy ... let him in' dialog, clears his solid marks and releases the joypad lock ($CFF0 TRB).",
             "clear": "The guard stays solid and his interact handler is removed (SetInteractHandler #$0000)."
           },
           "evidence": [
@@ -1885,7 +1885,7 @@
             "extracted/nazca/nazca/na4B_lance.asm:31 {388817}",
             "extracted/nazca/nazca/na4B_erik.asm:26 {389660}"
           ],
-          "notes": "The spirit actor waits for $06 and $07 (Kara's and Lilly's remarks), then polls BranchIfPlayerNear #02; when the player comes near it locks $FFFC, prints 'Ku ku ku...', unlocks, sets the byte and flies away."
+          "notes": "The spirit actor waits for $06 and $07 (Kara's and Lilly's remarks), then polls BranchIfPlayerNear #02; when the player comes near it locks $FFF0, prints 'Ku ku ku...', unlocks, sets the byte and flies away."
         },
         {
           "name": "sg_descent_neil_handoff_req",
@@ -2020,7 +2020,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "The main actor of wa78_glass_game leaves its wait at {495734}, locks the player ($CFFC), starts music #06 and the opponent drinks the first glass.",
+            "set": "The main actor of wa78_glass_game leaves its wait at {495734}, locks the player ($CFF0), starts music #06 and the opponent drinks the first glass.",
             "clear": "The opponent stands at tile (48,0B) with the handler code_07923C."
           },
           "evidence": [
@@ -2054,7 +2054,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "wa7A_lance leaves its wait, locks the player ($EFFC), starts music #1B, prints 'Will, do you recognize this person?' and installs the handler code_07AB6F.",
+            "set": "wa7A_lance leaves its wait, locks the player ($EFF0), starts music #1B, prints 'Will, do you recognize this person?' and installs the handler code_07AB6F.",
             "clear": "Lance stands solid with the handler code_07AB6B."
           },
           "evidence": [
@@ -2362,7 +2362,7 @@
             "trial": "FR10 set: set 1 time(s) in scene $06, first at frame 12728 with the player at (128,144), by the COP at ROM offset 300025 (south_cape/wills_house/sc06_bill.asm:172)",
             "rom": "O"
           },
-          "notes": "Producer: Bill's interact handler code_0493F5, which also locks the joypad ($CFFC) after printing dialogstring_0494B1. The whole evening chain ($04 onward) therefore starts with Will talking to Bill."
+          "notes": "Producer: Bill's interact handler code_0493F5, which also locks the joypad ($CFF0) after printing dialogstring_0494B1. The whole evening chain ($04 onward) therefore starts with Will talking to Bill."
         },
         {
           "name": "sc_house_kara_second_line_req",
@@ -2447,7 +2447,7 @@
           "kinds": ["handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "it15_lily leaves WaitOnFlagByte(#03, #01), unlocks the joypad ($EFFC), sets persistent $2B and walks off.",
+            "set": "it15_lily leaves WaitOnFlagByte(#03, #01), unlocks the joypad ($EFF0), sets persistent $2B and walks off.",
             "clear": "it15_lily waits with the joypad locked."
           },
           "evidence": [
@@ -2640,7 +2640,7 @@
             "extracted/angel_village/undersea_tunnel/st68_neil.asm:50 {437027}",
             "extracted/angel_village/undersea_tunnel/st68_kara.asm:40 {438106}"
           ],
-          "notes": "Neil locks the joypad ($CFFC) at st68_neil.asm line 49 (ROM offset 437024) immediately before setting the byte; the lock is released by the actor that ends the day (st68_erik) through the map change, because scene load clears joypadMaskStd."
+          "notes": "Neil locks the joypad ($CFF0) at st68_neil.asm line 49 (ROM offset 437024) immediately before setting the byte; the lock is released by the actor that ends the day (st68_erik) through the map change, because scene load clears joypadMaskStd."
         },
         {
           "name": "av_entrance_kara_talk_done",
@@ -2939,7 +2939,7 @@
           "name": "sc_house_lily_talk_depart_req",
           "area": "south_cape",
           "scope": { "scenes": [6], "actors": ["sc06_kara_return", "sc06_lily"] },
-          "summary": "Phase 1: Will has talked to Lily once after her arrival; her interact handler changes. Phase 2: Will answered Yes to Lily's 'Are you ready to go?' and the joypad is locked ($EFFC); the departure scene starts.",
+          "summary": "Phase 1: Will has talked to Lily once after her arrival; her interact handler changes. Phase 2: Will answered Yes to Lily's 'Are you ready to go?' and the joypad is locked ($EFF0); the departure scene starts.",
           "kinds": ["once-latch", "handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
@@ -3035,7 +3035,7 @@
           "kinds": ["handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "fr32_kara leaves WaitOnFlagByte(#04, #01), locks the joypad ($CFFC), walks to the door and sets scratch $05 and $57.",
+            "set": "fr32_kara leaves WaitOnFlagByte(#04, #01), locks the joypad ($CFF0), walks to the door and sets scratch $05 and $57.",
             "clear": "fr32_kara stands at tile (27,25) with its talk handler."
           },
           "evidence": [
@@ -3090,7 +3090,7 @@
             "extracted/mu/mu_vampire_lair/mu67_neil_lily.asm:33 {436064}",
             "extracted/mu/mu_vampire_lair/mu67_erik.asm:48 {434949}"
           ],
-          "notes": "Producer: mu67_neil right after it locks the joypad ($FFFC) and waits #1D ticks; consumer: mu67_erik."
+          "notes": "Producer: mu67_neil right after it locks the joypad ($FFF0) and waits #1D ticks; consumer: mu67_erik."
         },
         {
           "name": "av_undersea_kara_mushroom_remark_done",
@@ -3119,7 +3119,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "av69_lance leaves its wait at :34, sets persistent $75 and unlocks ($CFFC); av69_erik leaves its wait at :28.",
+            "set": "av69_lance leaves its wait at :34, sets persistent $75 and unlocks ($CFF0); av69_erik leaves its wait at :28.",
             "clear": "Lance and Erik wait."
           },
           "evidence": [
@@ -3367,7 +3367,7 @@
             "extracted/babel_tower/comet_lair/sE8_dark_gaia.asm:646 {848922}",
             "extracted/babel_tower/comet_lair/sE8_dark_gaia.asm:682 {849024}"
           ],
-          "notes": "After setting it the callback locks the joypad ($FFFC), spawns the death sequence children, waits 299 ticks, queues scene $E5 and writes characterForm := 0 (direct access {848330}) at its end. Original kinds (mapped to the controlled list): boss-phase, kill-switch."
+          "notes": "After setting it the callback locks the joypad ($FFF0), spawns the death sequence children, waits 299 ticks, queues scene $E5 and writes characterForm := 0 (direct access {848330}) at its end. Original kinds (mapped to the controlled list): boss-phase, kill-switch."
         }
       ]
     },
@@ -3434,7 +3434,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "ec0A_edward (waiting on it after his own talk handler set it) locks the joypad ($CFFC), sets $0A and prints 'Soldier: Yes, sir!'.",
+            "set": "ec0A_edward (waiting on it after his own talk handler set it) locks the joypad ($CFF0), sets $0A and prints 'Soldier: Yes, sir!'.",
             "clear": "Edward stands at his throne with the audience talk handler."
           },
           "evidence": [
@@ -3505,7 +3505,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "na49_lance, na49_kara, na49_lily and na49_erik leave their wait and set their interact handlers and final positions.",
-            "clear": "The four NPCs keep waiting; the joypad is locked ($CFFC)."
+            "clear": "The four NPCs keep waiting; the joypad is locked ($CFF0)."
           },
           "evidence": [
             "extracted/nazca/neils_cottage/na49_neil.asm:70 {383286}",
@@ -3743,7 +3743,7 @@
             "trial": "FR10 set: set 1 time(s) in scene $06, first at frame 13280 with the player at (128,144), by the COP at ROM offset 299760 (south_cape/wills_house/sc06_bill.asm:58)",
             "rom": "O"
           },
-          "notes": "Producer: sc06_bill after dialogstring_04956D (it also clears its interact handler and the $CFFC joypad lock)."
+          "notes": "Producer: sc06_bill after dialogstring_04956D (it also clears its interact handler and the $CFF0 joypad lock)."
         },
         {
           "name": "ir_ceiling_trap_zone_6_fired",
@@ -3895,7 +3895,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-RUNTIME",
           "effects": {
-            "set": "sc02_lance leaves WaitOnFlagByte(#07, #01), locks the joypad ($CFFC), spawns four card actors (sc02_card.code_04AFBF), prints dialogstring_04B2F0 and unlocks.",
+            "set": "sc02_lance leaves WaitOnFlagByte(#07, #01), locks the joypad ($CFF0), spawns four card actors (sc02_card.code_04AFBF), prints dialogstring_04B2F0 and unlocks.",
             "clear": "Lance keeps the handler code_04B1BB, which prints dialogstring_04B27E and sets the flag."
           },
           "evidence": [
@@ -4099,7 +4099,7 @@
             "extracted/nazca/nazca/na4B_lance.asm:37 {388834}",
             "extracted/nazca/nazca/na4B_erik.asm:33 {389681}"
           ],
-          "notes": "Lilly locks $CFFC at na4B_lily.asm line 40 (ROM offset 389165) before the speech; Neil unlocks it at na4B_neil.asm line 35 (ROM offset 387197) after $0A."
+          "notes": "Lilly locks $CFF0 at na4B_lily.asm line 40 (ROM offset 389165) before the speech; Neil unlocks it at na4B_neil.asm line 35 (ROM offset 387197) after $0A."
         },
         {
           "name": "wa_glass_game_over_cue",
@@ -4252,7 +4252,7 @@
             "trial": "FR10 set: set 1 time(s) in scene $06, first at frame 15152 with the player at (192,400), by the COP at ROM offset 301519 (south_cape/wills_house/sc06_lola.asm:172)",
             "rom": "O"
           },
-          "notes": "Producer: Lola's interact handler code_0499C5 (locks the joypad with TSB $CFFC at 301516, then sets the flag)."
+          "notes": "Producer: Lola's interact handler code_0499C5 (locks the joypad with TSB $CFF0 at 301516, then sets the flag)."
         },
         {
           "name": "ec_throne_guards_go_req",
@@ -4280,7 +4280,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "na4B_neil leaves its wait at :31, restores the frame, unlocks $CFFC and runs code_05E8CB (the quiz).",
+            "set": "na4B_neil leaves its wait at :31, restores the frame, unlocks $CFF0 and runs code_05E8CB (the quiz).",
             "clear": "Neil waits."
           },
           "evidence": [
@@ -4335,7 +4335,7 @@
             "trial": "FR10 set: set 1 time(s) in scene $02, first at frame 9599 with the player at (96,176), by the COP at ROM offset 307526 (south_cape/coastal_cave/sc02_lance.asm:85)",
             "rom": "O"
           },
-          "notes": "Producer: sc02_lance; the same pass clears $04 (exit lock) and TRBs the $CFFC joypad mask."
+          "notes": "Producer: sc02_lance; the same pass clears $04 (exit lock) and TRBs the $CFF0 joypad mask."
         },
         {
           "name": "sc_house_bill_prison_talk_ack",
@@ -4534,7 +4534,7 @@
           "kinds": ["handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "sp5D_fountain locks the joypad ($EFFC), runs the purification cutscene and sets $70 at its end.",
+            "set": "sp5D_fountain locks the joypad ($EFF0), runs the purification cutscene and sets $70 at its end.",
             "clear": "sp5D_fountain waits after Lilly's 'strange fountain' dialog."
           },
           "evidence": [
@@ -4657,7 +4657,7 @@
           "kinds": ["handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "fr32_showman leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFFC), plays its animation with a child actor (code_05BDEB), walks off, unlocks the joypad and dies.",
+            "set": "fr32_showman leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFF0), plays its animation with a child actor (code_05BDEB), walks off, unlocks the joypad and dies.",
             "clear": "fr32_showman stays a solid talk NPC."
           },
           "evidence": [
@@ -4674,7 +4674,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "fr39_lance leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFFC), spawns the sparkle child (code_05CD16, which runs while the flag is set), prints the 'What is this place?' dialog and clears the flag.",
+            "set": "fr39_lance leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFF0), spawns the sparkle child (code_05CD16, which runs while the flag is set), prints the 'What is this place?' dialog and clears the flag.",
             "clear": "Lance stays a solid NPC with his talk handler; the sparkle child dies."
           },
           "evidence": [
@@ -4693,7 +4693,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "na4B_buried_tile leaves its wait at :28, locks $EFFC, runs the COLDATA tint loop (8 steps of 31 ticks), prints Erik's alarm and sets $0C.",
+            "set": "na4B_buried_tile leaves its wait at :28, locks $EFF0, runs the COLDATA tint loop (8 steps of 31 ticks), prints Erik's alarm and sets $0C.",
             "clear": "The tile stays idle."
           },
           "evidence": [
@@ -4747,7 +4747,7 @@
           "kinds": ["handshake", "cutscene-stage"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "mu66_rama_spirits locks the joypad ($EFFC), flashes the palette, applies BG change #39, sets $0139, flashes again and queues a map change to scene $FD (global script index 2, source scene $66).",
+            "set": "mu66_rama_spirits locks the joypad ($EFF0), flashes the palette, applies BG change #39, sets $0139, flashes again and queues a map change to scene $FD (global script index 2, source scene $66).",
             "clear": "Rama stays in his conversation loop."
           },
           "evidence": [
@@ -4930,7 +4930,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "Lance, Erik and Seth die at spawn (sc08_lance.asm:14 {298280}, sc08_erik.asm:15 {298392}, sc08_seth.asm:13 {298353}) and the priest skips the lesson (sc08_priest.asm:21 {297626}).",
-            "clear": "The priest locks the joypad ($CFFC) and runs the lesson; Lance is a solid NPC; Erik and Seth wait on the flag (sc08_erik.asm:16 {298398}, sc08_seth.asm:14 {298359}) and leave when the priest sets it."
+            "clear": "The priest locks the joypad ($CFF0) and runs the lesson; Lance is a solid NPC; Erik and Seth wait on the flag (sc08_erik.asm:16 {298398}, sc08_seth.asm:14 {298359}) and leave when the priest sets it."
           },
           "evidence": [
             "extracted/south_cape/church/sc08_priest.asm:21 {297626}",
@@ -4992,7 +4992,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "sc01_jar_door dies at spawn (code_048A46).",
-            "clear": "sc01_jar_door draws its door metatiles and waits for the player at X $0078, Y $025E; there it sets the flag, locks the joypad ($CFFC) for $1D ticks, plays sound #1E and the jar sprite move (StageSpriteMoveY #3F), unlocks and prints dialogstring_048A48 ('a jar came flying out!')."
+            "clear": "sc01_jar_door draws its door metatiles and waits for the player at X $0078, Y $025E; there it sets the flag, locks the joypad ($CFF0) for $1D ticks, plays sound #1E and the jar sprite move (StageSpriteMoveY #3F), unlocks and prints dialogstring_048A48 ('a jar came flying out!')."
           },
           "evidence": [
             "extracted/south_cape/south_cape/sc01_jar_door.asm:18 {297473}",
@@ -5122,7 +5122,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "sc02_entry skips the narration, the joypad lock and the wait and goes straight to its exit-tile watcher (code_04BE57).",
-            "clear": "sc02_entry sets the flag, locks the joypad ($CFFC), waits $1D ticks, prints dialogstring_04BE87, unlocks and then falls into the same exit-tile watcher."
+            "clear": "sc02_entry sets the flag, locks the joypad ($CFF0), waits $1D ticks, prints dialogstring_04BE87, unlocks and then falls into the same exit-tile watcher."
           },
           "evidence": [
             "extracted/south_cape/coastal_cave/sc02_entry.asm:18 {310843}",
@@ -5196,7 +5196,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "sc01_house_intro ignores the tile at X $0298, Y $02C0.",
-            "clear": "With $16 set, the actor sets the flag, locks the joypad ($CFFC), waits $1D ticks, prints dialogstring_04BE05 and unlocks."
+            "clear": "With $16 set, the actor sets the flag, locks the joypad ($CFF0), waits $1D ticks, prints dialogstring_04BE05 and unlocks."
           },
           "requires": ["sc_cave_kara_news_done"],
           "evidence": [
@@ -5366,7 +5366,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "sc06_monologue dies at spawn.",
-            "clear": "With $1C set, sc06_monologue locks the joypad ($CFFC) at spawn, waits $3B ticks, sets the flag, prints dialogstring_04A582 and unlocks."
+            "clear": "With $1C set, sc06_monologue locks the joypad ($CFF0) at spawn, waits $3B ticks, sets the flag, prints dialogstring_04A582 and unlocks."
           },
           "requires": ["sc_dinner_night_passed"],
           "evidence": [
@@ -5675,7 +5675,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "sE9_mansion_intro skips the narration and goes straight to its per-frame exit-zone loop (code_08FC92).",
-            "clear": "sE9_mansion_intro writes CGADSUB = $21, sets the flag, locks the joypad ($EFFC), waits #1D, prints the narration, releases the lock and falls into the same loop."
+            "clear": "sE9_mansion_intro writes CGADSUB = $21, sets the flag, locks the joypad ($EFF0), waits #1D, prints the narration, releases the lock and falls into the same loop."
           },
           "evidence": [
             "extracted/mansion/mansion/sE9_mansion_intro.asm:25 {588924}",
@@ -5928,7 +5928,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "ir1D_wind_melody dies at spawn.",
-            "clear": "The actor waits for the player at exactly pixel (0050,0170), locks the joypad ($EFFC), plays music #1B and sound #16, prints the statue-singing text, waits for APUIO1 = $FF, grants item #08 and then sets the flag; if the inventory is full it prints the 'full' text and dies without setting it, so the scene repeats it on the next visit."
+            "clear": "The actor waits for the player at exactly pixel (0050,0170), locks the joypad ($EFF0), plays music #1B and sound #16, prints the statue-singing text, waits for APUIO1 = $FF, grants item #08 and then sets the flag; if the inventory is full it prints the 'full' text and dies without setting it, so the scene repeats it on the next visit."
           },
           "evidence": [
             "extracted/incan_ruins/larai_cliff/ir1D_wind_melody.asm:20 {640380}",
@@ -5975,7 +5975,7 @@
             "trial": "FR10 scene $06 set: set 1 time(s) in scene $06, first at frame 16690 with the player at (192,400), by the COP at ROM offset 301451 (south_cape/wills_house/sc06_lola.asm:129)",
             "rom": "O"
           },
-          "notes": "Writer: sc06_lola code_049985, reached when BranchIfHasItem(#09) finds the item in the inventory; it locks the joypad ($FFFC), sets the flag, plays music #19 and prints dialogstring_049D29, then unlocks after music #1C. Item $09 = Lola's Melody (system_strings.asm:20). The shipped sc01_guard header calls the flag the Edward Castle summons; the code ties it to the melody, which Lola gives in the same dialog as the letter (dialogstring_049BE5). Name from dialogstring_049D29."
+          "notes": "Writer: sc06_lola code_049985, reached when BranchIfHasItem(#09) finds the item in the inventory; it locks the joypad ($FFF0), sets the flag, plays music #19 and prints dialogstring_049D29, then unlocks after music #1C. Item $09 = Lola's Melody (system_strings.asm:20). The shipped sc01_guard header calls the flag the Edward Castle summons; the code ties it to the melody, which Lola gives in the same dialog as the letter (dialogstring_049BE5). Name from dialogstring_049D29."
         }
       ]
     },
@@ -6123,7 +6123,7 @@
             "trial": "FR10 scene $06 set: set 1 time(s) in scene $06, first at frame 12245 with the player at (112,400), by the COP at ROM offset 302679 (south_cape/wills_house/sc06_kara.asm:69); FL32-20 scene $06 set: Scene $06 with flag 22 and flag 61 set: arrival free (mask $0000); flags 29 and 37 alone leave the lock in place | clear: Scene $06: with flag 22 set and the draft flags clear the Hamlet script locks the joypad (joypadMaskStd $CFF0) at arrival and the player does not move in the direction ...",
             "rom": "O"
           },
-          "notes": "Writer: sc06_kara after dialogstring_04A04C ('Anyway, is there a piano here?'), right after TRB $CFFC."
+          "notes": "Writer: sc06_kara after dialogstring_04A04C ('Anyway, is there a piano here?'), right after TRB $CFF0."
         }
       ]
     },
@@ -6158,7 +6158,7 @@
             "trial": "FR10 scene $06 set: set 1 time(s) in scene $06, first at frame 15418 with the player at (192,400), by the COP at ROM offset 301387 (south_cape/wills_house/sc06_lola.asm:96)",
             "rom": "O"
           },
-          "notes": "Writer: sc06_lola after dialogstring_049B82 ('Let's eat dinner...'), followed by TRB $CFFC. sc06_monologue runs the dinner narration that sets $1C when the player stands at exactly ($0008,$0210) (BranchIfPlayerAt); how the reload target ($0000,$0200) of Bill's QueueMapChange maps to that position is not traced."
+          "notes": "Writer: sc06_lola after dialogstring_049B82 ('Let's eat dinner...'), followed by TRB $CFF0. sc06_monologue runs the dinner narration that sets $1C when the player stands at exactly ($0008,$0210) (BranchIfPlayerAt); how the reload target ($0000,$0200) of Bill's QueueMapChange maps to that position is not traced."
         }
       ]
     },
@@ -6178,7 +6178,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "ec0A_left_guard does not lock the joypad at spawn; he patrols (code_04BFFD, code_04C023) with the 'Go to the second floor' talk handler.",
-            "clear": "At spawn (with $21 clear) ec0A_left_guard sets the joypad lock ($CFFC, joypadMaskStd $065A), runs its first walk loop (StageSpriteLoopMoveX), prints 'I must report this intrusion' / 'Will shows the letter to the guard.' / 'A guest of the King? ... you may pass.', sets the flag and releases the lock ($CFFC TRB)."
+            "clear": "At spawn (with $21 clear) ec0A_left_guard sets the joypad lock ($CFF0, joypadMaskStd $065A), runs its first walk loop (StageSpriteLoopMoveX), prints 'I must report this intrusion' / 'Will shows the letter to the guard.' / 'A guest of the King? ... you may pass.', sets the flag and releases the lock ($CFF0 TRB)."
           },
           "excludes": ["ec_throne_room_done"],
           "evidence": [
@@ -6674,7 +6674,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "gs2D_lily skips the wake-up and runs its ring-cutscene script (code_058CFF) directly: no joypad lock, no pose hold, no 'Will! Wake up!'.",
-            "clear": "gs2D_lily sets the flag, locks the joypad ($CFFC), holds Will in PlayerPoseHold, prints 'Will! Wake up!' and returns Will to PlayerIdleEntry, then falls into code_058CFF."
+            "clear": "gs2D_lily sets the flag, locks the joypad ($CFF0), holds Will in PlayerPoseHold, prints 'Will! Wake up!' and returns Will to PlayerIdleEntry, then falls into code_058CFF."
           },
           "evidence": [
             "extracted/gold_ship/ship_wreck_interior/gs2D_lily.asm:26 {363691}",
@@ -6894,7 +6894,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "fr39_kara and fr39_lily skip the reunion: they take their final tiles (Kara (14,1A), Lilly (16,1C)) with their talk handlers.",
-            "clear": "fr39_lily locks the joypad ($CFFC) and runs the greeting; fr39_kara waits for scratch $01, then sets the flag."
+            "clear": "fr39_lily locks the joypad ($CFF0) and runs the greeting; fr39_kara waits for scratch $01, then sets the flag."
           },
           "evidence": [
             "extracted/freejia/freejia_hotel/fr39_kara.asm:32 {377985}",
@@ -6953,7 +6953,7 @@
           "kinds": ["quest-done", "reward-claimed"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "fr32_slaver1 and fr32_slaver2 stop waiting, clear their solid marks and walk off (slaver2 releases the joypad lock $EFFC afterwards); on later loads both slavers, fr3A_harborer and fr3A_sympathetic die.",
+            "set": "fr32_slaver1 and fr32_slaver2 stop waiting, clear their solid marks and walk off (slaver2 releases the joypad lock $EFF0 afterwards); on later loads both slavers, fr3A_harborer and fr3A_sympathetic die.",
             "clear": "The slavers are solid talk NPCs; the harborer and the woman are talk NPCs in scene $3A."
           },
           "evidence": [
@@ -6963,7 +6963,7 @@
             "extracted/freejia/harborer_house/fr3A_harborer.asm:14 {375897}",
             "extracted/freejia/harborer_house/fr3A_sympathetic.asm:14 {377617}"
           ],
-          "notes": "The flag is set only after GiveItem succeeded (a full inventory prints 'Is your inventory full? Too bad...' and leaves it clear). The joypad is locked ($EFFC) in the same handler. Name from dialog and effects."
+          "notes": "The flag is set only after GiveItem succeeded (a full inventory prints 'Is your inventory full? Too bad...' and leaves it clear). The joypad is locked ($EFF0) in the same handler. Name from dialog and effects."
         }
       ]
     },
@@ -7243,7 +7243,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "fr32_kara waits at tile (27,25) with 'This is the hotel!' as its talk handler; fr32_guide stands at tile (28,25) with 'Well, come in.'.",
-            "clear": "fr32_kara locks the joypad ($CFFC) and runs the arrival sequence; fr32_guide waits for scratch $02."
+            "clear": "fr32_kara locks the joypad ($CFF0) and runs the arrival sequence; fr32_guide waits for scratch $02."
           },
           "evidence": [
             "extracted/freejia/freejia/fr32_kara.asm:34 {372878}",
@@ -7468,7 +7468,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "dm3E_intro dies at spawn in scene 76 without a dialog and without locking the joypad for longer than the spawn frame.",
-            "clear": "dm3E_intro locks the joypad ($CFFC), sets the flag, waits #1D ticks and prints the narration, then unlocks and dies."
+            "clear": "dm3E_intro locks the joypad ($CFF0), sets the flag, waits #1D ticks and prints the narration, then unlocks and dies."
           },
           "evidence": [
             "extracted/diamond_mine/mine_entrance/dm3E_intro.asm:40 {391628}",
@@ -7567,7 +7567,7 @@
             "trial": "FL32-28 scene $5A set: Scene $5A: arrival free (mask $0000, moves d+0+16 u+0-16 l-24+0 r+36+0) | clear: Scene $5A: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 21 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ...",
             "rom": "O"
           },
-          "notes": "The same actor file serves scenes $5F ($77) and $61 ($7C); the actor locks the joypad ($CFFC) at spawn in every scene and releases it before it dies."
+          "notes": "The same actor file serves scenes $5F ($77) and $61 ($7C); the actor locks the joypad ($CFF0) at spawn in every scene and releases it before it dies."
         }
       ]
     },
@@ -7769,7 +7769,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "av69_lance, av69_lily, av69_kara, av69_neil and av69_erik die at spawn: the entrance has no party NPCs and no joypad lock.",
-            "clear": "The five actors run the arrival chain (scratch $01-$04) with the joypad locked ($CFFC) by Lance."
+            "clear": "The five actors run the arrival chain (scratch $01-$04) with the joypad locked ($CFF0) by Lance."
           },
           "excludes": ["wa_arrival_cutscene_started"],
           "evidence": [
@@ -7806,7 +7806,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "dc31_rescuer skips its cutscene; dc31_kara takes tile (07,09) and waits there for $56.",
-            "clear": "dc31_rescuer locks the joypad ($CFFC), holds Will in PlayerPoseHold, starts music $1B and prints the scurvy dialog; dc31_kara waits for scratch $01."
+            "clear": "dc31_rescuer locks the joypad ($CFF0), holds Will in PlayerPoseHold, starts music $1B and prints the scurvy dialog; dc31_kara waits for scratch $01."
           },
           "excludes": ["fr_oakton_departure_agreed"],
           "evidence": [
@@ -8170,7 +8170,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "mu66_altar_dialog idles (SetEntryHere and RTL every frame) or dies when the player is inside tiles (20,00)-(30,10).",
-            "clear": "Outside that box the actor sets the flag, locks the joypad ($CFFC), waits #1D ticks, prints the remark and unlocks."
+            "clear": "Outside that box the actor sets the flag, locks the joypad ($CFF0), waits #1D ticks, prints the remark and unlocks."
           },
           "evidence": [
             "extracted/mu/mu_altar_room/mu66_altar_dialog.asm:19 {433302}",
@@ -8282,7 +8282,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "Erik skips his trigger; both vampires (male and female) leave their wait and start the intro walk.",
-            "clear": "Erik waits for the player to enter tiles (01,13)-(0F,15), then locks the joypad ($EFFC), plays music #1B and shouts; the vampires wait."
+            "clear": "Erik waits for the player to enter tiles (01,13)-(0F,15), then locks the joypad ($EFF0), plays music #1B and shouts; the vampires wait."
           },
           "evidence": [
             "extracted/mu/mu_vampire_lair/mu67_erik.asm:44 {434946}",
@@ -8296,7 +8296,7 @@
             "trial": "FL25-09 scene $67 set: mu67_erik sets $86 (byte $0A10 bit 6) about 110 frames after the player enters tiles (01,13)-(0F,15) (lock, StartMusic, Erik's cry dialog). | clear: No clear observed. With $0502 set and $86 clear the male vampire actor (mu67_male_vampire) is absent, the lock $EFF0 set at the box is never released in 1000 frames and ...",
             "rom": "O"
           },
-          "notes": "The joypad lock that Erik sets is released by the male vampire (TRB $EFFC in code_0AF27E). If the vampires do not exist (flag $0502 set) the lock stays on: see the scene-entry table in the report. Name from dialogstring_06A36B. FR40: FR40_20261106.md section Verdicts, scene rows $67"
+          "notes": "The joypad lock that Erik sets is released by the male vampire (TRB $EFF0 in code_0AF27E). If the vampires do not exist (flag $0502 set) the lock stays on: see the scene-entry table in the report. Name from dialogstring_06A36B. FR40: FR40_20261106.md section Verdicts, scene rows $67"
         }
       ]
     },
@@ -8409,7 +8409,7 @@
           "kinds": ["cutscene-stage", "handshake"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "av74_kara leaves its second wait: locks $FFFC, fades the backdrop twice, loads the Nazca sprite set, animates Kara, runs three dialogs, sets $8C and queues scene $6A.",
+            "set": "av74_kara leaves its second wait: locks $FFF0, fades the backdrop twice, loads the Nazca sprite set, animates Kara, runs three dialogs, sets $8C and queues scene $6A.",
             "clear": "The main script keeps waiting."
           },
           "requires": ["av_ishtar_riddles_solved"],
@@ -8650,7 +8650,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "wa79_kara skips the delivery and installs the handler code_07A604 ('What happened to Lance and Lilly? I'm worried.').",
-            "clear": "wa79_kara (with $91 set, $94 $97 $96 clear) gives item $16 (after an inventory-full exchange of a Red Jewel or a Herb), sets the flag, locks the player ($CFFC) and prints the recollection."
+            "clear": "wa79_kara (with $91 set, $94 $97 $96 clear) gives item $16 (after an inventory-full exchange of a Red Jewel or a Herb), sets the flag, locks the player ($CFF0) and prints the recollection."
           },
           "requires": ["wa_lance_lily_exchange_done"],
           "excludes": ["wa_party_left_for_euro", "wa_festival_night_active", "wa_glass_game_won"],
@@ -8678,7 +8678,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "gw83_lily dies at spawn; the cutscene does not run again.",
-            "clear": "gw83_lily watches for the player in tiles (3B,08)-(3D,0B); on entry it sets the flag, locks the joypad ($EFFC), prints 'Wait!', walks to the player, prints her lines and unlocks, then dies."
+            "clear": "gw83_lily watches for the player in tiles (3B,08)-(3D,0B); on entry it sets the flag, locks the joypad ($EFF0), prints 'Wait!', walks to the player, prints her lines and unlocks, then dies."
           },
           "evidence": [
             "extracted/great_wall/wall_dive/gw83_lily.asm:23 {505466}",
@@ -8739,7 +8739,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "wa7D_glass_opponent dies at spawn; the wa78_women instance of scene $7D (spawn parameter #09, switch index 4) says 'We don't need money. Real joy is being with those you love.' instead of 'Soon the baby will be born...'.",
-            "clear": "With $97 set the actor sets the flag, locks the player ($CFFC), prints dialogstring_078E2D ('...This is my husband's will...There are four Kruks outside.') and GiveItem #18."
+            "clear": "With $97 set the actor sets the flag, locks the player ($CFF0), prints dialogstring_078E2D ('...This is my husband's will...There are four Kruks outside.') and GiveItem #18."
           },
           "requires": ["wa_glass_game_won"],
           "evidence": [
@@ -8928,7 +8928,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "eu92_rofsky stands solid with its interact handler (Teapot -> 'Oh, that's the Teapot... It really does exist...', otherwise the dispute text).",
-            "clear": "On spawn the actor sets the flag at once, locks the player ($CFFC), plays the argument dialog and unlocks."
+            "clear": "On spawn the actor sets the flag at once, locks the player ($CFF0), plays the argument dialog and unlocks."
           },
           "evidence": [
             "extracted/euro/geezer_central/eu92_rofsky.asm:16 {513514}",
@@ -9100,7 +9100,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "eu96_neil dies at spawn (while $AA is clear).",
-            "clear": "At spawn Neil sets the flag, locks the player ($CFFC), prints dialogstring_07DBE9, walks and unlocks."
+            "clear": "At spawn Neil sets the flag, locks the player ($CFF0), prints dialogstring_07DBE9, walks and unlocks."
           },
           "excludes": [
             "eu_neil_mansion_talk_done",
@@ -9131,7 +9131,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "Scene $91: eu91_intro dies at spawn. Scene $7A: wa7A_lances_father says 'Oh, Will. Sorry I made you worry...' and no longer sets scratch $01. Scene $79 (after $97): Lily says 'Rumor is we're going to collide with a big star...' and Lance gives a Red Jewel once ($E2) instead of 'I'm sorry, but I want to stay here...'.",
-            "clear": "Scene $91: eu91_intro locks the player ($CFFC), plays the narration and sets the flag before QueueMapChange #96."
+            "clear": "Scene $91: eu91_intro locks the player ($CFF0), plays the narration and sets the flag before QueueMapChange #96."
           },
           "evidence": [
             "extracted/euro/euro/eu91_intro.asm:22 {507429}",
@@ -9273,7 +9273,7 @@
             "extracted/angel_village/angel_annex/av6A_neil.asm:17 {442433}",
             "extracted/angel_village/angel_annex/av6A_kara.asm:19 {443288}"
           ],
-          "notes": "Erik locks $CFFC at av6A_erik.asm line 30 (ROM offset 443616) before the reunion and unlocks at line 45 (ROM offset 443661). Other users of index 169: none (inventory: 4 sites, all in this scope). FR40: FR40_20261106.md section Verdicts, scene rows $6A"
+          "notes": "Erik locks $CFF0 at av6A_erik.asm line 30 (ROM offset 443616) before the reunion and unlocks at line 45 (ROM offset 443661). Other users of index 169: none (inventory: 4 sites, all in this scope). FR40: FR40_20261106.md section Verdicts, scene rows $6A"
         }
       ]
     },
@@ -9439,7 +9439,7 @@
           "grade": "VERIFIED-STATIC",
           "effects": {
             "set": "Scene 173: Kara stands at tile (07,08) with the 'Let's rest today' handler; Erik stands at tile (07,0A) (Hamlet takes its own standing branch); the talk does not replay.",
-            "clear": "Scene 173: Kara plays the talk (player lock $CFFC, +8 on the player's actor word $14) and sets the flag; Erik and Hamlet wait for it, then walk."
+            "clear": "Scene 173: Kara plays the talk (player lock $CFF0, +8 on the player's actor word $14) and sets the flag; Erik and Hamlet wait for it, then walk."
           },
           "requires": ["nv_party_house_search_started"],
           "excludes": ["nv_hamlet_cutscene_done"],
@@ -9584,7 +9584,7 @@
             "trial": "FL32-35 scene $AC set: Scene $AC: arrival free (mask $0000, moves d+0+38 u+0-40 l-38+2 r+40+0) | clear: Scene $AC: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 21 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ...",
             "rom": "O"
           },
-          "notes": "Set by the effect actor (code_088755 path code_08879C) after it moves, then TRB $CFFC (unlock) and Die. The player stays locked from scene entry (Kara's TSB $CFFC at {557408}) until this flag is set. Name from the dialog."
+          "notes": "Set by the effect actor (code_088755 path code_08879C) after it moves, then TRB $CFF0 (unlock) and Die. The player stays locked from scene entry (Kara's TSB $CFF0 at {557408}) until this flag is set. Name from the dialog."
         }
       ]
     },
@@ -9742,7 +9742,7 @@
           "grade": "VERIFIED-RUNTIME",
           "effects": {
             "set": "awBC_blinding_light skips the narration (and the player lock) and runs only the palette-flash loop.",
-            "clear": "The actor sets the flag, locks the player ($CFFC), waits 29 frames, prints the narration, unlocks and then falls into the flash loop."
+            "clear": "The actor sets the flag, locks the player ($CFF0), waits 29 frames, prints the narration, unlocks and then falls into the flash loop."
           },
           "evidence": [
             "extracted/angkor_wat/angkor_shrine_crystal/awBC_blinding_light.asm:19 {563743}",
@@ -9900,7 +9900,7 @@
           "kinds": ["cutscene-stage", "quest-done"],
           "grade": "VERIFIED-STATIC",
           "effects": {
-            "set": "At the next load of scene $BF awBF_spirit_guide runs the aftermath (player lock $FFFC, 'Huh? What was that?' dialog, two palette flashes, gives the Gorgon Flower); it is set while the vision is queued.",
+            "set": "At the next load of scene $BF awBF_spirit_guide runs the aftermath (player lock $FFF0, 'Huh? What was that?' dialog, two palette flashes, gives the Gorgon Flower); it is set while the vision is queued.",
             "clear": "awBF_spirit_guide stands as a statue with the interact handler ('Will.. I've been waiting for you to come for thousands of years...')."
           },
           "evidence": [

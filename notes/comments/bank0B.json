@@ -8,7 +8,7 @@
     "772294": "Colour 0 of the palette staging buffer = black backdrop",
     "772300": "Enable FastROM (3.58 MHz bus)",
     "772305": "TM = $10: only the sprite layer (bit 4 = OBJ) on the main screen, no BG",
-    "772312": "Joypad mask: the ROM has $FFF0 and transforms.json widens it, hiding every pad bit incl. Start and Select",
+    "772312": "Joypad mask, hiding every pad bit incl. Start and Select",
     "772320": "STAT78 ($213F): PPU2 version and refresh rate",
     "772323": "Bit 4: PAL/NTSC detection (1=PAL)",
     "772325": "NTSC → normal sprite logo sequence",

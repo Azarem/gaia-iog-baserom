@@ -5,6 +5,10 @@
 ; code_06C077 asks 'Can we go now? Yes / Wait a minute'. Yes (row 1) prints 'I think it's very hot in the Floating City...', stages world-map move route #11 and queues scene $78 (Watermia) at (0250,0370); the other answers print 'There's no hurry. Take your time.'
 ---------------------------------------------
 
+?BANK 06
+
+?INCLUDE 'av69_neil'
+
 !gfxCacheIdxB                   064A
 
 ---------------------------------------------
@@ -13,7 +17,7 @@ av6A_neil [
   actor-def < #15, #00, #10, {
 
   code_06C03B:
-    COP [BranchOnFlagByte] ( #8D, #01, &av6A_neil_destroy )
+    COP [BranchOnFlagByte] ( #8D, #01, &av69_neil.av69_neil_destroy )
     COP [BranchOnFlagByte] ( #A9, #01, &code_06C065 )
     COP [BranchOnFlagByte] ( #8C, #01, &code_06C056 )
     COP [SetInteractHandler] ( &code_06C0CD )
@@ -90,8 +94,3 @@ dialogstring_06C10D `[TPL:A][TPL:6]Neil: Can we go now? [N] Yes [N] Wait a minut
 dialogstring_06C136 `[CLR]Neil: [N]There's no hurry. [N]Take your time.[PAL:0][END]`
 
 dialogstring_06C15C `[CLR]Neil: [N]I think it's very hot [N]in the Floating City. [FIN]Everyone be careful not[N]to get heat stroke.[PAL:0][END]`
----------------------------------------------
-
-av6A_neil_destroy {
-    COP [Die]
-}

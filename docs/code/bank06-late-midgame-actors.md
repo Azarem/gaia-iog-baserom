@@ -278,16 +278,16 @@ All actors die if `#8D` is set (global cleanup at Watermia).
 
 | Address | End | Size | Block Name | Type | Description |
 |---------|-----|------|------------|------|-------------|
-| `$06BAF8` | `$06BAFA` | 2 | `av6A_lance_destroy` | Code | Destroy callback stub |
+| `$06BAF8` | `$06BAFA` | 2 | `av69_lance_destroy` | Code | `COP [Die]` inside `av69_lance`, also used by `av6A_lance` |
 | `$06BBEF` | `$06BFFA` | 1,035 | `av6A_lance` | actor-def | **Lance — love confession + gift advice.** Phase A: solid, interact. First-time interact (if `#74` clear): sets `#74`, confesses love for Lilly, 2-choice menu: *"Right / Not true."* If supportive → asks gift advice for Lilly's 15th birthday, 4-choice menu: 0=loop, 1=flowers (*"rose buds"*), 2=necklace (*"stones/necklace"*), 3=kiss (*"might be too sudden"*). All merge to *"Thanks for the advice…"* `[JMP:]` Post-`#74`: thanks-only repeat. **Phase B (`#8C`):** teleports to `(28,12)`, interact → Lilly's birthday in the Floating City |
-| `$06C036` | `$06C038` | 2 | `av6A_neil_destroy` | Code | Destroy callback stub |
+| `$06C036` | `$06C038` | 2 | `av69_neil_destroy` | Code | `COP [Die]` inside `av69_neil`, also used by `av6A_neil` |
 | `$06C038` | `$06C1B2` | 378 | `av6A_neil` | actor-def | **Neil — departure to Watermia (only annex actor with map transition).** Phase A: interact → *"Angels are descendants of Mu people."* If `#8C` set pre-`#A9`: teleports `(15,14)`, paces east-west (`#19` ×4, speed 1). **Post-`#A9`:** teleports `(23,14)`, interact → *"Can we go now? Yes / Wait a minute."* Yes: *"No hurry."* Wait: heat-stroke warning, zeros companion array `$0D60–$0D6A`, `StageWorldMapMove (900,356)` move ID `#11`, **queues map `#78`** at `($250,$370)` dir `#06` cam `$4500` — **Watermia / Floating City** |
-| `$06C222` | `$06C224` | 2 | `av6A_lily_destroy` | Code | Destroy callback stub |
+| `$06C222` | `$06C224` | 2 | `av69_lily_destroy` | Code | `COP [Die]` inside `av69_lily`, also used by `av6A_lily` |
 | `$06C28E` | `$06C348` | 186 | `av6A_lily` | actor-def | **Lily — pre/post-rescue NPC.** Phase A: interact → *"Why do angels live in such a dark/gloomy place?"* Phase B (`#8C`): teleports `(26,14)`, interact → *"Kara looks strange; something happened"* |
-| `$06C380` | `$06C382` | 2 | `av6A_kara_destroy` | Code | Destroy callback stub |
+| `$06C380` | `$06C382` | 2 | `av69_kara_destroy` | Code | `COP [Die]` inside `av69_kara`, also used by `av6A_kara` |
 | `$06C382` | `$06C3B1` | 47 | `av6A_kara` | actor-def | **Kara — inverted `#8C` logic.** Dies on `#8D`. **Exits script if `#8C` set** (Kara handled elsewhere post-rescue). Clears `$10` bit `$2000`. If `#A9` not set: walk-in `#21` east, frame `#1A`. Interact → *"In the Floating City, houses built on rafts. Romantic. I like it."* Priority `#30` |
 | `$06C417` | `$06C46A` | 83 | `dialogstring_06C417` | DialogString | Kara's annex dialogue text |
-| `$06C4B7` | `$06C4B9` | 2 | `av6A_erik_destroy` | Code | Destroy callback stub |
+| `$06C4B7` | `$06C4B9` | 2 | `av69_erik_destroy` | Code | `COP [Die]` inside `av69_erik`, also used by `av6A_erik` |
 | `$06C4B9` | `$06C6DA` | 545 | `av6A_erik` | actor-def | **Erik — post-rescue reconciliation (central Phase B event).** Phase A: interact → *"Sun is really bright."* **Phase B (`#8C`, `#A9` clear):** teleports `(15,12)`, solid, locks joypad `$CFF0`. Walk-in `#11`, hold `#0D` ×40, walk `#11` ×3. Group dialogue with embedded SFX (`[SFX:1A]` Neil ×2, `[SFX:19]` Lilly, `[SFX:1B]` Kara): Neil worried → Lilly scolds Kara → Kara apologizes → Neil forgives → Floating City 3 days south, *"tell me when you're ready."* **Sets `#A9`** (unlocks Neil departure + Kara static state). Unlocks joypad. **Post-`#A9`:** teleports `(22,12)`, interact → *"Saw a Red Jewel in Angel Village"* |
 
 **Subtotal:** 11 pieces, 2,284 bytes
@@ -526,9 +526,10 @@ $06DCD8 ─── [unmapped tail gap] ──────────────
 
 ### Actor Pairing: Entrance + Annex (av69/av6A)
 The five party members each have paired actors: an `av69_*` entrance
-cutscene actor and an `av6A_*` annex NPC with a 2-byte `_destroy` stub.
-The entrance actors occupy interleaved address space with the annex actors'
-destroy stubs, creating an interlocked ROM layout. Entrance parade is
+cutscene actor and an `av6A_*` annex NPC. The annex NPC uses the 2-byte `av69_*_destroy` stub inside
+its entrance actor.
+The entrance actors occupy interleaved address space with the annex actors,
+so both stay in the same bank. Entrance parade is
 sequenced by scene-local flags `#01`→`#02`→`#03`, with `#04` as an
 optional race condition between Lily's mediation and Kara's storm-off.
 

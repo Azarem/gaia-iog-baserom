@@ -267,7 +267,7 @@ Index 147, byte `$0A12` mask `$08`, D2 story / world events, scope: everywhere, 
 Lilly's 'Wait! ... I'll go with you!' cutscene at the Great Wall dive entrance (scene 131) has started.
 
 - **Set:** gw83_lily dies at spawn; the cutscene does not run again.
-- **Clear:** gw83_lily watches for the player in tiles (3B,08)-(3D,0B); on entry it sets the flag, locks the joypad ($EFFC), prints 'Wait!', walks to the player, prints her lines and unlocks, then dies.
+- **Clear:** gw83_lily watches for the player in tiles (3B,08)-(3D,0B); on entry it sets the flag, locks the joypad ($EFF0), prints 'Wait!', walks to the player, prints her lines and unlocks, then dies.
 - **Evidence:**
   - extracted/great_wall/wall_dive/gw83_lily.asm:23 {505466}
   - extracted/great_wall/wall_dive/gw83_lily.asm:33 {505489}

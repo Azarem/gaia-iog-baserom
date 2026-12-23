@@ -39,7 +39,7 @@ The four compilation units split into **scene-entry** setup (`ClearSceneState` i
 | Every frame | `CheckWarpAndChest` | `CheckWarpRectangles` first; if carry clear, `HandleChestInteraction` |
 | On demand (COP) | `MusicJingleActor` | Mask joypad, wait for `$06FA` = `$FFFF`, `MusicRenderSync`, APU poll, restore scene music via second `SpcTransferMusicData` |
 
-**Music actors** ([ASM]): mask `$FFFC` into `joypadMaskStd` (`$065A`), poll `musicTransitionState` until `$FFFF`, spawn `MusicRenderSync` with dialogue pointer `$20`/`$22`, poll `APUIO1` (`$2141`) for `$FF`, unmask joypad, spawn a second `SpcTransferMusicData` with `chatPtr` = saved `musicParentActor` (`$06F2`) in `orbitAngle`, then `WaitByte #01` and `MusicLoadCleanup` (clears `displayModeFlags` bit `$0080`). **DisplaySceneTitle** ([ASM]): one-shot during scene load; sets `$00B4` = `$E0` for the transition epilogue wait loop in `ExecuteSceneTransition` ([XREF]). **Event blocks** ([ASM]): source rectangle → destination rectangle copy (source WRAM unchanged); animated path queues metatile VRAM writes consumed by `FlushVramWriteQueue` in NMI. **Warps / chests** ([ASM]): rectangle tests; chest open requires D-pad up (`joypadCurrent` `$0656` bit `$0800`), not the A button mask alone.
+**Music actors** ([ASM]): mask `$FFF0` into `joypadMaskStd` (`$065A`), poll `musicTransitionState` until `$FFFF`, spawn `MusicRenderSync` with dialogue pointer `$20`/`$22`, poll `APUIO1` (`$2141`) for `$FF`, unmask joypad, spawn a second `SpcTransferMusicData` with `chatPtr` = saved `musicParentActor` (`$06F2`) in `orbitAngle`, then `WaitByte #01` and `MusicLoadCleanup` (clears `displayModeFlags` bit `$0080`). **DisplaySceneTitle** ([ASM]): one-shot during scene load; sets `$00B4` = `$E0` for the transition epilogue wait loop in `ExecuteSceneTransition` ([XREF]). **Event blocks** ([ASM]): source rectangle → destination rectangle copy (source WRAM unchanged); animated path queues metatile VRAM writes consumed by `FlushVramWriteQueue` in NMI. **Warps / chests** ([ASM]): rectangle tests; chest open requires D-pad up (`joypadCurrent` `$0656` bit `$0800`), not the A button mask alone.
 
 ### Block Layout
 
@@ -77,9 +77,9 @@ COP actors and `IsMusicPlaying` coordinate **SPC music transfer timing** with di
 
 On entry, saves `musicParentActor` (`$06F2`) to `orbitAngle` (`$7F0010,X`). Spawns `@hdma_dma_spc.SpcTransferMusicData` via `COP [SpawnAfterFlags]` with flag `$2000`; pool full (`CPY #$1FC0`) → `MusicLoadCleanup`.
 
-After spawn: child `chatPtr` (`$7F000A`) = `$26 + 1`; child `$12` \|= `$1000`; parent masks joypad with `TSB $joypadMaskStd` using `#$FFFC` (bits 2–15); yields with `SetEntryHere` until `musicTransitionState` = `$FFFF`.
+After spawn: child `chatPtr` (`$7F000A`) = `$26 + 1`; child `$12` \|= `$1000`; parent masks joypad with `TSB $joypadMaskStd` using `#$FFF0` (bits 4–15); yields with `SetEntryHere` until `musicTransitionState` = `$FFFF`.
 
-Then spawns `MusicRenderSync`, copies `$20`/`$22` to child, sets child `$12` \|= `$1000`, yields polling `APUIO1` low byte = `$FF`. On `$FF`: `TRB $joypadMaskStd` with `#$FFFC`; spawns second `SpcTransferMusicData` with `chatPtr` = saved `orbitAngle`; waits again for `$FFFF`; `COP [WaitByte] (#01)` (2 ticks); falls through to `MusicLoadCleanup`.
+Then spawns `MusicRenderSync`, copies `$20`/`$22` to child, sets child `$12` \|= `$1000`, yields polling `APUIO1` low byte = `$FF`. On `$FF`: `TRB $joypadMaskStd` with `#$FFF0`; spawns second `SpcTransferMusicData` with `chatPtr` = saved `orbitAngle`; waits again for `$FFFF`; `COP [WaitByte] (#01)` (2 ticks); falls through to `MusicLoadCleanup`.
 
 **Algorithm:**
 
@@ -87,10 +87,10 @@ Then spawns `MusicRenderSync`, copies `$20`/`$22` to child, sets child `$12` \|=
 |------|--------|
 | 1 | `musicParentActor` → `orbitAngle` |
 | 2 | Spawn first `SpcTransferMusicData`; on `$1FC0` → cleanup |
-| 3 | Child `chatPtr` = `$26 + 1`; child `$12` \|= `$1000`; `joypadMaskStd` \|= `$FFFC` |
+| 3 | Child `chatPtr` = `$26 + 1`; child `$12` \|= `$1000`; `joypadMaskStd` \|= `$FFF0` |
 | 4 | Yield until `musicTransitionState` = `$FFFF` |
 | 5 | Spawn `MusicRenderSync`; pass `$20`/`$22`; yield until `APUIO1` = `$FF` |
-| 6 | `joypadMaskStd` &= ~`$FFFC`; spawn second `SpcTransferMusicData` with the saved `$06F2` value (the BGM id of the scene's `music` record) in `chatPtr` |
+| 6 | `joypadMaskStd` &= ~`$FFF0`; spawn second `SpcTransferMusicData` with the saved `$06F2` value (the BGM id of the scene's `music` record) in `chatPtr` |
 | 7 | Yield until `musicTransitionState` = `$FFFF`; `WaitByte #01` |
 | 8 | `MusicLoadCleanup`: clear `displayModeFlags` bit `$0080`; `Die` |
 
@@ -100,7 +100,7 @@ Then spawns `MusicRenderSync`, copies `$20`/`$22` to child, sets child `$12` \|=
 |----------|-----------|------|
 | `$06F2` | In | `musicParentActor` — BGM id stored by the scene's `music` record (saved to `orbitAngle` and reloaded afterwards; `StartMusic` does not update it, so after a scripted music change the restore reloads the scene's id; `pyCD_jackal` and the Memory Melody item overwrite it with `$0F` / `$0E`) |
 | `$06FA` | In | `musicTransitionState` — `$FFFF` = SPC block transfer finished |
-| `$065A` | Out | `joypadMaskStd` — OR mask `$FFFC` while waiting |
+| `$065A` | Out | `joypadMaskStd` — OR mask `$FFF0` while waiting |
 | `$09EC` | Out | `displayModeFlags` — bit `$0080` cleared on cleanup |
 | `$2141` | In | `APUIO1` — `$FF` = SPC700 ready |
 | `$7F0010,X` | Out | `orbitAngle` — saved scene music index |
@@ -387,7 +387,7 @@ Inferred: “push against chest from below” matches north-facing + up input (g
 
 *Evidence: [ASM]*
 
-Saves `$06F2` → `orbitAngle`. First `SpcTransferMusicData`: `chatPtr` = `$26 + 1` (chest operand `$17` → id `$18`, the fanfare `bgm_important_item`; measured in a chest scene: the id `$18` upload, then the restore of the scene's id `$07` after the SPC's `$FF` reply, 575 frames after the play command). Joypad mask `$CFFC` on `joypadMaskStd`. Player `$12` \|= `$1000`; `SetAnimStatePointer` → `PlayerIdleAnimLoop`; `playerFlags` \|= `$0800`. Wait `$06FA` = `$FFFF`. Spawn `ChestDialogueActor` with `$24`/`$20`. Wait `APUIO1` = `$FF`. Clear player `$1000`; `RestorePlayerControlDirect`; unmask `$CFFC`. Second `SpcTransferMusicData` restores `orbitAngle` to `chatPtr`; wait `$FFFF`; `WaitByte #0B` (12 ticks); clear `displayModeFlags` bit `$0080`; `Die`.
+Saves `$06F2` → `orbitAngle`. First `SpcTransferMusicData`: `chatPtr` = `$26 + 1` (chest operand `$17` → id `$18`, the fanfare `bgm_important_item`; measured in a chest scene: the id `$18` upload, then the restore of the scene's id `$07` after the SPC's `$FF` reply, 575 frames after the play command). Joypad mask `$CFF0` on `joypadMaskStd`. Player `$12` \|= `$1000`; `SetAnimStatePointer` → `PlayerIdleAnimLoop`; `playerFlags` \|= `$0800`. Wait `$06FA` = `$FFFF`. Spawn `ChestDialogueActor` with `$24`/`$20`. Wait `APUIO1` = `$FF`. Clear player `$1000`; `RestorePlayerControlDirect`; unmask `$CFF0`. Second `SpcTransferMusicData` restores `orbitAngle` to `chatPtr`; wait `$FFFF`; `WaitByte #0B` (12 ticks); clear `displayModeFlags` bit `$0080`; `Die`.
 
 ### ChestDialogueActor
 

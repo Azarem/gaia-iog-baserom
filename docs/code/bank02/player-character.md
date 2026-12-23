@@ -582,12 +582,12 @@ Per-frame camera jitter helper called by `CameraShakeActor` (spawned on the land
 
 ### LadderClimbSouth
 
-**[ASM]** Entry: clear actor `$0028`, set `$0100`, `playerFlags \|= $0800`, `joypadMaskStd \|= $CFFC`; mount `#26`; raw up/down `$0801` / `$0401`. **Convention (other file):** `$0800` in `playerFlags` makes `PlayerMoveController` skip (`BIT #$0A00` includes `$0800`). Position from `StageMoveY` / ladder COPs while player `$10` bit `$0008` clear (no collision tick).
+**[ASM]** Entry: clear actor `$0028`, set `$0100`, `playerFlags \|= $0800`, `joypadMaskStd \|= $CFF0`; mount `#26`; raw up/down `$0801` / `$0401`. **Convention (other file):** `$0800` in `playerFlags` makes `PlayerMoveController` skip (`BIT #$0A00` includes `$0800`). Position from `StageMoveY` / ladder COPs while player `$10` bit `$0008` clear (no collision tick).
 
 
 ### LadderClimbNorth
 
-**[ASM]** Same setup as south: actor `$0028` clear, `$0100` set, `playerFlags \|= $0800`, `joypadMaskStd \|= $CFFC`; mount sprite `#28`; down (`#$0401`) before up (`#$0801`). **Convention (other file):** `PlayerMoveController` skips when `playerFlags` has `$0800` (script/ability lock) — ladder sets that bit, not `$0A00`.
+**[ASM]** Same setup as south: actor `$0028` clear, `$0100` set, `playerFlags \|= $0800`, `joypadMaskStd \|= $CFF0`; mount sprite `#28`; down (`#$0401`) before up (`#$0801`). **Convention (other file):** `PlayerMoveController` skips when `playerFlags` has `$0800` (script/ability lock) — ladder sets that bit, not `$0A00`.
 
 
 ### LadderMoveDown

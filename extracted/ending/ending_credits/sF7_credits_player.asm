@@ -33,7 +33,7 @@ code_09E013 {
     LDA #$2000
     TRB $10
     LDA #$0033
-    JSL $@CreditPositionLookup
+    JSR $&CreditPositionLookup
     LDA $16
     CLC 
     ADC #$0002

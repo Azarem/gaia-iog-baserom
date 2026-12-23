@@ -79,7 +79,7 @@ Index 1, byte `$0A00` mask `$02`, D1 scene scratch, scope: scenes $78, grade **V
 
 During the Russian Glass game a spectator's Yes/No answer (Yes) makes the solid spectator code_079637 step aside.
 
-- **Set:** code_079637 leaves its wait, locks the player ($EFFC), clears its solidity (two tiles), installs a new interact handler (code_0796A4), walks and then unlocks.
+- **Set:** code_079637 leaves its wait, locks the player ($EFF0), clears its solidity (two tiles), installs a new interact handler (code_0796A4), walks and then unlocks.
 - **Clear:** code_079637 stays solid at (4C8,C0) with the handler code_079677.
 - **Evidence:**
   - extracted/watermia/watermia/wa78_glass_game.asm:327 {497222}
@@ -168,7 +168,7 @@ Index 2, byte `$0A00` mask `$04`, D1 scene scratch, scope: scenes $78, grade **V
 
 The player has talked to the Russian Glass opponent (rules dialog); the game starts.
 
-- **Set:** The main actor of wa78_glass_game leaves its wait at {495734}, locks the player ($CFFC), starts music #06 and the opponent drinks the first glass.
+- **Set:** The main actor of wa78_glass_game leaves its wait at {495734}, locks the player ($CFF0), starts music #06 and the opponent drinks the first glass.
 - **Clear:** The opponent stands at tile (48,0B) with the handler code_07923C.
 - **Evidence:**
   - extracted/watermia/watermia/wa78_glass_game.asm:59 {495734}
@@ -210,7 +210,7 @@ Index 2, byte `$0A00` mask `$04`, D1 scene scratch, scope: scenes $7A, grade **V
 
 Will has talked to Lance once ('Will, do you recognize this person? He's my father.'); Lance's script continues with the music cue.
 
-- **Set:** wa7A_lance leaves its wait, locks the player ($EFFC), starts music #1B, prints 'Will, do you recognize this person?' and installs the handler code_07AB6F.
+- **Set:** wa7A_lance leaves its wait, locks the player ($EFF0), starts music #1B, prints 'Will, do you recognize this person?' and installs the handler code_07AB6F.
 - **Clear:** Lance stands solid with the handler code_07AB6B.
 - **Evidence:**
   - extracted/watermia/lances_fathers_house/wa7A_lance.asm:21 {502532}
@@ -649,7 +649,7 @@ Index 146, byte `$0A12` mask `$04`, D2 story / world events, scope: everywhere, 
 Kara has handed Will Lance's Letter (item $16) and Will recalls 'So in the morning... When I awoke, Lance had disappeared...'.
 
 - **Set:** wa79_kara skips the delivery and installs the handler code_07A604 ('What happened to Lance and Lilly? I'm worried.').
-- **Clear:** wa79_kara (with $91 set, $94 $97 $96 clear) gives item $16 (after an inventory-full exchange of a Red Jewel or a Herb), sets the flag, locks the player ($CFFC) and prints the recollection.
+- **Clear:** wa79_kara (with $91 set, $94 $97 $96 clear) gives item $16 (after an inventory-full exchange of a Red Jewel or a Herb), sets the flag, locks the player ($CFF0) and prints the recollection.
 - **Requires:** `wa_lance_lily_exchange_done`
 - **Excludes:** `wa_party_left_for_euro`, `wa_festival_night_active`, `wa_glass_game_won`
 - **Evidence:**
@@ -704,7 +704,7 @@ Index 149, byte `$0A12` mask `$20`, D2 story / world events, scope: everywhere, 
 The glass player's will (item $18) has been handed to Will in the glass player's house after the game.
 
 - **Set:** wa7D_glass_opponent dies at spawn; the wa78_women instance of scene $7D (spawn parameter #09, switch index 4) says 'We don't need money. Real joy is being with those you love.' instead of 'Soon the baby will be born...'.
-- **Clear:** With $97 set the actor sets the flag, locks the player ($CFFC), prints dialogstring_078E2D ('...This is my husband's will...There are four Kruks outside.') and GiveItem #18.
+- **Clear:** With $97 set the actor sets the flag, locks the player ($CFF0), prints dialogstring_078E2D ('...This is my husband's will...There are four Kruks outside.') and GiveItem #18.
 - **Requires:** `wa_glass_game_won`
 - **Evidence:**
   - extracted/watermia/glass_players_house/wa7D_glass_opponent.asm:17 {494964}

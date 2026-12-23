@@ -67,7 +67,7 @@ Index 1, byte `$0A00` mask `$02`, D1 scene scratch, scope: scenes $4B, grade **V
 Neil's welcome speech on the Nazca plain is finished and the joypad is free; the party NPCs may start their idle behaviour.
 
 - **Set:** na4B_lily, na4B_kara, na4B_lance and na4B_erik leave their first wait; Neil installs his 'Don't be in such a hurry. Wait for everyone else.' interact handler.
-- **Clear:** The NPCs wait at their spawn positions; the joypad is locked ($CFFC) by Neil until he sets the byte.
+- **Clear:** The NPCs wait at their spawn positions; the joypad is locked ($CFF0) by Neil until he sets the byte.
 - **Evidence:**
   - extracted/nazca/nazca/na4B_neil.asm:22 {387155}
   - extracted/nazca/nazca/na4B_lily.asm:20 {389102}
@@ -75,7 +75,7 @@ Neil's welcome speech on the Nazca plain is finished and the joypad is free; the
   - extracted/nazca/nazca/na4B_lance.asm:17 {388774}
   - extracted/nazca/nazca/na4B_erik.asm:16 {389630}
 
-Notes: Producer na4B_neil locks $CFFC at spawn (na4B_neil.asm line 19, ROM offset 387145), prints the speech, sets the byte and unlocks ($CFFC) at line 24 (ROM offset 387161).
+Notes: Producer na4B_neil locks $CFF0 at spawn (na4B_neil.asm line 19, ROM offset 387145), prints the speech, sets the byte and unlocks ($CFF0) at line 24 (ROM offset 387161).
 
 Sites (5):
 
@@ -128,7 +128,7 @@ The Moon Tribe spirit has appeared and said 'Ku ku ku...'; the party NPCs react.
   - extracted/nazca/nazca/na4B_lance.asm:31 {388817}
   - extracted/nazca/nazca/na4B_erik.asm:26 {389660}
 
-Notes: The spirit actor waits for $06 and $07 (Kara's and Lilly's remarks), then polls BranchIfPlayerNear #02; when the player comes near it locks $FFFC, prints 'Ku ku ku...', unlocks, sets the byte and flies away.
+Notes: The spirit actor waits for $06 and $07 (Kara's and Lilly's remarks), then polls BranchIfPlayerNear #02; when the player comes near it locks $FFF0, prints 'Ku ku ku...', unlocks, sets the byte and flies away.
 
 Sites (6):
 
@@ -215,7 +215,7 @@ Index 5, byte `$0A00` mask `$20`, D1 scene scratch, scope: scenes $49, grade **V
 Neil finished the three-part introduction, reset $0AA6 to 0 and released the joypad; the party NPCs take their final positions and the player can walk.
 
 - **Set:** na49_lance, na49_kara, na49_lily and na49_erik leave their wait and set their interact handlers and final positions.
-- **Clear:** The four NPCs keep waiting; the joypad is locked ($CFFC).
+- **Clear:** The four NPCs keep waiting; the joypad is locked ($CFF0).
 - **Evidence:**
   - extracted/nazca/neils_cottage/na49_neil.asm:70 {383286}
   - extracted/nazca/neils_cottage/na49_lance.asm:31 {385394}
@@ -376,7 +376,7 @@ Lilly's realization about Cygnus ('I've got it') is finished; the other party me
   - extracted/nazca/nazca/na4B_lance.asm:37 {388834}
   - extracted/nazca/nazca/na4B_erik.asm:33 {389681}
 
-Notes: Lilly locks $CFFC at na4B_lily.asm line 40 (ROM offset 389165) before the speech; Neil unlocks it at na4B_neil.asm line 35 (ROM offset 387197) after $0A.
+Notes: Lilly locks $CFF0 at na4B_lily.asm line 40 (ROM offset 389165) before the speech; Neil unlocks it at na4B_neil.asm line 35 (ROM offset 387197) after $0A.
 
 Sites (5):
 
@@ -423,7 +423,7 @@ Index 10, byte `$0A01` mask `$04`, D1 scene scratch, scope: scenes $4B, grade **
 
 Lilly's remark about where to look ('Look where the rocks are...') is finished; Neil unlocks the joypad and runs the quiz.
 
-- **Set:** na4B_neil leaves its wait at :31, restores the frame, unlocks $CFFC and runs code_05E8CB (the quiz).
+- **Set:** na4B_neil leaves its wait at :31, restores the frame, unlocks $CFF0 and runs code_05E8CB (the quiz).
 - **Clear:** Neil waits.
 - **Evidence:**
   - extracted/nazca/nazca/na4B_lily.asm:55 {389210}
@@ -513,7 +513,7 @@ Index 15, byte `$0A01` mask `$80`, D1 scene scratch, scope: scenes $4B, grade **
 
 The player inspected the buried tile after Neil reached the left foot; the tile's main script starts the final scene.
 
-- **Set:** na4B_buried_tile leaves its wait at :28, locks $EFFC, runs the COLDATA tint loop (8 steps of 31 ticks), prints Erik's alarm and sets $0C.
+- **Set:** na4B_buried_tile leaves its wait at :28, locks $EFF0, runs the COLDATA tint loop (8 steps of 31 ticks), prints Erik's alarm and sets $0C.
 - **Clear:** The tile stays idle.
 - **Evidence:**
   - extracted/nazca/nazca/na4B_buried_tile.asm:59 {386743}

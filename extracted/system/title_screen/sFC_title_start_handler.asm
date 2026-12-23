@@ -2,7 +2,7 @@
 ; 
 ; Two actor-defs share one poll loop. sFC_title_start_handler is spawned with sFC_title_intro by scene_FC_actors (the title scene $FC list) and first waits WaitWord $021B = 540 ticks (~9 s) so the intro's opening seconds cannot be skipped. sFC_title_start_poll polls at once; it is spawned in the actor lists of the four prologue scenes ($8C-$8F, next to pr8C_prologue1/5, pr8D_prologue2, pr8E_prologue3 and pr8F_prologue4), so Start skips the prologue slides as well.
 ; 
-; Both variants first mask nearly every button out of joypadCurrent (joypadMaskStd |= $FFFC; vanilla $FFF0, widened by transforms.json) and then poll with COP BranchIfPressed #$1001. In that mask word bit 0 is not a button: it makes the handler test joypadRaw instead of joypadCurrent (see docs/cop/families/input.md, BranchIfPressed), which is how Start ($1000) still gets through the mask. R is not tested.
+; Both variants first mask nearly every button out of joypadCurrent (joypadMaskStd |= $FFF0) and then poll with COP BranchIfPressed #$1001. In that mask word bit 0 is not a button: it makes the handler test joypadRaw instead of joypadCurrent (see docs/cop/families/input.md, BranchIfPressed), which is how Start ($1000) still gets through the mask. R is not tested.
 ; 
 ; On Start, TitleToDiaryTransition sets transitionBrightness = 0 and the transition parameters (gfxCacheIdxB = 0: speed 0; gfxCacheIdxA = 1: exit type 1 = instant blank, enter type 0 = graduated fade), queues scene $FA at ($0100,$0370) with COP QueueMapChange, yields one frame, runs one VBlankWaitAndJoypad with DP forced to $0000, and then holds INIDISP = $00 (force blank) every frame until the scene change replaces the actor.
 ---------------------------------------------

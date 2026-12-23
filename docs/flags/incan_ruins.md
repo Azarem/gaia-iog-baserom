@@ -515,7 +515,7 @@ Index 50, byte `$0A06` mask `$04`, D2 story / world events, scope: everywhere, g
 Will heard the statue sing at Larai Cliff and received the Wind Melody item (item $08).
 
 - **Set:** ir1D_wind_melody dies at spawn.
-- **Clear:** The actor waits for the player at exactly pixel (0050,0170), locks the joypad ($EFFC), plays music #1B and sound #16, prints the statue-singing text, waits for APUIO1 = $FF, grants item #08 and then sets the flag; if the inventory is full it prints the 'full' text and dies without setting it, so the scene repeats it on the next visit.
+- **Clear:** The actor waits for the player at exactly pixel (0050,0170), locks the joypad ($EFF0), plays music #1B and sound #16, prints the statue-singing text, waits for APUIO1 = $FF, grants item #08 and then sets the flag; if the inventory is full it prints the 'full' text and dies without setting it, so the scene repeats it on the next visit.
 - **Evidence:**
   - extracted/incan_ruins/larai_cliff/ir1D_wind_melody.asm:20 {640380}
   - extracted/incan_ruins/larai_cliff/ir1D_wind_melody.asm:49 {640452}

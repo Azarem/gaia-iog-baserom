@@ -284,7 +284,7 @@ Index 174, byte `$0A15` mask `$40`, D2 story / world events, scope: everywhere, 
 The arrival talk in the vacant hut has played (Kara: 'No one here... The village looks abandoned.' Erik: 'That's good. We can rest if we want.').
 
 - **Set:** Scene 173: Kara stands at tile (07,08) with the 'Let's rest today' handler; Erik stands at tile (07,0A) (Hamlet takes its own standing branch); the talk does not replay.
-- **Clear:** Scene 173: Kara plays the talk (player lock $CFFC, +8 on the player's actor word $14) and sets the flag; Erik and Hamlet wait for it, then walk.
+- **Clear:** Scene 173: Kara plays the talk (player lock $CFF0, +8 on the player's actor word $14) and sets the flag; Erik and Hamlet wait for it, then walk.
 - **Requires:** `nv_party_house_search_started`
 - **Excludes:** `nv_hamlet_cutscene_done`
 - **Evidence:**
@@ -417,7 +417,7 @@ The Hamlet scene is over: the pig 'jumped into the fire', Will's mother's voice 
   - extracted/native_village/vacant_hut/nvAD_hamlet.asm:13 {560145}
   - plans/extracted-audit/mesen2-results/FR40_20261106.md:572 (FL32-35)
 
-Notes: Set by the effect actor (code_088755 path code_08879C) after it moves, then TRB $CFFC (unlock) and Die. The player stays locked from scene entry (Kara's TSB $CFFC at {557408}) until this flag is set. Name from the dialog.
+Notes: Set by the effect actor (code_088755 path code_08879C) after it moves, then TRB $CFF0 (unlock) and Die. The player stays locked from scene entry (Kara's TSB $CFF0 at {557408}) until this flag is set. Name from the dialog.
 
 Sites (8):
 

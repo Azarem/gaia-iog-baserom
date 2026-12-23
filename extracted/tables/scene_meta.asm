@@ -344,7 +344,7 @@ scene_meta_0002 [
 
 scene_meta_0003 [
   display-mode < #01 >   ;00
-  music < #1C, #00, @bgm_lively_city_by_the_sea >   ;01
+  music < #1D, #00, @bgm_lively_city_by_the_sea >   ;01
   tilemap < #01, @map_sc03 >   ;02
   tilemap < #02, @map_southcape_interior_effect >   ;03
   palette < #00, #70, #10, @pal_southcape_interior_2 >   ;04
@@ -358,7 +358,7 @@ scene_meta_0003 [
 
 scene_meta_0004 [
   display-mode < #01 >   ;00
-  music < #1C, #00, @bgm_lively_city_by_the_sea >   ;01
+  music < #1D, #00, @bgm_lively_city_by_the_sea >   ;01
   palette < #00, #70, #10, @pal_southcape_interior_2 >   ;02
   tilemap < #01, @map_sc04 >   ;03
   tilemap < #02, @map_sc04_effect >   ;04
@@ -367,7 +367,7 @@ scene_meta_0004 [
 
 scene_meta_0005 [
   display-mode < #01 >   ;00
-  music < #1C, #00, @bgm_lively_city_by_the_sea >   ;01
+  music < #1D, #00, @bgm_lively_city_by_the_sea >   ;01
   palette < #00, #70, #10, @pal_southcape_interior >   ;02
   tilemap < #01, @map_sc05 >   ;03
   tilemap < #02, @map_southcape_interior_effect >   ;04
@@ -379,7 +379,7 @@ scene_meta_0005 [
 
 scene_meta_0006 [
   display-mode < #01 >   ;00
-  music < #1C, #00, @bgm_lively_city_by_the_sea >   ;01
+  music < #1D, #00, @bgm_lively_city_by_the_sea >   ;01
   music < #1B, #01, @bgm_no_music >   ;02
   palette < #00, #70, #10, @pal_southcape_interior_3 >   ;03
   tilemap < #01, @map_sc06 >   ;04
@@ -404,7 +404,7 @@ scene_meta_0006 [
 
 scene_meta_0007 [
   display-mode < #01 >   ;00
-  music < #1C, #00, @bgm_lively_city_by_the_sea >   ;01
+  music < #1D, #00, @bgm_lively_city_by_the_sea >   ;01
   palette < #00, #70, #10, @pal_southcape_interior >   ;02
   tilemap < #01, @map_sc07 >   ;03
   tilemap < #02, @map_southcape_interior_effect >   ;04
@@ -413,7 +413,7 @@ scene_meta_0007 [
 
 scene_meta_0008 [
   display-mode < #01 >   ;00
-  music < #1C, #00, @bgm_lively_city_by_the_sea >   ;01
+  music < #1D, #00, @bgm_lively_city_by_the_sea >   ;01
   bitmap < #00, #10, #00, @gfx_southcape_interior, #00 >   ;02
   bitmap < #00, #10, #10, @gfx_southcape_effect, #00 >   ;03
   palette < #00, #70, #10, @pal_southcape_interior_2 >   ;04
@@ -606,7 +606,7 @@ scene_meta_001A [
 
 scene_meta_001B [
   display-mode < #05 >   ;00
-  music < #06, #00, @bgm_descent_into_darkness >   ;01
+  music < #04, #00, @bgm_descent_into_darkness >   ;01
   bitmap < #00, #10, #00, @gfx_cave, #00 >   ;02
   palette < #00, #70, #10, @pal_cave >   ;03
   tileset < #00, #20, #00, #01, @set_cave >   ;04
@@ -1005,7 +1005,7 @@ scene_meta_003B [
 
 scene_meta_003C [
   display-mode < #05 >   ;00
-  music < #04, #00, @bgm_ominous_whispers >   ;01
+  music < #06, #00, @bgm_ominous_whispers >   ;01
   bitmap < #00, #10, #00, @gfx_cave, #00 >   ;02
   palette < #00, #70, #10, @pal_cave_dark >   ;03
   tileset < #00, #20, #00, #01, @set_cave >   ;04
@@ -1052,7 +1052,7 @@ scene_meta_0040 [
 ]
 
 scene_meta_0041 [
-  display-mode < #11 >   ;00
+  display-mode < #00 >   ;00
   music < #06, #00, @bgm_descent_into_darkness >   ;01
   bitmap < #00, #10, #00, @gfx_mine, #00 >   ;02
   bitmap < #00, #10, #10, @gfx_mine, #00 >   ;03
@@ -3016,7 +3016,7 @@ scene_meta_00FB [
 
 scene_meta_00FC [
   display-mode < #25 >   ;00
-  music < #1F, #00, @bgm_illusion_of_gaia >   ;01
+  music < #14, #00, @bgm_illusion_of_gaia >   ;01
   bitmap < #00, #20, #00, @gfx_title, #00 >   ;02
   palette < #00, #20, #00, @pal_title >   ;03
   tileset < #00, #20, #00, #01, @set_title >   ;04

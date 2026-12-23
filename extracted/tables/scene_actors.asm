@@ -901,8 +901,7 @@ scene_default_actors [
 ; Scene $00: empty list ($FF) and empty title ($CA). No actors, so no player is spawned.
 
 scene_00_actors [
-  #FF
-]!
+]
 
 scene_01_actors [
   actor-spawn < #29, #2F, #02, @player_character.PlayerCharacterDef >   ;00
@@ -3371,8 +3370,7 @@ scene_9D_actors [
 ]
 
 scene_9F_actors [
-  #FF
-]!
+]
 
 scene_A0_actors [
   actor-spawn < #05, #0A, #00, @player_character.PlayerCharacterDef >   ;00
@@ -5018,11 +5016,11 @@ scene_02_actors_value `Seaside Cave`
 
 scene_03_actors_value `Lance's House`
 
-scene_04_actors_value `Erik's House`
+scene_04_actors_value `Erik's House `
 
-scene_05_actors_value `Seth's House`
+scene_05_actors_value `Seth's House `
 
-scene_06_actors_value `Will's House`
+scene_06_actors_value `Will's House `
 
 scene_07_actors_value ``
 
@@ -5030,9 +5028,9 @@ scene_08_actors_value `School`
 
 scene_09_actors_value ``
 
-scene_0A_actors_value `Edward's Castle`
+scene_0A_actors_value `Edward's Castle `
 
-scene_0B_actors_value `Edward's Prison`
+scene_0B_actors_value `Edward's Prison `
 
 scene_0C_actors_value ``
 
@@ -5110,7 +5108,7 @@ scene_30_actors_value ``
 
 scene_31_actors_value ``
 
-scene_32_actors_value `City of Freejia`
+scene_32_actors_value `City of Freejia `
 
 scene_33_actors_value ``
 
@@ -5154,11 +5152,11 @@ scene_46_actors_value ``
 
 scene_47_actors_value ``
 
-scene_49_actors_value `Neil's Cottage`
+scene_49_actors_value `Neil's Cottage `
 
 scene_4A_actors_value ``
 
-scene_4B_actors_value `Nazca Plain`
+scene_4B_actors_value `Nazca Plain `
 
 scene_4C_actors_value `Sky Garden`
 
@@ -5312,7 +5310,7 @@ scene_9B_actors_value ``
 
 scene_9C_actors_value ``
 
-scene_9D_actors_value `Shrine`
+scene_9D_actors_value `Shrine `
 
 scene_9F_actors_value ``
 

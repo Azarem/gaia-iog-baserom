@@ -19,7 +19,7 @@ Index 41, byte `$0A05` mask `$02`, D2 story / world events, scope: everywhere, g
 The mansion's entrance narration ('When I awoke, I was standing in the entrance to a strange mansion.') has been shown.
 
 - **Set:** sE9_mansion_intro skips the narration and goes straight to its per-frame exit-zone loop (code_08FC92).
-- **Clear:** sE9_mansion_intro writes CGADSUB = $21, sets the flag, locks the joypad ($EFFC), waits #1D, prints the narration, releases the lock and falls into the same loop.
+- **Clear:** sE9_mansion_intro writes CGADSUB = $21, sets the flag, locks the joypad ($EFF0), waits #1D, prints the narration, releases the lock and falls into the same loop.
 - **Runtime:** FR40_20261106: FL32-39 scene $E9 set: Scene $E9: arrival free (mask $0000, moves d+0+18 u+0+0 l+0+0 r+0+0) | clear: Scene $E9: The arrival locks the joypad (joypadMaskStd $065A = $EFF0) for 21 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/mansion/mansion/sE9_mansion_intro.asm:25 {588924}

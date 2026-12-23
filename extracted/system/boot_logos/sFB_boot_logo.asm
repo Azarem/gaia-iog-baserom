@@ -26,7 +26,7 @@
 ; 
 ; === NOTES ===
 ; 
-; The joypad mask in the ROM is $FFFC (db-us/transforms.json rewrites $FFF0 to $FFFC for this block), which hides every pad bit including Start and Select, so no logo can be skipped. TM = $10 is bit 4, the OBJ layer; it puts no BG on the main screen.
+; The joypad mask is $FFF0, which hides every pad bit including Start and Select, so no logo can be skipped. TM = $10 is bit 4, the OBJ layer; it puts no BG on the main screen.
 ---------------------------------------------
 
 ?INCLUDE 'system_strings'
@@ -56,7 +56,7 @@ sFB_boot_logo [
     LDA #$10              ; TM = $10: only the sprite layer (bit 4 = OBJ) on the main screen, no BG
     STA $TM
     REP #$20
-    LDA #$FFF0            ; Joypad mask: the ROM has $FFF0 and transforms.json widens it, hiding every pad bit incl. Start and Select
+    LDA #$FFF0            ; Joypad mask, hiding every pad bit incl. Start and Select
     TSB $joypadMaskStd
     SEP #$20
     LDA $STAT78           ; STAT78 ($213F): PPU2 version and refresh rate

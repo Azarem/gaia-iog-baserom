@@ -6,6 +6,8 @@
 ; to a new hiding position.
 ---------------------------------------------
 
+?BANK 0B
+
 ?INCLUDE 'hardware_math'
 ?INCLUDE 'math_lookup_tables'
 
@@ -57,7 +59,7 @@ mtA0_skulker_ns [
     INC 
     STA $24
     STZ $08
-    JSR $&sub2_0B9CE8
+    JSR $&code_0B9CE8
     CLC 
     ADC $7F100C, X
     STA $14
@@ -154,7 +156,7 @@ mtA0_skulker_ew [
     INC 
     STA $24
     STZ $08
-    JSR $&sub2_0B9CE8
+    JSR $&code_0B9CE8
     CLC 
     ADC $7F100C, X
     STA $16
@@ -204,28 +206,28 @@ mtA0_skulker_ew [
 } >
 ]
 
-sub2_0B9CE8 {
+code_0B9CE8 {
     LDA $orbitAngle, X
     TAY 
     SEP #$20
     CLC 
     LDA $&math_lookup_tables.sine_table_8bit, Y
-    BPL loc2_0B9CF9
+    BPL loc_0B9CF9
     EOR #$FF
     INC 
     SEC 
 
-  loc2_0B9CF9:
+  loc_0B9CF9:
     XBA 
     LDA $orbitDiameter, X
     JSL $@hardware_math.Multiply8x8Unsigned
     REP #$20
     XBA 
     AND #$00FF
-    BCC loc2_0B9D0E
+    BCC loc_0B9D0E
     EOR #$FFFF
     INC 
 
-  loc2_0B9D0E:
+  loc_0B9D0E:
     RTS 
 }

@@ -21,7 +21,7 @@ Back to the [overview](README.md). 52 record(s), 0 scratch row(s). Prefix `sc`.
 | $0003 (3) | $0A00 / $08 | D1 | `sc_house_kara_second_line_req` | scenes $06 actors sc06_kara_return,sc06_lily | handshake, cutscene-stage | VERIFIED-STATIC | Kara has printed her second departure line (dialogstring_04AA0D); Lily answers. |
 | $0004 (4) | $0A00 / $10 | D1 | `sc_cave_exit_lock_active` | scenes $02 | gate-open, cutscene-stage | VERIFIED-RUNTIME | The friends' chain after Erik's news is running; the cave exit tile only answers with Lance's 'Going home already?' line. |
 | $0004 (4) | $0A00 / $10 | D1 | `sc_house_lola_line_ack` | scenes $06 actors sc06_bill,sc06_hamlet,sc06_kara,sc06_lola,sc06_main_soldier,sc06_wills_pet | handshake, cutscene-stage | VERIFIED-RUNTIME | Lola has printed her opera line downstairs; the arrest chain (Bill's scream, Kara, the soldier and the pet) starts. |
-| $0004 (4) | $0A00 / $10 | D1 | `sc_house_lily_talk_depart_req` | scenes $06 actors sc06_kara_return,sc06_lily | once-latch, handshake, cutscene-stage | VERIFIED-STATIC | Phase 1: Will has talked to Lily once after her arrival; her interact handler changes. Phase 2: Will answered Yes to Lily's 'Are you ready to go?' and the joypad is locked ($EFFC); the departure scene starts. |
+| $0004 (4) | $0A00 / $10 | D1 | `sc_house_lily_talk_depart_req` | scenes $06 actors sc06_kara_return,sc06_lily | once-latch, handshake, cutscene-stage | VERIFIED-STATIC | Phase 1: Will has talked to Lily once after her arrival; her interact handler changes. Phase 2: Will answered Yes to Lily's 'Are you ready to go?' and the joypad is locked ($EFF0); the departure scene starts. |
 | $0005 (5) | $0A00 / $20 | D1 | `sc_cave_demo_request_ack` | scenes $02 | handshake, cutscene-stage | VERIFIED-RUNTIME | Will sat down at the cave table (player at X $0078, Y $0090) and the friends asked him to show his power. |
 | $0005 (5) | $0A00 / $20 | D1 | `sc_house_scream_dialog_ack` | scenes $06 actors sc06_bill,sc06_lola | handshake | VERIFIED-RUNTIME | Bill's 'A scream from downstairs!' text has finished; Lola reacts. |
 | $0006 (6) | $0A00 / $40 | D1 | `sc_cave_statue_moved_ack` | scenes $02 | handshake, cutscene-stage, puzzle-state | VERIFIED-RUNTIME | The statue object spawned after Seth (e_sc02_actor_04B051, pushed by Will's power) has moved from its stored position; Lance says 'It moved!!'. |
@@ -155,7 +155,7 @@ Index 1, byte `$0A00` mask `$02`, D1 scene scratch, scope: scenes $06 actors sc0
 
 Will has talked to Kara in the house after the castle visit.
 
-- **Set:** While $25 is clear, sc06_lily leaves WaitOnFlagByte(#01, #01), locks the joypad ($CFFC) and walks in, and sc06_kara_return moves on to its WaitOnFlagByte(#02, #01).
+- **Set:** While $25 is clear, sc06_lily leaves WaitOnFlagByte(#01, #01), locks the joypad ($CFF0) and walks in, and sc06_kara_return moves on to its WaitOnFlagByte(#02, #01).
 - **Clear:** Both actors keep waiting; the door-block actor e_sc06_actor_04AF48 keeps the front door shut.
 - **Requires:** $0021 (33), $0025 (37)
 - **Evidence:**
@@ -401,7 +401,7 @@ Will has talked to Grandpa Bill upstairs during the evening opera; Lola starts h
   - extracted/south_cape/wills_house/sc06_lola.asm:37 {301211}
   - plans/extracted-audit/mesen2-results/FR10_20261104.md:130 (section)
 
-Notes: Producer: Bill's interact handler code_0493F5, which also locks the joypad ($CFFC) after printing dialogstring_0494B1. The whole evening chain ($04 onward) therefore starts with Will talking to Bill.
+Notes: Producer: Bill's interact handler code_0493F5, which also locks the joypad ($CFF0) after printing dialogstring_0494B1. The whole evening chain ($04 onward) therefore starts with Will talking to Bill.
 
 Sites (6):
 
@@ -510,7 +510,7 @@ Sites (11):
 
 Index 4, byte `$0A00` mask `$10`, D1 scene scratch, scope: scenes $06 actors sc06_kara_return,sc06_lily, grade **VERIFIED-STATIC**.
 
-Phase 1: Will has talked to Lily once after her arrival; her interact handler changes. Phase 2: Will answered Yes to Lily's 'Are you ready to go?' and the joypad is locked ($EFFC); the departure scene starts.
+Phase 1: Will has talked to Lily once after her arrival; her interact handler changes. Phase 2: Will answered Yes to Lily's 'Are you ready to go?' and the joypad is locked ($EFF0); the departure scene starts.
 
 - **Set:** Phase 1: sc06_lily leaves WaitOnFlagByte(#04, #01) at 306056 and switches its interact handler to code_04ABE4. Phase 2: sc06_kara_return leaves WaitOnFlagByte(#04, #01) at 304804 and sc06_lily leaves its wait at 306089; both start walking.
 - **Clear:** Phase 1: Lily keeps the first handler code_04ABDC, which prints dialogstring_04AD69 and sets the flag. Phase 2: Both actors keep waiting; Lily's handler code_04ABE9 offers the Yes/No question again.
@@ -634,7 +634,7 @@ Bill has said 'It's that girl screaming!!' and unlocked the joypad; Lola leaves 
   - extracted/south_cape/wills_house/sc06_lola.asm:53 {301263}
   - plans/extracted-audit/mesen2-results/FR10_20261104.md:130 (section)
 
-Notes: Producer: sc06_bill after dialogstring_04956D (it also clears its interact handler and the $CFFC joypad lock).
+Notes: Producer: sc06_bill after dialogstring_04956D (it also clears its interact handler and the $CFF0 joypad lock).
 
 Sites (2):
 
@@ -649,7 +649,7 @@ Index 7, byte `$0A00` mask `$80`, D1 scene scratch, scope: scenes $02, grade **V
 
 Will talked to Lance after the statue moved; Lance starts the card trick.
 
-- **Set:** sc02_lance leaves WaitOnFlagByte(#07, #01), locks the joypad ($CFFC), spawns four card actors (sc02_card.code_04AFBF), prints dialogstring_04B2F0 and unlocks.
+- **Set:** sc02_lance leaves WaitOnFlagByte(#07, #01), locks the joypad ($CFF0), spawns four card actors (sc02_card.code_04AFBF), prints dialogstring_04B2F0 and unlocks.
 - **Clear:** Lance keeps the handler code_04B1BB, which prints dialogstring_04B27E and sets the flag.
 - **Runtime:** FR10_20261104: FR10 set: set 1 time(s) in scene $02, first at frame 8442 with the player at (96,160), by the COP at ROM offset 307647 (south_cape/coastal_cave/sc02_lance.asm:160) (O)
 - **Evidence:**
@@ -836,7 +836,7 @@ Will talked to Lola after the arrest scene (dialogstring_049B18: the viaduct und
   - extracted/south_cape/wills_house/sc06_bill.asm:96 {299864}
   - plans/extracted-audit/mesen2-results/FR10_20261104.md:130 (section)
 
-Notes: Producer: Lola's interact handler code_0499C5 (locks the joypad with TSB $CFFC at 301516, then sets the flag).
+Notes: Producer: Lola's interact handler code_0499C5 (locks the joypad with TSB $CFF0 at 301516, then sets the flag).
 
 Sites (2):
 
@@ -859,7 +859,7 @@ Lance has said 'Seth. Let's play one more game.' and released the joypad; the ch
   - extracted/south_cape/coastal_cave/sc02_seth.asm:103 {308557}
   - plans/extracted-audit/mesen2-results/FR10_20261104.md:130 (section)
 
-Notes: Producer: sc02_lance; the same pass clears $04 (exit lock) and TRBs the $CFFC joypad mask.
+Notes: Producer: sc02_lance; the same pass clears $04 (exit lock) and TRBs the $CFF0 joypad mask.
 
 Sites (2):
 
@@ -900,7 +900,7 @@ Index 16, byte `$0A02` mask `$01`, D2 story / world events, scope: scenes $08, g
 The opening lesson in the South Cape church is over: Lance, Seth and Erik are gone from the classroom on later loads and the priest stands as a plain NPC.
 
 - **Set:** Lance, Erik and Seth die at spawn (sc08_lance.asm:14 {298280}, sc08_erik.asm:15 {298392}, sc08_seth.asm:13 {298353}) and the priest skips the lesson (sc08_priest.asm:21 {297626}).
-- **Clear:** The priest locks the joypad ($CFFC) and runs the lesson; Lance is a solid NPC; Erik and Seth wait on the flag (sc08_erik.asm:16 {298398}, sc08_seth.asm:14 {298359}) and leave when the priest sets it.
+- **Clear:** The priest locks the joypad ($CFF0) and runs the lesson; Lance is a solid NPC; Erik and Seth wait on the flag (sc08_erik.asm:16 {298398}, sc08_seth.asm:14 {298359}) and leave when the priest sets it.
 - **Proposed by:** FL20, FL30
 - **Runtime:** FR10_20261104: FL20-01,FL31-03,FL30-05,FL30-07 set: set 1 time(s) in scene $08, first at frame 2919 with the player at (80,160), by the COP at ROM offset 297683 (south_cape/church/sc08_priest.asm:45); FL20-01 set: Set by the COP at ROM offset 297683 (actor entry 84:8AD3) 1090 frames after the lesson dialog starts; scene $08 then loads with the joypad free and only the priest ... | clear: Scene $08 locks the joypad ($CFF0 stored by sc08_priest at offset 297638) at arrival and runs the lesson; Erik's TRB at offset 298444 releases the lock 1412 frames after ...; FL32-20 set: Scene $08: arrival free (mask $0000, moves d+0+16 u+0+0 l-128+80 r+24+0) | clear: Scene $08: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 29 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Queue:** FL20-01, FL10-19, FL31-03
@@ -937,7 +937,7 @@ Index 17, byte `$0A02` mask `$02`, D2 story / world events, scope: everywhere, g
 The jar-throwing scene at Seth's front door has started once.
 
 - **Set:** sc01_jar_door dies at spawn (code_048A46).
-- **Clear:** sc01_jar_door draws its door metatiles and waits for the player at X $0078, Y $025E; there it sets the flag, locks the joypad ($CFFC) for $1D ticks, plays sound #1E and the jar sprite move (StageSpriteMoveY #3F), unlocks and prints dialogstring_048A48 ('a jar came flying out!').
+- **Clear:** sc01_jar_door draws its door metatiles and waits for the player at X $0078, Y $025E; there it sets the flag, locks the joypad ($CFF0) for $1D ticks, plays sound #1E and the jar sprite move (StageSpriteMoveY #3F), unlocks and prints dialogstring_048A48 ('a jar came flying out!').
 - **Runtime:** FR10_20261104: FR10 scene $01 set: set 1 time(s) in scene $01, first at frame 4170 with the player at (112,590), by the COP at ROM offset 297490 (south_cape/south_cape/sc01_jar_door.asm:26) (O)
 - **Evidence:**
   - extracted/south_cape/south_cape/sc01_jar_door.asm:18 {297473}
@@ -1033,7 +1033,7 @@ Index 21, byte `$0A02` mask `$20`, D2 story / world events, scope: everywhere, g
 The coastal-cave arrival narration has been shown once.
 
 - **Set:** sc02_entry skips the narration, the joypad lock and the wait and goes straight to its exit-tile watcher (code_04BE57).
-- **Clear:** sc02_entry sets the flag, locks the joypad ($CFFC), waits $1D ticks, prints dialogstring_04BE87, unlocks and then falls into the same exit-tile watcher.
+- **Clear:** sc02_entry sets the flag, locks the joypad ($CFF0), waits $1D ticks, prints dialogstring_04BE87, unlocks and then falls into the same exit-tile watcher.
 - **Runtime:** FR10_20261104: FR10 scene $02 set: set 1 time(s) in scene $02, first at frame 6555 with the player at (120,192), by the COP at ROM offset 310849 (south_cape/coastal_cave/sc02_entry.asm:19); FL32-20 scene $02 set: Scene $02: arrival free (mask $0000, moves d+0+16 u+0+0 l+536+480 r+0+0) | clear: Scene $02: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 29 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/south_cape/coastal_cave/sc02_entry.asm:18 {310843}
@@ -1100,7 +1100,7 @@ Index 23, byte `$0A02` mask `$80`, D2 story / world events, scope: everywhere, g
 The 'It was already dark by the time Will left the cave' narration has been shown once.
 
 - **Set:** sc01_house_intro ignores the tile at X $0298, Y $02C0.
-- **Clear:** With $16 set, the actor sets the flag, locks the joypad ($CFFC), waits $1D ticks, prints dialogstring_04BE05 and unlocks.
+- **Clear:** With $16 set, the actor sets the flag, locks the joypad ($CFF0), waits $1D ticks, prints dialogstring_04BE05 and unlocks.
 - **Requires:** `sc_cave_kara_news_done`
 - **Runtime:** FR10_20261104: FR10 scene $01 set: set 1 time(s) in scene $01, first at frame 9817 with the player at (656,688), by the COP at ROM offset 310528 (south_cape/south_cape/sc01_house_intro.asm:81) (O)
 - **Evidence:**
@@ -1197,7 +1197,7 @@ Index 29, byte `$0A03` mask `$20`, D2 story / world events, scope: everywhere, g
 The 'And the next morning something began to happen...' narration has been shown after the dinner night.
 
 - **Set:** sc06_monologue dies at spawn.
-- **Clear:** With $1C set, sc06_monologue locks the joypad ($CFFC) at spawn, waits $3B ticks, sets the flag, prints dialogstring_04A582 and unlocks.
+- **Clear:** With $1C set, sc06_monologue locks the joypad ($CFF0) at spawn, waits $3B ticks, sets the flag, prints dialogstring_04A582 and unlocks.
 - **Requires:** `sc_dinner_night_passed`
 - **Runtime:** FR10_20261104: FR10 scene $06 set: set 1 time(s) in scene $06, first at frame 16106 with the player at (160,120), by the COP at ROM offset 304317 (south_cape/wills_house/sc06_monologue.asm:53) (O)
 - **Evidence:**
@@ -1354,7 +1354,7 @@ Lola's Melody (item $09) is in Will's inventory and Lola has played the 'You've 
   - extracted/tables/system_strings.asm:20
   - plans/extracted-audit/mesen2-results/FR10_20261104.md:130 (section)
 
-Notes: Writer: sc06_lola code_049985, reached when BranchIfHasItem(#09) finds the item in the inventory; it locks the joypad ($FFFC), sets the flag, plays music #19 and prints dialogstring_049D29, then unlocks after music #1C. Item $09 = Lola's Melody (system_strings.asm:20). The shipped sc01_guard header calls the flag the Edward Castle summons; the code ties it to the melody, which Lola gives in the same dialog as the letter (dialogstring_049BE5). Name from dialogstring_049D29.
+Notes: Writer: sc06_lola code_049985, reached when BranchIfHasItem(#09) finds the item in the inventory; it locks the joypad ($FFF0), sets the flag, plays music #19 and prints dialogstring_049D29, then unlocks after music #1C. Item $09 = Lola's Melody (system_strings.asm:20). The shipped sc01_guard header calls the flag the Edward Castle summons; the code ties it to the melody, which Lola gives in the same dialog as the letter (dialogstring_049BE5). Name from dialogstring_049D29.
 
 Sites (5):
 
@@ -1384,7 +1384,7 @@ Kara's first conversation with Will in the house is finished and the joypad is r
   - plans/extracted-audit/mesen2-results/FR10_20261104.md:130 (section)
   - plans/extracted-audit/mesen2-results/FR40_20261106.md:537 (FL32-20)
 
-Notes: Writer: sc06_kara after dialogstring_04A04C ('Anyway, is there a piano here?'), right after TRB $CFFC.
+Notes: Writer: sc06_kara after dialogstring_04A04C ('Anyway, is there a piano here?'), right after TRB $CFF0.
 
 Sites (3):
 
@@ -1411,7 +1411,7 @@ Lola has invited Will to the snail pie dinner upstairs.
   - extracted/south_cape/wills_house/sc06_bill.asm:23 {299656}
   - plans/extracted-audit/mesen2-results/FR10_20261104.md:130 (section)
 
-Notes: Writer: sc06_lola after dialogstring_049B82 ('Let's eat dinner...'), followed by TRB $CFFC. sc06_monologue runs the dinner narration that sets $1C when the player stands at exactly ($0008,$0210) (BranchIfPlayerAt); how the reload target ($0000,$0200) of Bill's QueueMapChange maps to that position is not traced.
+Notes: Writer: sc06_lola after dialogstring_049B82 ('Let's eat dinner...'), followed by TRB $CFF0. sc06_monologue runs the dinner narration that sets $1C when the player stands at exactly ($0008,$0210) (BranchIfPlayerAt); how the reload target ($0000,$0200) of Bill's QueueMapChange maps to that position is not traced.
 
 Sites (3):
 

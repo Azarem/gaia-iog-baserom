@@ -43,8 +43,8 @@
 ; - $CC AdvanceCursor: Move cursor forward by N tiles (1-byte operand)
 ; - $CD InsertRemoteString: Render a string from another bank (3-byte operand: address + bank)
 ; - $CE ClearBox: Clear box interior (keep border), reset cursor
-; - $CF WaitForButton: Wait for a button in mask $C040 (logical $8000/$4000/$0040) with a blinking cursor, then clear the box
-; - $D0 WaitForAnyInput: Wait for a button in mask $C040
+; - $CF WaitForButton: Wait for a button in mask $C080 (logical $8000/$4000/$0080) with a blinking cursor, then clear the box
+; - $D0 WaitForAnyInput: Wait for any button except Start and Select (mask $CFFF)
 ; - $D1 JumpToAddress: Set Y to new string address (2-byte operand)
 ; - $D2 SetSfx: Set per-character sound effect (1-byte operand)
 ; - $D3 OpenDefaultBox: Open standard 13×4 dialogue box at position (3, 17)
@@ -836,16 +836,16 @@ DialogCmd_ClearBox {
 ---------------------------------------------
 ; Wait for a confirm/cancel press with a blinking cursor indicator.
 ; 
-; Marks the button mask $C040 as consumed in joypadHeld (so a button already held when the command starts is ignored until released and pressed again), then loops WaitOneFrame until one of those bits appears in joypadCurrent. $C040 = logical bits $8000, $4000 and $0040, the confirm, cancel and item-palette buttons after the remap stage (see the diary-menu layouts and vblank_joypad); it excludes the attack bit $0080. While waiting it draws a blinking cursor via DrawDialogueCursor (carry set = animate). On a press, the pressed bits are stored in joypadHeld (consumed), the cursor is erased (carry clear), and DialogCmd_ClearBox prepares the next page.
+; Marks the button mask $C080 as consumed in joypadHeld (so a button already held when the command starts is ignored until released and pressed again), then loops WaitOneFrame until one of those bits appears in joypadCurrent. $C080 = logical bits $8000, $4000 and $0080 after the remap stage (see vblank_joypad). While waiting it draws a blinking cursor via DrawDialogueCursor (carry set = animate). On a press, the pressed bits are stored in joypadHeld (consumed), the cursor is erased (carry clear), and DialogCmd_ClearBox prepares the next page.
 
 DialogCmd_WaitForButton {
-    LDA #$C080            ; Mark mask $C040 consumed in joypadHeld: a button already held must be released and pressed again
+    LDA #$C080            ; Mark mask $C080 consumed in joypadHeld: a button already held must be released and pressed again
     TSB $joypadHeld
 
   loc_03E6AA:
     JSR $&WaitOneFrame
     LDA $joypadCurrent
-    AND #$C080            ; $C040 = logical bits $8000 | $4000 | $0040 (confirm, cancel, item palette); not the attack bit $0080
+    AND #$C080            ; $C080 = logical bits $8000 | $4000 | $0080
     BNE loc_03E6C1
     SEC                   ; SEC = animate blinking cursor, CLC = erase cursor
     JSR $&DrawDialogueCursor
@@ -864,18 +864,18 @@ DialogCmd_WaitForButton {
 }
 
 ---------------------------------------------
-; Wait for a press of any button in mask $C040 (see DialogCmd_WaitForButton).
+; Wait for a press of any button except Start and Select (mask $CFFF).
 ; 
-; Marks $C040 as consumed in joypadHeld, then loops WaitOneFrame until one of those bits appears in joypadCurrent. The pressed bits are stored in joypadHeld (consumed) and the command returns without drawing a cursor or clearing the box.
+; Marks $CFF0 as consumed in joypadHeld, then loops WaitOneFrame until one of those bits appears in joypadCurrent. The pressed bits are stored in joypadHeld (consumed) and the command returns without drawing a cursor or clearing the box.
 
 DialogCmd_WaitForAnyInput {
-    LDA #$CFF0            ; Mark mask $C040 consumed (needs a fresh press)
+    LDA #$CFF0            ; Mark mask $CFF0 consumed (needs a fresh press)
     TSB $joypadHeld
 
   loc_03E6D8:
     JSR $&WaitOneFrame
     LDA $joypadCurrent
-    AND #$CFFF            ; Poll the same $C040 logical bits
+    AND #$CFFF            ; Poll every bit except Start and Select (mask $CFFF)
     BEQ loc_03E6D8
     STA $joypadHeld
     RTS 

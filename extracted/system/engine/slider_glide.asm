@@ -12,7 +12,7 @@
 ; On a hit the trigger overwrites the player's entry pointer ($00/$02 of the player actor) with the matching SliderGlide routine and calls LockPlayerForGlide: $0E (the spawn record's type byte >> 1, InitActorFromSceneData mode 1) x 4 is stored as a frame countdown in the PLAYER's statsPtr ($7F0020), the player's velocity words are zeroed, D-pad input is masked (joypadMaskStd $0F00) and playerFlags $0800 is set. The player actor then runs that routine: once, $10 |= $2200 ($2000 = script-driven actor path, $0200 = ignore-enemy-contact flag (CombatCollision_InnerLoop mask $76E0) that RunAttackFlagSetup also sets) and $10 bit $0008 (collision-aware movement) is cleared; then every frame the player's X or Y is changed by 4 px directly (no collision test) until the countdown reaches 0: 4 x $0E frames = 16 px per $0E unit (a $0E of 0 would run 65,536 frames). There is no animation during the glide; the slide's looping frame stays on screen. Measured on a south trigger ($0E = 7) and a north trigger ($0E = 8): the player moves 112 px south in 28 frames or 128 px north in 32 frames, then the finish animation runs 16 frames (44 and 48 locked frames in total) and the player stands on a free row 7 or 8 tiles from the trigger, past a wall band of two solid rows with open and half-solid rows between them. The player's Y reaches the trigger row because the wall directly below that row stops the slide there, and a slide that has already ended (animation back to idle) fails the sprite-bank check and therefore does not fire. The east and west triggers of scene $62 measure the same way: the east trigger at X 520 glides the player 128 px east to X 648 and the west trigger at X 648 glides it 128 px west to X 520, 32 glide frames plus the 16-frame finish (48 locked frames), and the lateral window fires from trigger - 7 to trigger + $18 and not at - 8 or + 25. In scene $B5 the south trigger at (7, 30) glides 144 px in 52 locked frames and the north trigger at (7, 39) 160 px in 56 frames (lateral offsets 0, 8 and 16 all fire); the lower lateral edge of the north and south window is exact (X 97 fires, X 95 and 96 do not).
 ; Landing: clear $2000, stage the FINISH frame of the same slide ($14 west, $17 east, $11 north, $0E south), AnimOnce, then UnlockPlayerAfterGlide. That routine does what RunAttackCleanup does (clear $0200, consume the attack bit in joypadHeld, clear playerFlags $0002) plus clearing abilityDamageBonus ($09E0, the ability damage bonus that attack_ability_system sets for the slide), re-enabling collision-aware movement and un-masking joypadMaskStd, then RestorePlayerControl returns the player to PlayerIdleEntry.
 ; 
-; db-us/transforms.json (slider_glide) rewrites two vanilla constants: the attack-bit immediate (the vanilla ROM has a different bit, $0080 here after the button remap) and the joypadMaskStd consumption mask (ends in $FC here instead of the vanilla $F0). Comments here describe the post-transform values. Block is marked non-movable because of the tight $& coupling between triggers and glide routines.
+; baserom/player-input/InputMasks.patch.asm changes two constants of this block: the attack bit ($8000) and the joypadMaskStd mask ($CFF0). Block is marked non-movable because of the tight $& coupling between triggers and glide routines.
 ---------------------------------------------
 
 ?BANK 00
@@ -412,13 +412,13 @@ LockPlayerForGlide {
 
 UnlockPlayerAfterGlide {
     STZ $abilityDamageBonus ; Zero abilityDamageBonus ($09E0), the ability damage bonus set for the slide; the slide's own cleanup is skipped, so zero it here
-    LDA #$CFF0            ; Clear the consumed-button bits from joypadMaskStd (the mask differs from the vanilla ROM after the button remap)
+    LDA #$CFF0            ; Clear the consumed-button bits from joypadMaskStd
     TRB $joypadMaskStd
     LDA #$0008            ; $10 bit $0008 = collision-aware movement back on
     TSB $10
     LDA #$0200            ; Clear $0200 (ignore enemy contact, set by RunAttackFlagSetup)
     TRB $10
-    LDA #$8000            ; Consume the attack press in joypadHeld (the bit differs from the vanilla ROM after the button remap) so no new attack starts on exit
+    LDA #$8000            ; Consume the attack press in joypadHeld so no new attack starts on exit
     TSB $joypadHeld
     LDA #$0002            ; Clear playerFlags $0002 (body slam/charge attack flag)
     TRB $playerFlags

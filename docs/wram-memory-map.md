@@ -424,7 +424,7 @@ Two bitfield arrays provide the primary persistence mechanism for game state.
 
 Per-button remapping words. `VBlankWaitAndJoypad` reads the hardware pad from `joypadRaw`; the D-pad (`$0F00`) passes through, and for every other physical button that is pressed and whose remap word is nonzero, that word (an arbitrary 16-bit logical mask) is `TSB`'d into the remapped value, which becomes `joypadCurrent` and `joypadRaw`. A zero word makes the button vanish. The low nibble of a hardware read is always 0, so a word may use `$0008` / `$0004` as software-only logical buttons. The diary menu's Snd/Buttons tab edits these words.
 
-| Address | Size | Name | Physical button (hardware bit) | Vanilla default | This baserom (`system_init`) |
+| Address | Size | Name | Physical button (hardware bit) | Default (`system_init`) | With `InputMasks.patch.asm` |
 |---------|------|------|--------------------------------|-----------------|---------------------------------|
 | `$0DA6` | 2 | `remapR` | R (`$0010`) | `$0010` | `$0010` |
 | `$0DA8` | 2 | `remapL` | L (`$0020`) | `$0020` | `$0020` |
@@ -435,7 +435,7 @@ Per-button remapping words. `VBlankWaitAndJoypad` reads the hardware pad from `j
 | `$0DB2` | 2 | `remapStart` | Start (`$1000`) | `$1000` | `$1000` |
 | `$0DB4` | 2 | `remapSelect` | Select (`$2000`) | `$2000` | `$2000` |
 
-> Vanilla defaults are identity-mapped. **This baserom's** `system_init` writes the four face-button values in the last column (`db-us/transforms.json`), so physical **A** feeds logical `$8000` and `$0080`, physical **B** feeds `$4000` and `$0008`, physical **Y** the bit `$0040` and physical **X** the bit `$0004` (neither bit had an effect in the free field of scenes `$01` and `$0C`; the readers were not traced). The diary menu's Type 1 sets `remapA = $8000`, `remapB = $4000`, `remapX = 0`, `remapY = $0040`; Type 2 only sets `remapX = 0` (what Type 2 does with this baserom's defaults is unverified).
+> The defaults are identity-mapped. [`InputMasks.patch.asm`](../baserom/player-input/InputMasks.patch.asm) changes the four face-button words to the last column, so in a patched build physical **A** feeds logical `$8000` and `$0080`, physical **B** feeds `$4000` and `$0008`, physical **Y** the bit `$0040` and physical **X** the bit `$0004` (neither bit had an effect in the free field of scenes `$01` and `$0C`; the readers were not traced). The diary menu's Type 1 sets `remapA = $8000`, `remapB = $4000`, `remapX = 0`, `remapY = $0040`; Type 2 only sets `remapX = 0` (what Type 2 does with the patched defaults is unverified).
 
 ### 2.10 Actor Pool ($0DBC–$0FFF)
 

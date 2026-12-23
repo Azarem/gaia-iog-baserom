@@ -116,7 +116,7 @@ Called from all **five** trigger code paths after redirecting the player entry p
 
 1. **`$0E << 2`** (trigger parameter) → frame countdown stored in the **player’s** `$7F0020,X` (`statsPtr` reuse).
 2. Zero player **`$002C` / `$002E` / `$0008`** (velocity and wait).
-3. **`TSB $joypadMaskStd`** with **`$0F00`** (mask D-pad; post-`transforms.json` value in this baserom).
+3. **`TSB $joypadMaskStd`** with **`$0F00`** (mask D-pad).
 4. **`TSB $playerFlags`** with **`$0800`** (script/ability lock).
 
 ### UnlockPlayerAfterGlide — **live**
@@ -126,9 +126,9 @@ Called from all **five** trigger code paths after redirecting the player entry p
 Called from all **four** `SliderGlide*` routines when the countdown reaches zero.
 
 1. **`STZ $abilityDamageBonus`** (`$09E0` — ability damage bonus for the slide; the interrupted slide never runs its normal cleanup).
-2. **`TRB $joypadMaskStd`** with **`$CFFC`** (unmask consumed buttons; differs from vanilla after button remap — see `transforms.json` / block note).
+2. **`TRB $joypadMaskStd`** with **`$CFF0`** (unmask consumed buttons; changed by [`InputMasks.patch.asm`](../../../baserom/player-input/InputMasks.patch.asm)).
 3. Player **`$10`**: set bit **`$0008`**, clear bit **`$0200`**.
-4. **`TSB $joypadHeld`** with **`$0080`** (consume attack press — remapped attack bit in this baserom).
+4. **`TSB $joypadHeld`** with **`$8000`** (consume attack press).
 5. **`TRB $playerFlags`** with **`$0002`**.
 6. **`JSR $&RestorePlayerControl`**.
 

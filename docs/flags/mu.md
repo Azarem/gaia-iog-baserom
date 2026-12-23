@@ -251,7 +251,7 @@ The player has reached Neil's cell: Erik is told to step forward.
   - extracted/mu/mu_vampire_lair/mu67_neil_lily.asm:33 {436064}
   - extracted/mu/mu_vampire_lair/mu67_erik.asm:48 {434949}
 
-Notes: Producer: mu67_neil right after it locks the joypad ($FFFC) and waits #1D ticks; consumer: mu67_erik.
+Notes: Producer: mu67_neil right after it locks the joypad ($FFF0) and waits #1D ticks; consumer: mu67_erik.
 
 Sites (2):
 
@@ -390,7 +390,7 @@ Index 15, byte `$0A01` mask `$80`, D1 scene scratch, scope: scenes $66, grade **
 
 All six spirits have spoken and the player talked to Rama again: he offers the Mystic Statue and the finale runs.
 
-- **Set:** mu66_rama_spirits locks the joypad ($EFFC), flashes the palette, applies BG change #39, sets $0139, flashes again and queues a map change to scene $FD (global script index 2, source scene $66).
+- **Set:** mu66_rama_spirits locks the joypad ($EFF0), flashes the palette, applies BG change #39, sets $0139, flashes again and queues a map change to scene $FD (global script index 2, source scene $66).
 - **Clear:** Rama stays in his conversation loop.
 - **Evidence:**
   - extracted/mu/mu_altar_room/mu66_rama_spirits.asm:105 {433985}
@@ -678,7 +678,7 @@ Index 130, byte `$0A10` mask `$04`, D2 story / world events, scope: everywhere, 
 Will's remark on entering the altar room ('This looks like an ancient burial ground for the people of Mu.') has been shown.
 
 - **Set:** mu66_altar_dialog idles (SetEntryHere and RTL every frame) or dies when the player is inside tiles (20,00)-(30,10).
-- **Clear:** Outside that box the actor sets the flag, locks the joypad ($CFFC), waits #1D ticks, prints the remark and unlocks.
+- **Clear:** Outside that box the actor sets the flag, locks the joypad ($CFF0), waits #1D ticks, prints the remark and unlocks.
 - **Runtime:** FR40_20261106: FL32-29 scene $66 set: Scene $66: arrival free (mask $0000, moves d+0+16 u+0+0 l-40+0 r+40+0) | clear: Scene $66: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 21 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/mu/mu_altar_room/mu66_altar_dialog.asm:19 {433302}
@@ -701,7 +701,7 @@ Index 134, byte `$0A10` mask `$40`, D2 story / world events, scope: everywhere, 
 The player has walked into the lair and Erik has cried for help ('Heeeeelp!! Someone save me!!'): the vampire intro may start.
 
 - **Set:** Erik skips his trigger; both vampires (male and female) leave their wait and start the intro walk.
-- **Clear:** Erik waits for the player to enter tiles (01,13)-(0F,15), then locks the joypad ($EFFC), plays music #1B and shouts; the vampires wait.
+- **Clear:** Erik waits for the player to enter tiles (01,13)-(0F,15), then locks the joypad ($EFF0), plays music #1B and shouts; the vampires wait.
 - **Runtime:** FR22_20261105: FL25-09 scene $67 set: mu67_erik sets $86 (byte $0A10 bit 6) about 110 frames after the player enters tiles (01,13)-(0F,15) (lock, StartMusic, Erik's cry dialog). | clear: No clear observed. With $0502 set and $86 clear the male vampire actor (mu67_male_vampire) is absent, the lock $EFF0 set at the box is never released in 1000 frames and ... (O)
 - **Evidence:**
   - extracted/mu/mu_vampire_lair/mu67_erik.asm:44 {434946}
@@ -710,7 +710,7 @@ The player has walked into the lair and Erik has cried for help ('Heeeeelp!! Som
   - extracted/mu/mu_vampire_lair/mu67_vampires.asm:325 {717825}
   - plans/extracted-audit/mesen2-results/FR22_20261105.md:81 (FL25-09)
 
-Notes: The joypad lock that Erik sets is released by the male vampire (TRB $EFFC in code_0AF27E). If the vampires do not exist (flag $0502 set) the lock stays on: see the scene-entry table in the report. Name from dialogstring_06A36B. FR40: FR40_20261106.md section Verdicts, scene rows $67
+Notes: The joypad lock that Erik sets is released by the male vampire (TRB $EFF0 in code_0AF27E). If the vampires do not exist (flag $0502 set) the lock stays on: see the scene-entry table in the report. Name from dialogstring_06A36B. FR40: FR40_20261106.md section Verdicts, scene rows $67
 
 Sites (4):
 

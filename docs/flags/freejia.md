@@ -240,7 +240,7 @@ Index 4, byte `$0A00` mask `$10`, D1 scene scratch, scope: scenes $32, grade **V
 
 Will has talked to Kara at the hotel door ('This is the hotel! Let's go in!').
 
-- **Set:** fr32_kara leaves WaitOnFlagByte(#04, #01), locks the joypad ($CFFC), walks to the door and sets scratch $05 and $57.
+- **Set:** fr32_kara leaves WaitOnFlagByte(#04, #01), locks the joypad ($CFF0), walks to the door and sets scratch $05 and $57.
 - **Clear:** fr32_kara stands at tile (27,25) with its talk handler.
 - **Evidence:**
   - extracted/freejia/freejia/fr32_kara.asm:80 {372988}
@@ -282,7 +282,7 @@ Index 15, byte `$0A01` mask `$80`, D1 scene scratch, scope: scenes $32, grade **
 
 Will has talked to the showman in Freejia; he performs his show and leaves.
 
-- **Set:** fr32_showman leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFFC), plays its animation with a child actor (code_05BDEB), walks off, unlocks the joypad and dies.
+- **Set:** fr32_showman leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFF0), plays its animation with a child actor (code_05BDEB), walks off, unlocks the joypad and dies.
 - **Clear:** fr32_showman stays a solid talk NPC.
 - **Evidence:**
   - extracted/freejia/freejia/fr32_showman.asm:40 {376250}
@@ -303,7 +303,7 @@ Index 15, byte `$0A01` mask `$80`, D1 scene scratch, scope: scenes $39, grade **
 
 Will finished playing the Memory Melody in front of Lance; Lance's memory returns.
 
-- **Set:** fr39_lance leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFFC), spawns the sparkle child (code_05CD16, which runs while the flag is set), prints the 'What is this place?' dialog and clears the flag.
+- **Set:** fr39_lance leaves WaitOnFlagByte(#0F, #01), locks the joypad ($CFF0), spawns the sparkle child (code_05CD16, which runs while the flag is set), prints the 'What is this place?' dialog and clears the flag.
 - **Clear:** Lance stays a solid NPC with his talk handler; the sparkle child dies.
 - **Evidence:**
   - extracted/system/inventory/item_use_system.asm:931 {233336}
@@ -431,7 +431,7 @@ Index 88, byte `$0A0B` mask `$01`, D2 story / world events, scope: everywhere, g
 Kara and Lilly have met in the Freejia hotel.
 
 - **Set:** fr39_kara and fr39_lily skip the reunion: they take their final tiles (Kara (14,1A), Lilly (16,1C)) with their talk handlers.
-- **Clear:** fr39_lily locks the joypad ($CFFC) and runs the greeting; fr39_kara waits for scratch $01, then sets the flag.
+- **Clear:** fr39_lily locks the joypad ($CFF0) and runs the greeting; fr39_kara waits for scratch $01, then sets the flag.
 - **Runtime:** FR40_20261106: FL32-25 scene $39 set: Scene $39: arrival free (mask $0000, moves d+0+16 u+0+0 l+0+0 r+552+96) | clear: Scene $39: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 149 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/freejia/freejia_hotel/fr39_kara.asm:32 {377985}
@@ -478,7 +478,7 @@ Index 90, byte `$0A0B` mask `$04`, D2 story / world events, scope: everywhere, g
 
 Will told the slave traders where the escaped laborer hides and received a Red Jewel.
 
-- **Set:** fr32_slaver1 and fr32_slaver2 stop waiting, clear their solid marks and walk off (slaver2 releases the joypad lock $EFFC afterwards); on later loads both slavers, fr3A_harborer and fr3A_sympathetic die.
+- **Set:** fr32_slaver1 and fr32_slaver2 stop waiting, clear their solid marks and walk off (slaver2 releases the joypad lock $EFF0 afterwards); on later loads both slavers, fr3A_harborer and fr3A_sympathetic die.
 - **Clear:** The slavers are solid talk NPCs; the harborer and the woman are talk NPCs in scene $3A.
 - **Evidence:**
   - extracted/freejia/freejia/fr32_slaver2.asm:80 {374974}
@@ -487,7 +487,7 @@ Will told the slave traders where the escaped laborer hides and received a Red J
   - extracted/freejia/harborer_house/fr3A_harborer.asm:14 {375897}
   - extracted/freejia/harborer_house/fr3A_sympathetic.asm:14 {377617}
 
-Notes: The flag is set only after GiveItem succeeded (a full inventory prints 'Is your inventory full? Too bad...' and leaves it clear). The joypad is locked ($EFFC) in the same handler. Name from dialog and effects.
+Notes: The flag is set only after GiveItem succeeded (a full inventory prints 'Is your inventory full? Too bad...' and leaves it clear). The joypad is locked ($EFF0) in the same handler. Name from dialog and effects.
 
 Sites (7):
 
@@ -508,7 +508,7 @@ Index 100, byte `$0A0C` mask `$10`, D2 story / world events, scope: everywhere, 
 Kara's and the guide's arrival dialog in Freejia (scene $32) has been played.
 
 - **Set:** fr32_kara waits at tile (27,25) with 'This is the hotel!' as its talk handler; fr32_guide stands at tile (28,25) with 'Well, come in.'.
-- **Clear:** fr32_kara locks the joypad ($CFFC) and runs the arrival sequence; fr32_guide waits for scratch $02.
+- **Clear:** fr32_kara locks the joypad ($CFF0) and runs the arrival sequence; fr32_guide waits for scratch $02.
 - **Runtime:** FR40_20261106: FL32-25 scene $32 set: Scene $32: arrival free (mask $0000, moves d+0+38 u+0-38 l-16+0 r+40+0) | clear: Scene $32: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 61 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/freejia/freejia/fr32_kara.asm:34 {372878}
@@ -651,7 +651,7 @@ Index 118, byte `$0A0E` mask `$40`, D2 story / world events, scope: everywhere, 
 The Oakton rescuer has told Will and Kara that Freejia lies to the north.
 
 - **Set:** dc31_rescuer skips its cutscene; dc31_kara takes tile (07,09) and waits there for $56.
-- **Clear:** dc31_rescuer locks the joypad ($CFFC), holds Will in PlayerPoseHold, starts music $1B and prints the scurvy dialog; dc31_kara waits for scratch $01.
+- **Clear:** dc31_rescuer locks the joypad ($CFF0), holds Will in PlayerPoseHold, starts music $1B and prints the scurvy dialog; dc31_kara waits for scratch $01.
 - **Excludes:** `fr_oakton_departure_agreed`
 - **Evidence:**
   - extracted/freejia/oakton_interior/dc31_rescuer.asm:46 {371637}

@@ -11,7 +11,7 @@
     "577202": "$28 = animation index; the frame counter $2A is cleared next",
     "577211": "$0E = $3000: the OAM attribute word (replaces the spawn parameter)",
     "577216": "Make Gem's tile solid so the player cannot walk through him",
-    "577218": "chatPtr = JewelerInteract: run by the talk handler in global_ambient_dispatcher when the player presses the interact button (A in this build) facing Gem",
+    "577218": "chatPtr = JewelerInteract: run by the talk handler in global_ambient_dispatcher when the player presses the interact button (A in the Type 1 map) facing Gem",
     "577222": "Idle: every later frame re-enters here and returns; Gem only reacts through the chatPtr",
     "577225": "\"I am the Jeweler Gem\"",
     "577229": "jewelsCollected ($0AB0): Red Jewels handed in so far, a BCD value",

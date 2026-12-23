@@ -136,7 +136,7 @@ Index 158, byte `$0A13` mask `$40`, D2 story / world events, scope: everywhere, 
 The first-visit cutscene of Rofsky and Erasquez arguing ('True genius is a violent thing!' / 'You just dash off packs of lies!!') has started in scene $92.
 
 - **Set:** eu92_rofsky stands solid with its interact handler (Teapot -> 'Oh, that's the Teapot... It really does exist...', otherwise the dispute text).
-- **Clear:** On spawn the actor sets the flag at once, locks the player ($CFFC), plays the argument dialog and unlocks.
+- **Clear:** On spawn the actor sets the flag at once, locks the player ($CFF0), plays the argument dialog and unlocks.
 - **Runtime:** FR40_20261106: FL32-33 scene $92 set: Scene $92: arrival free (mask $0000, moves d+0+16 u+0+0 l+0+0 r+0+0) | clear: Scene $92: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 21 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/euro/geezer_central/eu92_rofsky.asm:16 {513514}
@@ -187,7 +187,7 @@ Index 164, byte `$0A14` mask `$10`, D2 story / world events, scope: everywhere, 
 Neil's first greeting in the guest room ('Well, make yourself at home. I want to talk to my parents...') has played.
 
 - **Set:** eu96_neil dies at spawn (while $AA is clear).
-- **Clear:** At spawn Neil sets the flag, locks the player ($CFFC), prints dialogstring_07DBE9, walks and unlocks.
+- **Clear:** At spawn Neil sets the flag, locks the player ($CFF0), prints dialogstring_07DBE9, walks and unlocks.
 - **Excludes:** `eu_neil_mansion_talk_done`, `eu_hamlet_morning_scene_done`, `nv_party_arrived_native_village`
 - **Evidence:**
   - extracted/euro/guest_room/eu96_neil.asm:21 {514874}
@@ -209,7 +209,7 @@ Index 165, byte `$0A14` mask `$20`, D2 story / world events, scope: everywhere, 
 The Euro arrival narration has played; the party is in Euro. Watermia NPCs change their dialog once it is set.
 
 - **Set:** Scene $91: eu91_intro dies at spawn. Scene $7A: wa7A_lances_father says 'Oh, Will. Sorry I made you worry...' and no longer sets scratch $01. Scene $79 (after $97): Lily says 'Rumor is we're going to collide with a big star...' and Lance gives a Red Jewel once ($E2) instead of 'I'm sorry, but I want to stay here...'.
-- **Clear:** Scene $91: eu91_intro locks the player ($CFFC), plays the narration and sets the flag before QueueMapChange #96.
+- **Clear:** Scene $91: eu91_intro locks the player ($CFF0), plays the narration and sets the flag before QueueMapChange #96.
 - **Runtime:** FR23_20261105: FL31-11 set: eu91_intro sets $A5 (offset 507527 hit at frame 2114, settle frame 1512). With $A5 set at load the narration is not run (507527 and 507538 never hit). In scene $79 with ... | clear: Control (A5 clear): the post-A5 branches are not hit; no item is given.; FL32-33 scene $91 set: Scene $91: arrival free (mask $0000, moves d+0+38 u+0-40 l-38+2 r+40+0) | clear: Scene $91: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 31 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Queue:** FL31-11
 - **Evidence:**

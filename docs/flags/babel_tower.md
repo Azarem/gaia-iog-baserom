@@ -55,7 +55,7 @@ Set by the light elevator actor of scene $E1 239 ticks after the player steps in
   - extracted/actors/player/player_character.asm:243 {181391}
   - plans/extracted-audit/mesen2-results/FR24_20261105.md:102 (FL29-01)
 
-Notes: The eight player_character branches (idle S/N/W/E, ladder idle S/N, shimmy detach R/L) are the only readers that can run in scene $E1 (fl_scope scene 225); FL30 owns the player side. The elevator locks the joypad ($CFFC) before the wait, so the player stands in its idle pose during the ride; whether the pose switch is visible is the runtime item. Original kind (mapped to the controlled list): pose-switch. Engine layer (D-A3): the player idle code of sys_player_alt_idle_active (index $0000) reads this bit here as well; the scene meaning above is why the bit is set in this scene.
+Notes: The eight player_character branches (idle S/N/W/E, ladder idle S/N, shimmy detach R/L) are the only readers that can run in scene $E1 (fl_scope scene 225); FL30 owns the player side. The elevator locks the joypad ($CFF0) before the wait, so the player stands in its idle pose during the ride; whether the pose switch is visible is the runtime item. Original kind (mapped to the controlled list): pose-switch. Engine layer (D-A3): the player idle code of sys_player_alt_idle_active (index $0000) reads this bit here as well; the scene meaning above is why the bit is set in this scene.
 
 Sites (9):
 
@@ -406,7 +406,7 @@ Dark Gaia's second form was killed (final death callback code_0CF154): the arena
   - extracted/babel_tower/comet_lair/sE8_dark_gaia.asm:646 {848922}
   - extracted/babel_tower/comet_lair/sE8_dark_gaia.asm:682 {849024}
 
-Notes: After setting it the callback locks the joypad ($FFFC), spawns the death sequence children, waits 299 ticks, queues scene $E5 and writes characterForm := 0 (direct access {848330}) at its end. Original kinds (mapped to the controlled list): boss-phase, kill-switch.
+Notes: After setting it the callback locks the joypad ($FFF0), spawns the death sequence children, waits 299 ticks, queues scene $E5 and writes characterForm := 0 (direct access {848330}) at its end. Original kinds (mapped to the controlled list): boss-phase, kill-switch.
 
 Sites (3):
 

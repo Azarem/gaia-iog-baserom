@@ -110,63 +110,63 @@ item_name_table [
 
 consolestring_01DB3F ||
 
-consolestring_01DB40 |Red Jewel |
+consolestring_01DB40 |Red█Jewel█|
 
 consolestring_01DB4B |[LU:6]Key|
 
-consolestring_01DB51 |Incan[N] [LU:C]A|
+consolestring_01DB51 |Incan[N]█[LU:C]A|
 
-consolestring_01DB5C |Incan[N] [LU:C]B |
+consolestring_01DB5C |Incan[N]█[LU:C]B█|
 
-consolestring_01DB68 |Incan [N] Melody |
+consolestring_01DB68 |Incan█[N]█Melody█|
 
-consolestring_01DB78 |Herb    |
+consolestring_01DB78 |Herb████|
 
-consolestring_01DB81 |Blue Block|
+consolestring_01DB81 |Blue█Block|
 
-consolestring_01DB8C |Wind [N] Melody |
+consolestring_01DB8C |Wind█[N]█Melody█|
 
-consolestring_01DB9B |Lola's [N] Melody |
+consolestring_01DB9B |Lola's█[N]█Melody█|
 
-consolestring_01DBAC |Meat |
+consolestring_01DBAC |Meat█|
 
-consolestring_01DBB2 |Mine Key A|
+consolestring_01DBB2 |Mine█Key█A|
 
-consolestring_01DBBD |Mine Key B|
+consolestring_01DBBD |Mine█Key█B|
 
-consolestring_01DBC8 |Memory [N] Melody|
+consolestring_01DBC8 |Memory█[N]█Melody|
 
-consolestring_01DBD8 |Crystal [N] Ball|
+consolestring_01DBD8 |Crystal█[N]█Ball|
 
-consolestring_01DBE7 |Elevator [N] Key  |
+consolestring_01DBE7 |Elevator█[N]█Key██|
 
-consolestring_01DBF8 |Palace [N] Key|
+consolestring_01DBF8 |Palace█[N]█Key|
 
-consolestring_01DC05 |Purify [N] Stone|
+consolestring_01DC05 |Purify█[N]█Stone|
 
-consolestring_01DC14 |[LU:C]of[N] Hope |
+consolestring_01DC14 |[LU:C]of[N]█Hope█|
 
-consolestring_01DC20 |Rama [N] Statue|
+consolestring_01DC20 |Rama█[N]█Statue|
 
-consolestring_01DC2E |Magic [N] Dust|
+consolestring_01DC2E |Magic█[N]█Dust|
 
-consolestring_01DC3B |Blue [N] Journal|
+consolestring_01DC3B |Blue█[N]█Journal|
 
-consolestring_01DC4A |Lance's [N]  Letter|
+consolestring_01DC4A |Lance's█[N]██Letter|
 
-consolestring_01DC5C |Necklace [N] Stones|
+consolestring_01DC5C |Necklace█[N]█Stones|
 
 consolestring_01DC6E |Will|
 
-consolestring_01DC73 |Teapot  |
+consolestring_01DC73 |Teapot██|
 
-consolestring_01DC7C |Mushroom [N] Drop|
+consolestring_01DC7C |Mushroom█[N]█Drop|
 
-consolestring_01DC8C |Bag of [N] Gold|
+consolestring_01DC8C |Bag█of█[N]█Gold|
 
-consolestring_01DC9A |Black [N] Glasses  |
+consolestring_01DC9A |Black█[N]█Glasses██|
 
-consolestring_01DCAC |Gorgon [N] Flower |
+consolestring_01DCAC |Gorgon█[N]█Flower█|
 
 consolestring_01DCBD |Hieroglyph|
 
@@ -180,61 +180,61 @@ consolestring_01DCE9 |Hieroglyph|
 
 consolestring_01DCF4 |Hieroglyph|
 
-consolestring_01DCFF |Aura  |
+consolestring_01DCFF |Aura██|
 
-consolestring_01DD06 |Lola's [N] Letter |
+consolestring_01DD06 |Lola's█[N]█Letter█|
 
-consolestring_01DD17 |Father's [N] Journal |
+consolestring_01DD17 |Father's█[N]█Journal█|
 
-consolestring_01DD2B |Crystal [N] Ring|
+consolestring_01DD2B |Crystal█[N]█Ring|
 
-consolestring_01DD3A |Red [N] Apple |
+consolestring_01DD3A |Red█[N]█Apple█|
 
-consolestring_01DD47 |        |
+consolestring_01DD47 |████████|
 
-consolestring_01DD50 |        |
+consolestring_01DD50 |████████|
 
-consolestring_01DD59 |        |
+consolestring_01DD59 |████████|
 
-consolestring_01DD62 |        |
+consolestring_01DD62 |████████|
 
-consolestring_01DD6B |        |
+consolestring_01DD6B |████████|
 
-consolestring_01DD74 |        |
+consolestring_01DD74 |████████|
 
-consolestring_01DD7D |        |
+consolestring_01DD7D |████████|
 
-consolestring_01DD86 |        |
+consolestring_01DD86 |████████|
 
-consolestring_01DD8F |        |
+consolestring_01DD8F |████████|
 
-consolestring_01DD98 |        |
+consolestring_01DD98 |████████|
 
-consolestring_01DDA1 |        |
+consolestring_01DDA1 |████████|
 
-consolestring_01DDAA |        |
+consolestring_01DDAA |████████|
 
-consolestring_01DDB3 |        |
+consolestring_01DDB3 |████████|
 
-consolestring_01DDBC |        |
+consolestring_01DDBC |████████|
 
-consolestring_01DDC5 |        |
+consolestring_01DDC5 |████████|
 
-consolestring_01DDCE |Mystic [LU:C]|
+consolestring_01DDCE |Mystic█[LU:C]|
 
-consolestring_01DDD8 |Mystic [LU:C]|
+consolestring_01DDD8 |Mystic█[LU:C]|
 
-consolestring_01DDE2 |Mystic [LU:C]|
+consolestring_01DDE2 |Mystic█[LU:C]|
 
-consolestring_01DDEC |Mystic [LU:C]|
+consolestring_01DDEC |Mystic█[LU:C]|
 
-consolestring_01DDF6 |Mystic [LU:C]|
+consolestring_01DDF6 |Mystic█[LU:C]|
 
-consolestring_01DE00 |Mystic [LU:C]|
+consolestring_01DE00 |Mystic█[LU:C]|
 
-consolestring_01DE0A |Mystic [LU:C]|
+consolestring_01DE0A |Mystic█[LU:C]|
 
-consolestring_01DE14 |Mystic [LU:C]|
+consolestring_01DE14 |Mystic█[LU:C]|
 ---------------------------------------------
 
 ; 64 pointers, index = item ID. One-line item names: the first half of the item description box (consolestring_01E9D0 = this table + item_description_table) and the Discard? prompt (consolestring_01E9E2). It is not a table of descriptions. The names $03-$05 use the shared word [LU:4] = 'Inca ' (shared_word_table), so they read 'Inca Statue A', 'Inca Statue B' and 'Inca Melody', where item_name_table reads 'Incan ...'; both spellings are in the ROM. $29-$37 are blank and $38-$3F read 'Mystery Doll', unlike the 'Mystic Statue' of item_name_table.
@@ -308,7 +308,7 @@ item_name_line_table [
 
 consolestring_01DE9E ||
 
-consolestring_01DE9F |Red Jewel |
+consolestring_01DE9F |Red█Jewel█|
 
 consolestring_01DEAA |[LU:6]Key|
 
@@ -318,53 +318,53 @@ consolestring_01DEB6 |[LU:4][LU:C]B|
 
 consolestring_01DEBC |[LU:4]Melody|
 
-consolestring_01DEC5 |Herb    |
+consolestring_01DEC5 |Herb████|
 
-consolestring_01DECE |Blue Block|
+consolestring_01DECE |Blue█Block|
 
-consolestring_01DED9 |Wind Melody |
+consolestring_01DED9 |Wind█Melody█|
 
-consolestring_01DEE6 |Lola's Melody |
+consolestring_01DEE6 |Lola's█Melody█|
 
-consolestring_01DEF5 |Meat |
+consolestring_01DEF5 |Meat█|
 
-consolestring_01DEFB |Mine Key A|
+consolestring_01DEFB |Mine█Key█A|
 
-consolestring_01DF06 |Mine Key B|
+consolestring_01DF06 |Mine█Key█B|
 
-consolestring_01DF11 |Memory Melody|
+consolestring_01DF11 |Memory█Melody|
 
-consolestring_01DF1F |Crystal Ball|
+consolestring_01DF1F |Crystal█Ball|
 
-consolestring_01DF2C |Elevator Key  |
+consolestring_01DF2C |Elevator█Key██|
 
-consolestring_01DF3B |Palace Key|
+consolestring_01DF3B |Palace█Key|
 
-consolestring_01DF46 |Purify Stone|
+consolestring_01DF46 |Purify█Stone|
 
-consolestring_01DF53 |[LU:C]of Hope|
+consolestring_01DF53 |[LU:C]of█Hope|
 
-consolestring_01DF5D |Rama Statue|
+consolestring_01DF5D |Rama█Statue|
 
-consolestring_01DF69 |Magic Dust|
+consolestring_01DF69 |Magic█Dust|
 
-consolestring_01DF74 |Blue Journal|
+consolestring_01DF74 |Blue█Journal|
 
-consolestring_01DF81 |Lance's letter  |
+consolestring_01DF81 |Lance's█letter██|
 
-consolestring_01DF92 |Necklace Stones|
+consolestring_01DF92 |Necklace█Stones|
 
 consolestring_01DFA2 |Will|
 
-consolestring_01DFA7 |Teapot  |
+consolestring_01DFA7 |Teapot██|
 
-consolestring_01DFB0 |Mushroom Drop|
+consolestring_01DFB0 |Mushroom█Drop|
 
-consolestring_01DFBE |Bag of Gold|
+consolestring_01DFBE |Bag█of█Gold|
 
-consolestring_01DFCA |Black Glasses  |
+consolestring_01DFCA |Black█Glasses██|
 
-consolestring_01DFDA |Gorgon Flower |
+consolestring_01DFDA |Gorgon█Flower█|
 
 consolestring_01DFE9 |Hieroglyph|
 
@@ -378,45 +378,45 @@ consolestring_01E015 |Hieroglyph|
 
 consolestring_01E020 |Hieroglyph|
 
-consolestring_01E02B |Aura  |
+consolestring_01E02B |Aura██|
 
-consolestring_01E032 |Lola's Letter |
+consolestring_01E032 |Lola's█Letter█|
 
-consolestring_01E041 |Father's Journal |
+consolestring_01E041 |Father's█Journal█|
 
-consolestring_01E053 |Crystal Ring|
+consolestring_01E053 |Crystal█Ring|
 
-consolestring_01E060 |Red Apple |
+consolestring_01E060 |Red█Apple█|
 
-consolestring_01E06B |        |
+consolestring_01E06B |████████|
 
-consolestring_01E074 |        |
+consolestring_01E074 |████████|
 
-consolestring_01E07D |        |
+consolestring_01E07D |████████|
 
-consolestring_01E086 |        |
+consolestring_01E086 |████████|
 
-consolestring_01E08F |        |
+consolestring_01E08F |████████|
 
-consolestring_01E098 |        |
+consolestring_01E098 |████████|
 
-consolestring_01E0A1 |        |
+consolestring_01E0A1 |████████|
 
-consolestring_01E0AA |        |
+consolestring_01E0AA |████████|
 
-consolestring_01E0B3 |        |
+consolestring_01E0B3 |████████|
 
-consolestring_01E0BC |        |
+consolestring_01E0BC |████████|
 
-consolestring_01E0C5 |        |
+consolestring_01E0C5 |████████|
 
-consolestring_01E0CE |        |
+consolestring_01E0CE |████████|
 
-consolestring_01E0D7 |        |
+consolestring_01E0D7 |████████|
 
-consolestring_01E0E0 |        |
+consolestring_01E0E0 |████████|
 
-consolestring_01E0E9 |        |
+consolestring_01E0E9 |████████|
 
 consolestring_01E0F2 |[LU:5]Doll|
 
@@ -488,63 +488,63 @@ item_description_table [
 
 consolestring_01E184 |Nothing|
 
-consolestring_01E18C |[DBL]Trade for goods[DBL]in town.|
+consolestring_01E18C |[DBL]Trade█for█goods[DBL]in█town.|
 
-consolestring_01E1A6 |[DBL]Edward Castle[DBL][LU:6]Key.|
+consolestring_01E1A6 |[DBL]Edward█Castle[DBL][LU:6]Key.|
 
-consolestring_01E1BC |[DBL][LU:C]shaped[DBL]like a spirit.|
+consolestring_01E1BC |[DBL][LU:C]shaped[DBL]like█a█spirit.|
 
-consolestring_01E1D5 |[DBL][LU:C]shaped[DBL]like a spirit.|
+consolestring_01E1D5 |[DBL][LU:C]shaped[DBL]like█a█spirit.|
 
-consolestring_01E1EE |[DBL]Told by father[DBL]to go to Incas[DBL]with melody.|
+consolestring_01E1EE |[DBL]Told█by█father[DBL]to█go█to█Incas[DBL]with█melody.|
 
 consolestring_01E21A |[DBL][LU:9]strength.|
 
-consolestring_01E227 |[DBL]Diamond-shaped [DBL]block.|
+consolestring_01E227 |[DBL]Diamond-shaped█[DBL]block.|
 
-consolestring_01E23F |[DBL]Melody played by [DBL]Incan Wind.|
+consolestring_01E23F |[DBL]Melody█played█by█[DBL]Incan█Wind.|
 
-consolestring_01E25E |[DBL]Melody learned[DBL][LU:E]Lola.|
+consolestring_01E25E |[DBL]Melody█learned[DBL][LU:E]Lola.|
 
-consolestring_01E276 |[DBL]Large Roast [DBL][LU:E]Edward [DBL]Castle.|
+consolestring_01E276 |[DBL]Large█Roast█[DBL][LU:E]Edward█[DBL]Castle.|
 
-consolestring_01E296 |[DBL]Key found[DBL]in morgue.|
+consolestring_01E296 |[DBL]Key█found[DBL]in█morgue.|
 
-consolestring_01E2AC |[DBL]Key obtained [DBL][LU:E]Laborer [DBL]in [LU:1]Mine.|
+consolestring_01E2AC |[DBL]Key█obtained█[DBL][LU:E]Laborer█[DBL]in█[LU:1]Mine.|
 
-consolestring_01E2D1 |[DBL]Memory Melody[DBL][LU:E]Laborer.[DBL][LU:9]Memory.|
+consolestring_01E2D1 |[DBL]Memory█Melody[DBL][LU:E]Laborer.[DBL][LU:9]Memory.|
 
-consolestring_01E2F5 |[DBL]Fits into[DBL]Crystal Tile.|
+consolestring_01E2F5 |[DBL]Fits█into[DBL]Crystal█Tile.|
 
-consolestring_01E30E |[DBL][LU:1]Mine[DBL]Elevator Key.|
+consolestring_01E30E |[DBL][LU:1]Mine[DBL]Elevator█Key.|
 
-consolestring_01E324 |[DBL]Key to[DBL]Mu tunnel.|
+consolestring_01E324 |[DBL]Key█to[DBL]Mu█tunnel.|
 
-consolestring_01E337 |[DBL]Purifies fountain[DBL]in palace.|
+consolestring_01E337 |[DBL]Purifies█fountain[DBL]in█palace.|
 
-consolestring_01E355 |[DBL][LU:C]containing[DBL]hopes of[DBL]Mu people.|
+consolestring_01E355 |[DBL][LU:C]containing[DBL]hopes█of[DBL]Mu█people.|
 
-consolestring_01E377 |[DBL][LU:C]which[DBL]breaks the seal[DBL]of Rama.|
+consolestring_01E377 |[DBL][LU:C]which[DBL]breaks█the█seal[DBL]of█Rama.|
 
-consolestring_01E399 |[DBL]Magic powder.[DBL]Releases person[DBL][LU:E]painting.|
+consolestring_01E399 |[DBL]Magic█powder.[DBL]Releases█person[DBL][LU:E]painting.|
 
-consolestring_01E3C4 |[DBL]Journal found[DBL]by fireplace.|
+consolestring_01E3C4 |[DBL]Journal█found[DBL]by█fireplace.|
 
-consolestring_01E3E1 |[DBL]Letter [LU:E][DBL]Lance.|
+consolestring_01E3E1 |[DBL]Letter█[LU:E][DBL]Lance.|
 
-consolestring_01E3F3 |[DBL]Necklace Lance[DBL]made for Lilly.|
+consolestring_01E3F3 |[DBL]Necklace█Lance[DBL]made█for█Lilly.|
 
-consolestring_01E413 |[DBL]Will given to[DBL]Russian Glass[DBL]Opponent.|
+consolestring_01E413 |[DBL]Will█given█to[DBL]Russian█Glass[DBL]Opponent.|
 
-consolestring_01E43A |[DBL]Jar filled[DBL]with tears.|
+consolestring_01E43A |[DBL]Jar█filled[DBL]with█tears.|
 
-consolestring_01E452 |[DBL]Grows plants[DBL][LU:E]ends of[DBL]stalks.|
+consolestring_01E452 |[DBL]Grows█plants[DBL][LU:E]ends█of[DBL]stalks.|
 
-consolestring_01E472 |[DBL]Prize from[DBL]Russian Glass.|
+consolestring_01E472 |[DBL]Prize█from[DBL]Russian█Glass.|
 
-consolestring_01E48D |[DBL]Black glasses.[DBL]Protects from[DBL]bright light.|
+consolestring_01E48D |[DBL]Black█glasses.[DBL]Protects█from[DBL]bright█light.|
 
-consolestring_01E4B9 |[DBL][LU:9]things[DBL]turned to stone.|
+consolestring_01E4B9 |[DBL][LU:9]things[DBL]turned█to█stone.|
 
 consolestring_01E4D4 |[DBL][LU:7]with[DBL]hieroglyph.|
 
@@ -558,15 +558,15 @@ consolestring_01E524 |[DBL][LU:7]with[DBL]hieroglyph.|
 
 consolestring_01E538 |[DBL][LU:7]with[DBL]hieroglyph.|
 
-consolestring_01E54C |[DBL][LU:2]Knight[DBL]Shadow's Body[DBL]turns to water.|
+consolestring_01E54C |[DBL][LU:2]Knight[DBL]Shadow's█Body[DBL]turns█to█water.|
 
-consolestring_01E574 |[DBL]Letter from[DBL]Lola and Bill.|
+consolestring_01E574 |[DBL]Letter█from[DBL]Lola█and█Bill.|
 
-consolestring_01E590 |[DBL]Will's father's[DBL]journal. Info on [DBL]Pyramid.|
+consolestring_01E590 |[DBL]Will's█father's[DBL]journal.█Info█on█[DBL]Pyramid.|
 
-consolestring_01E5BC |[DBL]Ring hidden[DBL]in Flute.|
+consolestring_01E5BC |[DBL]Ring█hidden[DBL]in█Flute.|
 
-consolestring_01E5D3 |[DBL]Apple from[DBL]Euro Market.|
+consolestring_01E5D3 |[DBL]Apple█from[DBL]Euro█Market.|
 ---------------------------------------------
 
 ; 12 pointers, index = ability index (characterForm x 4 + slot + 1). One-line ability names; slots 4 of Will and Freedan are empty and the three Shadow entries are the placeholders DEFENCERK, DARKCOREK and BLACK4K.
@@ -590,13 +590,13 @@ consolestring_01E604 |[LU:8]Dash|
 
 consolestring_01E60B |[LU:8]Slider|
 
-consolestring_01E614 |Spin Dash|
+consolestring_01E614 |Spin█Dash|
 
 consolestring_01E61E ||
 
 consolestring_01E61F |[LU:2]Friar|
 
-consolestring_01E627 |Aura Barrier|
+consolestring_01E627 |Aura█Barrier|
 
 consolestring_01E634 |Earthquaker|
 
@@ -626,19 +626,19 @@ ability_name_table [
   &consolestring_01E6D4   ;0B
 ]
 
-consolestring_01E675 |[LU:8][N] Dash |
+consolestring_01E675 |[LU:8][N]█Dash█|
 
-consolestring_01E67F |[LU:8][N] Slider|
+consolestring_01E67F |[LU:8][N]█Slider|
 
-consolestring_01E68A |Spin [N] Dash|
+consolestring_01E68A |Spin█[N]█Dash|
 
 consolestring_01E696 ||
 
-consolestring_01E697 |[LU:2][N] Friar|
+consolestring_01E697 |[LU:2][N]█Friar|
 
-consolestring_01E6A1 |Aura [N] Barrier|
+consolestring_01E6A1 |Aura█[N]█Barrier|
 
-consolestring_01E6B0 |Earth-[N] quaker|
+consolestring_01E6B0 |Earth-[N]█quaker|
 
 consolestring_01E6BF ||
 
@@ -667,27 +667,27 @@ ability_description_table [
   &consolestring_01E7C8   ;0C
 ]
 
-consolestring_01E6F6 |[DBL]Smash enemies[DBL]Destroy obstacles.|
+consolestring_01E6F6 |[DBL]Smash█enemies[DBL]Destroy█obstacles.|
 
-consolestring_01E718 |[DBL]Use Slide Attack[DBL]For small spaces.|
+consolestring_01E718 |[DBL]Use█Slide█Attack[DBL]For█small█spaces.|
 
-consolestring_01E73C |[DBL]Spinning attack.[DBL]Climb hills.|
+consolestring_01E73C |[DBL]Spinning█attack.[DBL]Climb█hills.|
 
 consolestring_01E75B ||
 
-consolestring_01E75C |[DBL]Attack shoots[DBL]out of sword.|
+consolestring_01E75C |[DBL]Attack█shoots[DBL]out█of█sword.|
 
-consolestring_01E779 |[DBL]Wraps Barrier[DBL]around body.|
+consolestring_01E779 |[DBL]Wraps█Barrier[DBL]around█body.|
 
-consolestring_01E795 |[DBL]Causes Earthquake[DBL]Paralyzes Enemy.|
+consolestring_01E795 |[DBL]Causes█Earthquake[DBL]Paralyzes█Enemy.|
 
-consolestring_01E7B9 |[LU:2]1 |
+consolestring_01E7B9 |[LU:2]1█|
 
-consolestring_01E7BE |[LU:2]1 |
+consolestring_01E7BE |[LU:2]1█|
 
-consolestring_01E7C3 |[LU:2]1 |
+consolestring_01E7C3 |[LU:2]1█|
 
-consolestring_01E7C8 |[LU:2]1 |
+consolestring_01E7C8 |[LU:2]1█|
 
 consolestring_01E7CD ||
 ---------------------------------------------
@@ -701,13 +701,13 @@ character_name_table [
   &consolestring_01E7EE   ;03
 ]
 
-consolestring_01E7D6 | Will|
+consolestring_01E7D6 |█Will█|
 
-consolestring_01E7DD | Freedan|
+consolestring_01E7DD |█Freedan|
 
-consolestring_01E7E6 | Shadow|
+consolestring_01E7E6 |█Shadow|
 
-consolestring_01E7EE | Shadow|
+consolestring_01E7EE |█Shadow|
 
 ---------------------------------------------
 ; HUD line redrawn by system_core: 5 raw tiles (ESC:1-5), the player HP bar [HP], the hundreds digit of DP ($0AD8, BCD) and the DP number ($0AD6). HudRedesign.patch.asm overrides it. consolestring_01E818 is the second HUD line (enemy bar [HE] with raw tiles 8-C, drawn by inventory_overlay and system_core). The six small strings consolestring_01E82B to 01E85C have no label reference in the code or the patches: 01E82B, 01E834 and 01E83D print the digits 1, 2 and 3 at (DE,1); 01E846 and 01E85C print raw tile 0 (at (DE,1), and 01E85C also at (9E,1)); 01E851 prints the number at $0008 ([NUM:8]) at (9E,1).
@@ -737,7 +737,7 @@ consolestring_01E870 |[POS:46,1][PAL:14]STYLE[PAL:0][TBL:@character_name_table,A
 
 consolestring_01E8E2 |[POS:4,1][RCC:1C,B]|
 
-consolestring_01E8E9 |[PAL:0][POS:84,5] Items[DBL] Order[DBL] Remove[DBL] Cond.|
+consolestring_01E8E9 |[PAL:0][POS:84,5]█Items[DBL]█Order[DBL]█Remove[DBL]█Cond.|
 
 consolestring_01E90B |[POS:44,5][RCC:1C,7]|
 
@@ -746,7 +746,7 @@ consolestring_01E912 |[POS:56,5][RCC:13,7]|
 ---------------------------------------------
 ; 'Equipped. Equipment <B or Y> button to use.': the button letter comes from misc_ui_strings through [TBL:@misc_ui_strings,B26], the button layout of the save ($0B26).
 
-consolestring_01E919 |[PAL:0][POS:96,5]Equipped.[DBL]Equipment[DBL][PAL:14][TBL:@misc_ui_strings,B26][PAL:0] button to use.|
+consolestring_01E919 |[PAL:0][POS:96,5]Equipped.[DBL]Equipment[DBL][PAL:14][TBL:@misc_ui_strings,B26][PAL:0]█button█to█use.|
 ---------------------------------------------
 
 ; 2 pointers: 'B' and 'Y', index = button layout ($0B26: 0 = Type 1, 1 = Type 2). The part continues with the loose menu strings: the tab prompts ('Rearrange items.', 'Discard item.', 'Select item and enter.', 'Rearrange items? Select 1st item.', 'Select 2nd item.', 'Discard which item?'), the item and ability description boxes (consolestring_01E9D0, 01EAB4), the tab titles (Gather Items, Arrange Items, Discard Item, Dark Power), the ability rows (consolestring_01EA49 to 01EA63), the Status-tab hint (consolestring_01EA70), 'PAUSE' (consolestring_01EAC6, GlobalInputHandler), 'FORCE' (consolestring_01EAD1, radar_map_screen) and the button legend box (consolestring_01EADC, sFA_diary_menu).
@@ -762,19 +762,19 @@ consolestring_01E952 |Y|
 
 consolestring_01E954 |[PAL:0][POS:96,5][LU:A]items.|
 
-consolestring_01E962 |[PAL:0][POS:96,5]Discard item.|
+consolestring_01E962 |[PAL:0][POS:96,5]Discard█item.|
 
-consolestring_01E975 |[PAL:0][POS:96,5][LU:B]item[DBL]and enter.|
+consolestring_01E975 |[PAL:0][POS:96,5][LU:B]item[DBL]and█enter.|
 
-consolestring_01E98C |[PAL:0][POS:96,5][LU:A]items?[DBL][LU:B]1st item.|
+consolestring_01E98C |[PAL:0][POS:96,5][LU:A]items?[DBL][LU:B]1st█item.|
 
-consolestring_01E9A6 |[PAL:0][POS:96,5][LU:B]2nd item.|
+consolestring_01E9A6 |[PAL:0][POS:96,5][LU:B]2nd█item.|
 
-consolestring_01E9B7 |[PAL:0][POS:96,5]Discard which[DBL]item?|
+consolestring_01E9B7 |[PAL:0][POS:96,5]Discard█which[DBL]item?|
 
 consolestring_01E9D0 |[PAL:0][POS:96,5][TBL:@item_name_line_table,AE8][TBL:@item_description_table,AE8]|
 
-consolestring_01E9E2 |[PAL:0][POS:96,5][TBL:@item_name_line_table,AE8][DBL]Discard?[DBL]  No[DBL]  Yes|
+consolestring_01E9E2 |[PAL:0][POS:96,5][TBL:@item_name_line_table,AE8][DBL]Discard?[DBL]██No[DBL]██Yes|
 
 consolestring_01EA02 |[PAL:0][POS:84,5]Gather[DBL]Items|
 
@@ -790,7 +790,7 @@ consolestring_01EA56 |[PAL:0][POS:E8,2]:[TBL:@ability_name_table,AE8]|
 
 consolestring_01EA63 |[PAL:0][POS:A8,3]:[TBL:@ability_name_table,AE8]|
 
-consolestring_01EA70 |[PAL:0][POS:96,5][TBL:@character_name_table,AD4]'s cond. [DBL]Use Attack Button [DBL]for explanation of[DBL][LU:2]Power.|
+consolestring_01EA70 |[PAL:0][POS:96,5][TBL:@character_name_table,AD4]'s█cond.█[DBL]Use█Attack█Button█[DBL]for█explanation█of[DBL][LU:2]Power.|
 
 consolestring_01EAB4 |[PAL:0][POS:96,5][TBL:@ability_menu_table,AE8][TBL:@ability_description_table,AE8]|
 

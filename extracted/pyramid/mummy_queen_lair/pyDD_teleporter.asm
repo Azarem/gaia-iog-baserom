@@ -142,15 +142,11 @@ code_0BAE18 {
     TCD 
     TAX 
     LDA $00
-    PHA
-    LDA $02
     PHA 
     COP [StagePlayerSprite] ( #00 )
     JSL $@sprite_composition.UpdateActorAnimation
     STZ $2A
     STZ $08
-    PLA
-    STA $02
     PLA 
     STA $00
     PLD 

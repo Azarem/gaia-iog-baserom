@@ -236,7 +236,7 @@ at `$52`/`$54` (long pointer).
 
 **Combat lock handling:** `RunActors_Normal` checks `playerFlags` bit 3 (`$0008`,
 combat lock) before any actor dispatch. When set, it clears the attack button
-(`$0080` in this baserom; `$8000` in the vanilla mapping) from `joypadCurrent`
+(`$8000`) from `joypadCurrent`
 every frame, so the player cannot attack in non-combat scenes (towns, cutscene
 rooms) or during scripted combat locks. The flag is set at player spawn from the
 scene's player `actor-spawn` type byte (bit `$02`); see

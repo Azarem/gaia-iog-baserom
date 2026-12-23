@@ -9,7 +9,7 @@
 
 > **Evidence labels.** Each major section is tagged with the kind of claim it makes: **[ASM]** = directly observed in the extracted asm of this block; **[INFERRED]** = interpretation of behavior that is not literally encoded in the file; **[XREF]** = cross-file / engine-wide convention stated elsewhere (not provable from this file alone). Sections that mix kinds split them into separately tagged bullets or paragraphs. The `.asm` files in `extracted/` are authoritative; where prose and asm comments disagree, the asm wins.
 
-> **This ROM's input masks.** The extracted asm already contains this baserom's remapped button masks: [`db-us/transforms.json`](../../../db-us/transforms.json) (`attack_ability_system`) rewrites the vanilla `#$8001` attack mask to `#$0081` and the vanilla `#$40B0` Freedan abort mask to `#$0030`. Bit `$0080` is the *logical* attack bit (physical A here); bit `$0001` of a COP button mask is not a button, it selects `joypadRaw` as the source. Vanilla-ROM mask values must not be assumed.
+> **Input masks.** The values here are those of the original ROM: attack is tested with `#$8001`, and Freedan's charge aborts on `#$40B0`. [`InputMasks.patch.asm`](../../../baserom/player-input/InputMasks.patch.asm) changes both at build time. Bit `$8000` is the *logical* attack bit, shared with interact and confirm (physical A in the Type 1 map, physical B in the identity map); bit `$0001` of a COP button mask is not a button, it selects `joypadRaw` as the source.
 
 ---
 
@@ -28,7 +28,7 @@ AttackSystemEntry
                           COP SetEntryHere
   3. every frame:         playerFlags & $2A00 != 0 -> RTL     (game over / script lock / guard stance)
   4. every frame:         characterForm >= 2       -> RTL     (no attack through this actor)
-  5. every frame:         COP BranchIfPressed(#$0081, &WillAttackDispatch)   ; else RTL
+  5. every frame:         COP BranchIfPressed(#$8001, &WillAttackDispatch)   ; else RTL
 
 WillAttackDispatch                         ; reached for characterForm 0 AND 1
   TSB playerFlags,#$0001                   ; set attack-request bit
@@ -43,7 +43,7 @@ WillAttackDispatch                         ; reached for characterForm 0 AND 1
 | `1` | Freedan | `BranchIfPressed` → `WillAttackDispatch`, then `JMP FreedanAttackDispatch` | Dark Friar / Aura Barrier |
 | `2+` | Shadow and others | `RTL` in `AttackSystemEntry` (step 4), the attack button is never tested | — |
 
-**[ASM] Raw vs. consumed input.** The attack test uses mask `$0081`: bit `0` selects **`joypadRaw`** (the remapped physical level, which still reports a button that was consumed through `joypadHeld`), and `$0080` is the logical attack bit. The same raw test (`BranchIfPressed` / `BranchIfNotPressed` with `#$0081`) is used for the hold, the charge and the release tests, so the held button stays visible for the whole flow. `WillAttackDispatch` then marks the attack bit consumed with `TSB $joypadHeld,#$0080`; consumed bits are subtracted from `joypadCurrent` by the joypad routine (see [hardware-and-init.md](hardware-and-init.md)). The L/R tests in this file (`#$0030`, no bit 0) read **`joypadCurrent`**, i.e. they only see a *fresh* L/R press. `SpinDashChargeTick` consumes L/R explicitly through `joypadHeld` so that each decrement needs a new press.
+**[ASM] Raw vs. consumed input.** The attack test uses mask `$8001`: bit `0` selects **`joypadRaw`** (the remapped physical level, which still reports a button that was consumed through `joypadHeld`), and `$8000` is the logical attack bit. The same raw test (`BranchIfPressed` / `BranchIfNotPressed` with `#$8001`) is used for the hold, the charge and the release tests, so the held button stays visible for the whole flow. `WillAttackDispatch` then marks the attack bit consumed with `TSB $joypadHeld,#$8000`; consumed bits are subtracted from `joypadCurrent` by the joypad routine (see [hardware-and-init.md](hardware-and-init.md)). The L/R tests in this file (`#$0030`, no bit 0) read **`joypadCurrent`**, i.e. they only see a *fresh* L/R press. `SpinDashChargeTick` consumes L/R explicitly through `joypadHeld` so that each decrement needs a new press.
 
 **[ASM] Ability gates test `abilityBitmask` (`$0AA2`).** The bits are event flags `$0510 + characterForm×4 + slot` (file header; the flags the inventory Status tab tests with `TestAbilityFlag`):
 
@@ -61,9 +61,9 @@ WillAttackDispatch                         ; reached for characterForm 0 AND 1
 
 **[ASM] Hold, charge and release timing.** Both forms share the same three-stage shape:
 
-1. **40-iteration hold** (`COP [LoopStart] ( #28 )`, `$28` hex = 40; `LoopStart`/`LoopEnd` yield once per iteration). Inside the loop the only test is `BranchIfNotPressed(#$0081, &code_02B7BD)`: releasing the attack button cancels back to the idle label. `ValidateAttackContinue` is **not** called during the hold.
-2. **Charge timer** in DP `$24`: `$0078` (120) for Will, `$0064` (100) for Freedan. `SavePlayerPosition` runs, the form's charge palette FX actor is spawned (its slot id is stored in DP `$22`), then each frame: `ValidateAttackContinue` (abort → `AttackCleanup`), `BranchIfNotPressed(#$0081, &AttackCleanup)` (**releasing during this stage cancels, no ability fires**), `DEC $24`, `BMI` to the next stage when the counter goes negative (121st / 101st pass). Freedan additionally aborts to `AttackCleanup` if L or R (`#$0030`, `joypadCurrent`) is pressed during this stage.
-3. **Selection loop** (after the timer): **release fires the default ability** (`BranchIfNotPressed(#$0081, &LaunchPsychoDash)` for Will, `&LaunchDarkFriar` for Freedan). L/R may select the alternate:
+1. **40-iteration hold** (`COP [LoopStart] ( #28 )`, `$28` hex = 40; `LoopStart`/`LoopEnd` yield once per iteration). Inside the loop the only test is `BranchIfNotPressed(#$8001, &code_02B7BD)`: releasing the attack button cancels back to the idle label. `ValidateAttackContinue` is **not** called during the hold.
+2. **Charge timer** in DP `$24`: `$0078` (120) for Will, `$0064` (100) for Freedan. `SavePlayerPosition` runs, the form's charge palette FX actor is spawned (its slot id is stored in DP `$22`), then each frame: `ValidateAttackContinue` (abort → `AttackCleanup`), `BranchIfNotPressed(#$8001, &AttackCleanup)` (**releasing during this stage cancels, no ability fires**), `DEC $24`, `BMI` to the next stage when the counter goes negative (121st / 101st pass). Freedan additionally aborts to `AttackCleanup` if L or R (`#$0030`, `joypadCurrent`) is pressed during this stage.
+3. **Selection loop** (after the timer): **release fires the default ability** (`BranchIfNotPressed(#$8001, &LaunchPsychoDash)` for Will, `&LaunchDarkFriar` for Freedan). L/R may select the alternate:
    - Will, bit 2 set: after the release test, `CheckAttackChargeable` must return carry clear, then `BranchIfPressed(#$0030, &LaunchSpinDash)`. Bit 2 clear: release → Psycho Dash is the only exit.
    - Freedan, bit 5 set: after the release test, `BranchIfPressed(#$0F00, &AttackChargeReturn)` (D-pad held → `RTL`, so L/R is not evaluated this frame), then `BranchIfPressed(#$0030, &LaunchAuraBarrier)`. Bit 5 clear: release → Dark Friar is the only exit.
 
@@ -94,7 +94,7 @@ Attack/ability companion actor, spawned before the movement controller via `Spaw
 
 | Address | Name | Description (from the asm) |
 |---------|------|-------------|
-| `$02B7B3` | AttackSystemEntry | Dies at spawn if `playerFlags` `$0008` is set. Idle label `code_02B7BD` clears `$0001`, then per frame: `$2A00` set → `RTL`; `characterForm >= 2` → `RTL`; `BranchIfPressed(#$0081, &WillAttackDispatch)`. |
+| `$02B7B3` | AttackSystemEntry | Dies at spawn if `playerFlags` `$0008` is set. Idle label `code_02B7BD` clears `$0001`, then per frame: `$2A00` set → `RTL`; `characterForm >= 2` → `RTL`; `BranchIfPressed(#$8001, &WillAttackDispatch)`. |
 | `$02B7DE` | WillAttackDispatch | Sets `$0001` in `playerFlags`, consumes `$0080` in `joypadHeld`, `characterForm != 0` → `JMP FreedanAttackDispatch`. Will: `abilityBitmask & $0005`; 40-iteration hold; `$0078` charge timer; release → Psycho Dash; L/R → Spin Dash. |
 | `$02B855` | LaunchPsychoDash | `ValidateAttackReady`, `SetPlayerActorFunc(PsychoDashMain)`, `JMP AttackCleanup`. |
 | `$02B861` | LaunchSpinDash | `ValidateAttackReady`, `SetPlayerActorFunc(SpinDashMain)`, `JMP AttackCleanup`. |
@@ -181,7 +181,7 @@ Companion actor entry point; runs every frame before the movement controller.
 
 - The combat-lock test (`playerFlags & $0008`) is a **one-time** check before `SetEntryHere`: if set, `COP [Die]` removes the companion. The asm comments identify `$0008` as the combat lock set at spawn in non-combat scenes (see [wram-memory-map.md](../../wram-memory-map.md) §Player Flags Reference). A script that sets `$0008` later does not remove this actor; it only disables the attack button elsewhere.
 - `code_02B7BD` clears the **attack-request bit** `$0001` in `playerFlags`. This is the idle label that cancel paths and `AttackCleanup` jump back to, so the bit is cleared again every time the flow returns here.
-- Per frame: `playerFlags & $2A00` (bits 9, 11, 13: game over, script/ability lock, guard/channel stance) → `RTL`; `characterForm >= 2` → `RTL`; otherwise the single `BranchIfPressed(#$0081, &WillAttackDispatch)`.
+- Per frame: `playerFlags & $2A00` (bits 9, 11, 13: game over, script/ability lock, guard/channel stance) → `RTL`; `characterForm >= 2` → `RTL`; otherwise the single `BranchIfPressed(#$8001, &WillAttackDispatch)`.
 
 | Symbol | Relationship |
 |--------|-------------|
@@ -199,7 +199,7 @@ Inferred: the early `RTL` on a locked ability leaves `$0001` set and the attack 
 
 #### FreedanAttackDispatch
 
-Reached from `WillAttackDispatch` by `JMP`. Tests `abilityBitmask & $0050`, runs the same 40-iteration hold, spawns `FreedanAttackPaletteFX`, loads the `$0064` timer. During the timer a fresh L or R press (`#$0030` in this ROM; the vanilla mask also listed the Y and A face bits) aborts to `AttackCleanup`. After the timer: bit 5 clear → release launches Dark Friar; bit 5 set → release launches Dark Friar, a held D-pad direction (`#$0F00`) returns without evaluating L/R (`AttackChargeReturn` is a bare `RTL`), and a fresh L/R launches Aura Barrier (which itself returns unless both speed words are zero).
+Reached from `WillAttackDispatch` by `JMP`. Tests `abilityBitmask & $0050`, runs the same 40-iteration hold, spawns `FreedanAttackPaletteFX`, loads the `$0064` timer. During the timer a fresh press in mask `#$40B0` (L, R, `$4000` or `$0080`) aborts to `AttackCleanup`. After the timer: bit 5 clear → release launches Dark Friar; bit 5 set → release launches Dark Friar, a held D-pad direction (`#$0F00`) returns without evaluating L/R (`AttackChargeReturn` is a bare `RTL`), and a fresh L/R launches Aura Barrier (which itself returns unless both speed words are zero).
 
 #### AttackCleanup
 
@@ -277,7 +277,7 @@ Movement operands are indices into `move_chain_table`, not distances: index 1/3/
 
 #### DarkFriarBounceLoop
 
-Per frame: if actor `$10` bit 14 (`$4000`) is set → `Die`; otherwise `ReloadMoveChains`, `AnimOneFrame`, and (when the frame was staged) hold-time loop. `$4000` in actor `$10` is the **off-screen flag kept by the depth sort**, not a wall-contact flag. In the hold-time loop, if `$0B1C == 2` and `BranchIfPressed(#$0081, &DarkFriarDisableCollide)` (attack held, `joypadRaw`) the trail is detonated.
+Per frame: if actor `$10` bit 14 (`$4000`) is set → `Die`; otherwise `ReloadMoveChains`, `AnimOneFrame`, and (when the frame was staged) hold-time loop. `$4000` in actor `$10` is the **off-screen flag kept by the depth sort**, not a wall-contact flag. In the hold-time loop, if `$0B1C == 2` and `BranchIfPressed(#$8001, &DarkFriarDisableCollide)` (attack held, `joypadRaw`) the trail is detonated.
 
 #### DarkFriarDisableCollide / DarkFriarOnHit
 
@@ -348,7 +348,7 @@ Reached from `LaunchSpinDash`. Consumes the attack bit (`TSB joypadHeld,#$0080`)
 
 - actor `$10` bit 7 (`$0080`, the **hit/iframe marker**, not a wall flag) set → `SpinDashAbort`;
 - charge level `$26` negative or below `$0C` → leave the charge phase;
-- otherwise `$24 = $26 >> 1`, then a re-entry loop: attack released (`BranchIfNotPressed(#$0081, &SpinDashAbort)`) aborts; otherwise `SpinDashChargeTick` runs once and `$24` is decremented.
+- otherwise `$24 = $26 >> 1`, then a re-entry loop: attack released (`BranchIfNotPressed(#$8001, &SpinDashAbort)`) aborts; otherwise `SpinDashChargeTick` runs once and `$24` is decremented.
 
 Leaving the charge phase: `LoadAbilityDamageA(2)`, clear actor `$0100`, set actor `$0200`, spawn `GuidedProjectileActor` (flags `$0302`; id kept in `orbitDiameter,X`), play frame `#1C` once and frame `#1D` four times, `KillSpawnedProjectile`, then `PEA SpinDashRelease-1`, zero both speed words, and set `playerSpeedEw`/`playerSpeedNs` to ±7 (`$0007` / `$FFF9`) from the first of Right (`$0100`), Left (`$0200`), Up (`$0800`), Down (`$0400`) found in `joypadCurrent` (clearing `slopeStepCounter` and `decelStepCounter`), and `RTS` into `SpinDashRelease`.
 

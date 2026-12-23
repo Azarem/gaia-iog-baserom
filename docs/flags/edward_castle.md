@@ -69,7 +69,7 @@ Index 1, byte `$0A00` mask `$02`, D1 scene scratch, scope: scenes $0A, grade **V
 
 Will has just talked to the guard at Kara's door (before the throne scene) or to Kara herself (after it); Kara, the guard and the roast barrel wait on it.
 
-- **Set:** Before the throne scene: ec0A_kara leaves WaitOnFlagByte(#01, #01), sets $1A and prints 'Who is it?'; ec0A_kara_guard has locked the joypad ($CFFC) in the same talk handler; ec0A_barrel_roast leaves its wait and becomes interactable. After the throne scene ($21 set): Will talked to Kara (code_04CC66 sets it); Kara leaves her wait at {314400}, clears her solid mark, becomes the escort and spawns EscortFollowPathTracker; the barrel becomes interactable; the cellar helper (code_04CF5C) stops printing the 'now's the time' hint and tests for the roast.
+- **Set:** Before the throne scene: ec0A_kara leaves WaitOnFlagByte(#01, #01), sets $1A and prints 'Who is it?'; ec0A_kara_guard has locked the joypad ($CFF0) in the same talk handler; ec0A_barrel_roast leaves its wait and becomes interactable. After the throne scene ($21 set): Will talked to Kara (code_04CC66 sets it); Kara leaves her wait at {314400}, clears her solid mark, becomes the escort and spawns EscortFollowPathTracker; the barrel becomes interactable; the cellar helper (code_04CF5C) stops printing the 'now's the time' hint and tests for the roast.
 - **Clear:** Kara, the Kara-door guard and the barrel keep waiting; the cellar helper prints the 'If you want to take her away, now's the time...' line when Will presses the button on the steps.
 - **Runtime:** FR20_20261105: FL21-11 set: Talking to the Kara-door guard with $21 clear sets scratch $01 (D=12A0, entry 84:C96D, f=20873) and arms the barrel (ec0A_barrel_roast moves from @19 to @22, chatPtr ... (O)
 - **Queue:** FL21-11
@@ -179,7 +179,7 @@ Index 2, byte `$0A00` mask `$04`, D1 scene scratch, scope: scenes $0A, grade **V
 
 Kara has answered through the door ('Who is it?', 'A guest?'); the guard at her door speaks and lets Will in.
 
-- **Set:** ec0A_kara_guard leaves WaitOnFlagByte(#02, #01), shows frame #1C, waits #1D, prints the 'shabby boy ... let him in' dialog, clears his solid marks and releases the joypad lock ($CFFC TRB).
+- **Set:** ec0A_kara_guard leaves WaitOnFlagByte(#02, #01), shows frame #1C, waits #1D, prints the 'shabby boy ... let him in' dialog, clears his solid marks and releases the joypad lock ($CFF0 TRB).
 - **Clear:** The guard stays solid and his interact handler is removed (SetInteractHandler #$0000).
 - **Evidence:**
   - extracted/edward_castle/edward_castle/ec0A_kara.asm:41 {314279}
@@ -342,7 +342,7 @@ Index 5, byte `$0A00` mask `$20`, D1 scene scratch, scope: scenes $0A, grade **V
 
 King Edward has finished the throne-room audience (Yes or No, 'Guards!! Throw this impudent weasel in prison!!').
 
-- **Set:** ec0A_edward (waiting on it after his own talk handler set it) locks the joypad ($CFFC), sets $0A and prints 'Soldier: Yes, sir!'.
+- **Set:** ec0A_edward (waiting on it after his own talk handler set it) locks the joypad ($CFF0), sets $0A and prints 'Soldier: Yes, sir!'.
 - **Clear:** Edward stands at his throne with the audience talk handler.
 - **Evidence:**
   - extracted/edward_castle/edward_castle/ec0A_edward.asm:51 {312330}
@@ -647,7 +647,7 @@ Index 63, byte `$0A07` mask `$80`, D2 story / world events, scope: everywhere, g
 Will has shown the letter to the entrance guard in Edward's Castle (scene $0A); the guard lets him pass.
 
 - **Set:** ec0A_left_guard does not lock the joypad at spawn; he patrols (code_04BFFD, code_04C023) with the 'Go to the second floor' talk handler.
-- **Clear:** At spawn (with $21 clear) ec0A_left_guard sets the joypad lock ($CFFC, joypadMaskStd $065A), runs its first walk loop (StageSpriteLoopMoveX), prints 'I must report this intrusion' / 'Will shows the letter to the guard.' / 'A guest of the King? ... you may pass.', sets the flag and releases the lock ($CFFC TRB).
+- **Clear:** At spawn (with $21 clear) ec0A_left_guard sets the joypad lock ($CFF0, joypadMaskStd $065A), runs its first walk loop (StageSpriteLoopMoveX), prints 'I must report this intrusion' / 'Will shows the letter to the guard.' / 'A guest of the King? ... you may pass.', sets the flag and releases the lock ($CFF0 TRB).
 - **Excludes:** `ec_throne_room_done`
 - **Runtime:** FR10_20261104: FL32-40 scene $0A set: set 1 time(s) in scene $0A, first at frame 20619 with the player at (504,704), by the COP at ROM offset 311322 (edward_castle/edward_castle/ec0A_left_guard.asm:32); FL32-40 scene $0A set: Scene $0A: arrival free (mask $0000, moves d+0+38 u+0-40 l-32+2 r+40+0) | clear: Scene $0A: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 239 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**

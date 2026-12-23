@@ -491,8 +491,6 @@ StageMove {
     STA $24
     STA $00002C, X
     STA $00002E, X
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -633,8 +631,6 @@ TickMoveComplete {
     JMP $&TickMoveStep    ; Jump back to TickMoveStep for another interpolation pass
 
   loc_008FD5:
-    LDA $0C
-    STA $02
     LDA $0A               ; All passes complete: save resume PC
     STA $00
     PLA                   ; Yield RTL to return to calling script

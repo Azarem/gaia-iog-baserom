@@ -11,7 +11,7 @@
 ; === ENTRY (monitor child) ===
 ; 
 ; DarkSpaceInteractionMonitor (hidden child, flags $2300, $24 = variant) runs every frame, but not while displayModeFlags bit $0080 (display-filter actor mode) is set. It tests BranchIfPlayerInRelTiles ( -1, 0, 1, 1 ): the player's tile offset from the portal must satisfy -1 < dx <= 1 and 0 < dy <= 1. Then BranchIfPressed $0801 (raw Up) leads to DarkSpaceMonitorStartWarp, which runs in the MONITOR's context (Y = $04 is the portal):
-; 1. joypadMaskStd |= $CFFC (every button except Select and Start; the ROM has $CFF0 and db-us/transforms.json widens it, as in the other scripts) and the PLAYER's $10 |= $2000: the player becomes hidden (SortActorsByDepth skips actors with bit $2000).
+; 1. joypadMaskStd |= $CFF0 (every button except Select and Start) and the PLAYER's $10 |= $2000: the player becomes hidden (SortActorsByDepth skips actors with bit $2000).
 ; 2. The monitor's own X/Y := the player's X/Y, SFX $0C on both channels, the monitor's own $2000 cleared (it becomes visible) and animation #1C of spriteset_pickups_effects plays once at the player's spot, then 29 more frames.
 ; 3. The player's X/Y := the portal's X/Y; playerXPos = X - 8, playerYPos = Y - 16 and the tile words playerXTile/YTile (>> 4). That puts the player one tile north of the portal, which is where the room's E6 warp rectangle lies, so the normal warp check fires.
 ; 4. gfxCacheIdxB := $0101 (exit and enter speed 1), gfxCacheIdxA := $0200 (exit effect 0 = fade, enter effect 2 = mosaic), layerPriorityFlag |= $0200 (camera frozen / chests off while the warp runs) and globalScriptIndex := the variant for sE6_gaia's layout switch. The monitor then idles (SetEntryHere + RTL).

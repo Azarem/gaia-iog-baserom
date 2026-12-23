@@ -5,13 +5,17 @@
 ; the locations the party has visited.
 ---------------------------------------------
 
+?BANK 06
+
+?INCLUDE 'av69_kara'
+
 ---------------------------------------------
 
 av6A_kara [
   actor-def < #1A, #00, #30, {
 
   code_06C385:
-    COP [BranchOnFlagByte] ( #8D, #01, &av6A_kara_destroy )
+    COP [BranchOnFlagByte] ( #8D, #01, &av69_kara.av69_kara_destroy )
     COP [WaitOnFlagByte] ( #8C, #01 )
     LDA #$2000
     TRB $10
@@ -30,11 +34,6 @@ av6A_kara [
 code_06C3AC {
     COP [PrintDialogString] ( &dialogstring_06C417 )
     RTL 
-}
----------------------------------------------
-
-av6A_kara_destroy {
-    COP [Die]
 }
 ---------------------------------------------
 

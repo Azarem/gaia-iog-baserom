@@ -39,7 +39,7 @@
 | `$098146` | `$098515` | 975 | `babel_tower` / `btDC_plane_jumping` | actor-def | babel_flight |
 | `$098515` | `$098620` | 267 | `btE3_kara` / `btE3_kara` | actor-def | babel_upper_floors |
 | `$098620` | `$098718` | 248 | `babel_tower` / `btDE_kara_missing` | actor-def | babel_entrance |
-| `$0986DF` | `$0986E1` | 2 | `btE3_kara` / `btE3_kara_destroy` | Code | babel_upper_floors |
+| `$0986DF` | `$0986E1` | 2 | `btDE_kara_missing` / `btDE_kara_missing_destroy` | Code | babel_upper_floors |
 | `$098718` | `$098748` | 48 | `babel_tower` / `btE0_actor_098718` | actor-def | babel_middle_floors |
 | `$098748` | `$098778` | 48 | `babel_tower` / `btE0_actor_098748` | actor-def | babel_middle_floors |
 | `$098778` | `$0987A8` | 48 | `babel_tower` / `btE0_actor_098778` | actor-def | babel_middle_floors |
@@ -235,7 +235,7 @@ Pattern: `MarkSolidAbs` × 2 → `SpawnMarkedAfterAbs` (2× `bt_actor_099B1C`) �
 |------|-------------|
 | `btE3_dao_travel_spirit` | Spirit NPC using `table_0EDA00` metasprite (frame `#04`). Solid, interactable. On interact: prints warning *"If you proceed, you will not be able to turn back..."*, then `DialogueOptions(#02,#02)` with Quit / Return to Dao. Both "quit" options close dialog. Return option: clears `$066D`/`$0670`, sets `gfxCacheIdxA=#$0202`, `gfxCacheIdxB=#$0404`, → `QueueMapChange` to scene `$C3` at `($0210,$0090)` with transition `#03`. |
 | `btE3_kara` | Kara encounter on upper floors. If flag `#D4` set or player not at `($0080,$01A0)`, destroys self. Otherwise: adds `(+8,0)` position offset, locks joypad, walks right (`StageSpriteMoveX #20,#12`), poses, prints dialogue (*"Kara! Where did you go?!" / "There was talk that the vampire woman had come..."*). Spawns `EscortFollowPathTracker` with orbit config (`angle=4`, `diameter=$1A`). Sets `$10` flags `$0B00` (follower visibility), sets flag `#D4`. |
-| `btE3_kara_destroy` | 2-byte stub: `COP [Die]`. Target for kara branch-if-already-found. |
+| `btDE_kara_missing_destroy` | 2-byte stub: `COP [Die]`, shared with `btE3_kara`. Target for kara branch-if-already-found. |
 | `btE3_actor_0987D8` | Door controller for tiles `($29,$38)` / `($2A,$38)`. Opens when flag word `$0179` set. Same pattern as middle floor doors, spawns markers at `($02AE,$0384)` / `($02AE,$0374)`. |
 
 ---

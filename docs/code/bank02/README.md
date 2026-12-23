@@ -199,7 +199,7 @@ A self-contained inventory actor (`?BANK 02`). Direct includes: `flag_helpers`, 
 | [player-movement.md](player-movement.md) | Six movement files, collision cascade |
 | [attack-ability-system.md](attack-ability-system.md) | `AttackSystemEntry` dispatch for Will and Freedan (`characterForm` 0 and 1), `abilityBitmask` checks, charge / release, trail followers |
 | [slope-ramp-physics.md](slope-ramp-physics.md) | Terrain slope companion actor |
-| [inventory-menu.md](inventory-menu.md) | `InventoryMenuDef` actor: four tabs, 16 slot actors, cursors, Yes/No prompt, this baserom's input masks |
+| [inventory-menu.md](inventory-menu.md) | `InventoryMenuDef` actor: four tabs, 16 slot actors, cursors, Yes/No prompt, input masks |
 | [inventory-overlay.md](inventory-overlay.md) | `OpenInventoryScreen`: save, scene `$FF` run loop, restore; save / restore map |
 | [utility-functions.md](utility-functions.md) | ShowDialogueFrame, VRAM buffer clear |
 
@@ -568,4 +568,4 @@ The 29 bank 02 ASM files, grouped by directory under `extracted/` (engine, playe
 - **`db-us/blocks.json`** — block/part structure definitions
 - **`db-us/names/bank02.json`** — 546 named addresses in bank 02
 - **`db-us/overrides.json`** — per-address register state corrections
-- **`db-us/transforms.json`** — per-block regex rewrites that make the extracted asm differ from vanilla (button masks in `attack_ability_system`, `player_character` and `inventory_menu`)
+- **[`InputMasks.patch.asm`](../../../baserom/player-input/InputMasks.patch.asm)** — changes the button masks and the default remap at build time; the extracted asm and these docs show the original values

@@ -67,7 +67,7 @@
 | `$0B9BAC` | `$0B9C44` | 152 | `mtA0_skulker` / `mtA0_skulker_ns` | actor-def | Mountain Temple |
 | `$0B9C44` | `$0B9C4E` | 10 | `mtA0_skulker` / `mtA0_skulker2` | actor-def | Mountain Temple |
 | `$0B9C4E` | `$0B9D0F` | 193 | `mtA0_skulker` / `mtA0_skulker_ew` | actor-def | Mountain Temple |
-| ↳ `$0B9CE8` | `$0B9D0F` | 39 | `gw8A_sand_fanger` / `sub_0B9CE8` *(shared)* | Code | Great Wall |
+| ↳ `$0B9CE8` | `$0B9D0F` | 39 | `mtA0_skulker` / `code_0B9CE8` *(shared with `gw8A_sand_fanger`)* | Code | Great Wall |
 | `$0B9D0F` | `$0B9DCD` | 190 | `mtA1_yorrick_ns` / `mtA1_yorrick_1` | actor-def | Mountain Temple |
 | `$0B9DCD` | `$0B9E8B` | 190 | `mtA1_yorrick_ns` / `mtA1_yorrick_2` | actor-def | Mountain Temple |
 | `$0B9E8B` | `$0B9F53` | 200 | `mtA1_yorrick_ew` / `mtA1_yorrick_3` | actor-def | Mountain Temple |
@@ -174,7 +174,7 @@
 
 #### `gw8A_sand_fanger` / `btF5_neo_fanger` — Sand Fanger Boss (3,064 bytes)
 
-Multi-phase boss actor spawned in scene `$8A` (Sand Fanger Lair) and scene `$F5` (Dark Fanger Lair — Babel Tower rematch). The arena setup creates `MarkSolidAbs` barrier tiles and triggers the fight when the player enters specific tile zones, playing music `#0F`. The boss cycles through RNG-weighted attack patterns including orbital swoops (`ApplyOrbitalOffsetXY`), horizontal sweeps toward the player, and minion spawns when the active actor count drops below threshold. The `btF5_neo_fanger` entry point provides an alternate intro for the Babel Tower rematch, hijacking the player script with different post-fight flow. On defeat, the standard boss reward sequence clears spawned helpers, prints *"You've defeated the Sand Fanger!"*, and transitions to scene `$FD`. A shared subroutine `sub_0B9CE8` at `$0B9CE8` (physically within the Skulker's address range) provides sine-scaled offset calculations used by the boss.
+Multi-phase boss actor spawned in scene `$8A` (Sand Fanger Lair) and scene `$F5` (Dark Fanger Lair — Babel Tower rematch). The arena setup creates `MarkSolidAbs` barrier tiles and triggers the fight when the player enters specific tile zones, playing music `#0F`. The boss cycles through RNG-weighted attack patterns including orbital swoops (`ApplyOrbitalOffsetXY`), horizontal sweeps toward the player, and minion spawns when the active actor count drops below threshold. The `btF5_neo_fanger` entry point provides an alternate intro for the Babel Tower rematch, hijacking the player script with different post-fight flow. On defeat, the standard boss reward sequence clears spawned helpers, prints *"You've defeated the Sand Fanger!"*, and transitions to scene `$FD`. A shared subroutine `code_0B9CE8` at `$0B9CE8` (physically within the Skulker's address range) provides sine-scaled offset calculations used by the boss.
 
 Key sub-actors:
 - **Orbiting eye minions** — 4 attack modes each, flag-driven
@@ -229,7 +229,7 @@ Arrow projectiles travel until blocked and apply `ApplyPlayerHitstun` on impact.
 
 #### `mtA0_skulker` — Skulker Enemy (365 bytes, 4 variants)
 
-**Scenes:** `$A0`–`$A7` (all Mt. Temple combat rooms). Patrolling corridor enemy that oscillates along one axis using sine-table math (`sub_0B9CE8`). **Four entry points** provide orientation stubs:
+**Scenes:** `$A0`–`$A7` (all Mt. Temple combat rooms). Patrolling corridor enemy that oscillates along one axis using sine-table math (`code_0B9CE8`). **Four entry points** provide orientation stubs:
 
 | Entry | Behavior |
 |-------|----------|
@@ -421,7 +421,7 @@ On death, spawns a **smaller secondary ghost** with its own HP (`enemy_stats_tab
 
 #### `sFC_title_start_handler` — Start Button / Skip Handler (84 bytes)
 
-**Scenes:** `$FC` (title screen), `$8C`–`$8F` (prologue scenes, spawned as `sFC_sFC_title_start_handler` variant). Masks joypad (`joypadMaskStd |= $FFFC`; ROM `$FFF0`), polls for Start with `BranchIfPressed #$1001` (`$1000` = Start, bit 0 = read `joypadRaw`; R is not tested). On press: clears gfx cache, queues map change to `$FA` (diary/save menu), waits through vblank, and blanks screen. On title screen this opens the diary menu; during prologue it acts as a skip gate.
+**Scenes:** `$FC` (title screen), `$8C`–`$8F` (prologue scenes, spawned as `sFC_sFC_title_start_handler` variant). Masks joypad (`joypadMaskStd |= $FFF0`; ROM `$FFF0`), polls for Start with `BranchIfPressed #$1001` (`$1000` = Start, bit 0 = read `joypadRaw`; R is not tested). On press: clears gfx cache, queues map change to `$FA` (diary/save menu), waits through vblank, and blanks screen. On title screen this opens the diary menu; during prologue it acts as a skip gate.
 
 ### 4.7 Prologue — Cutscene Actors
 
@@ -735,7 +735,7 @@ the Haunt spawns a smaller secondary ghost that continues pursuing the player.
 ### Cross-block code sharing
 - `aw_actor_0BBEE9.code_0BBF64` is reused by both the Goldcap spore system and
   the Mummy Queen's phase-2 homing orbs
-- `sub_0B9CE8` (Sand Fanger) physically lives within the Skulker's range
+- `mtA0_skulker.code_0B9CE8` is also used by the Sand Fanger
 - `sub_0BA5D5` (Fire Sprite) lives at the end of the Acid Spider's range
 
 ### Development remnants

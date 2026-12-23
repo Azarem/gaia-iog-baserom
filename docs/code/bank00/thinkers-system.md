@@ -151,7 +151,7 @@ GlobalAmbientInteractEntry: clear animScratch2 bit $0800 → leave Light runners
   GlobalAmbientClearTalkInput
 ```
 
-**Interact bit:** **`joypadCurrent` `$8000`** (logical interact; this build maps to **A** via `transforms.json` — see block note).
+**Interact bit:** **`joypadCurrent` `$8000`** (logical interact: **A** in the Type 1 map, **B** in the identity map — see block note).
 
 **Spawn coverage:** **`59`** `@global_ambient_dispatcher` records in source lists; **`70`** scenes use dispatcher-only list; **11** scene IDs omit dispatcher entirely (`$E5`, `$E8`, `$FA`, `$FB`, `$FD`, `$FF`, credits `$F7`, space `$E7`, etc.).
 

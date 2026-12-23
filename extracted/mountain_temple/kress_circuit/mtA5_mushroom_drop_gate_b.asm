@@ -3,6 +3,10 @@
 ; Dies at spawn when flag word $0167 is set. Otherwise it waits on WaitOnFlagByte ( #02, #01 ), raised by UseItem_MushroomWater at stem B (tiles (28,24)-(2A,25)). It then locks the joypad, removes item #1A and plays sound #0F on channel 1 before each BG change of the sequence #60, #61, #61, #62-#67, sets $0167, unlocks the joypad and dies.
 ---------------------------------------------
 
+?BANK 07
+
+?INCLUDE 'mtA2_mushroom_drop_gate'
+
 !joypadMaskStd                  065A
 
 ---------------------------------------------
@@ -11,7 +15,7 @@ mtA5_mushroom_drop_gate_b [
   actor-def < #00, #00, #30, {
 
   code_07E899:
-    COP [BranchOnFlagWord] ( #$0167, #01, &f_mtA5_actor_07E896_destroy )
+    COP [BranchOnFlagWord] ( #$0167, #01, &mtA2_mushroom_drop_gate.f_mtA2_actor_07E7F0_destroy )
     COP [WaitOnFlagByte] ( #02, #01 )
     LDA #$EFF0
     TSB $joypadMaskStd
@@ -49,8 +53,3 @@ mtA5_mushroom_drop_gate_b [
     COP [Die]
 } >
 ]
----------------------------------------------
-
-f_mtA5_actor_07E896_destroy {
-    COP [Die]
-}

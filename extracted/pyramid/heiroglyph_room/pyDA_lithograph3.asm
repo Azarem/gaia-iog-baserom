@@ -32,7 +32,7 @@ code_08C90E {
 
 code_08C915 {
     COP [BranchOnFlagByte] ( #C4, #01, &code_08C933 )
-    COP [PrintDialogString] ( &pyDA_lithograph1.dialogstring_08C7C9 )
+    COP [PrintDialogString] ( &dialogstring_08C934 )
     COP [GiveItem] ( #20, &pyDA_lithograph1.pyDA_lithograph_full )
     COP [SetFlagByte] ( #C4 )
     LDA #$0080
@@ -44,3 +44,4 @@ code_08C933 {
     RTL 
 }
 
+dialogstring_08C934 `[DEF][TPL:0]There's a lithograph on[N]this wall. I heard in[N]Dao that it's[N]a hieroglyph...[FIN]Let's try to remove[N]the lithograph.[PAL:0][FIN]`

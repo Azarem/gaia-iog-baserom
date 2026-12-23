@@ -3,6 +3,8 @@
 ; $D4 is set by btDF_kara (scene $DF) and by btE3_kara (scene $E3).
 ---------------------------------------------
 
+?BANK 09
+
 ?INCLUDE 'EscortFollowPathTracker'
 ?INCLUDE 'GetPlayerFacingDirection'
 ?INCLUDE 'spriteset_pickups_effects'

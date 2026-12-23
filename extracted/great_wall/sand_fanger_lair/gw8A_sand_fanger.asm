@@ -9,13 +9,14 @@
 ; reward: "You've defeated the Sand Fanger! Look! A Mystic Statue!"
 ---------------------------------------------
 
+?BANK 0B
+
 ?INCLUDE 'ApplyOrbitalOffsetXY'
 ?INCLUDE 'enemy_stats_table'
 ?INCLUDE 'EnemyDeathFlash'
 ?INCLUDE 'EnemyDefeatDispatch'
 ?INCLUDE 'flag_helpers'
-?INCLUDE 'hardware_math'
-?INCLUDE 'math_lookup_tables'
+?INCLUDE 'mtA0_skulker'
 ?INCLUDE 'player_transition_handlers'
 ?INCLUDE 'sE6_gaia'
 ?INCLUDE 'SetPlayerIgnoreContactFlag'
@@ -384,7 +385,7 @@ code_0B8313 {
     COP [StageSprAndHitbox] ( #00 )
     COP [StageMoveY] ( #08 )
     COP [SetEntryHere]
-    JSR $&sub_0B9CE8
+    JSR $&mtA0_skulker.code_0B9CE8
     CLC 
     ADC $7F100C, X
     STA $14
@@ -410,7 +411,7 @@ code_0B8348 {
     COP [StageSprAndHitbox] ( #04 )
     COP [StageMoveY] ( #0B )
     COP [SetEntryHere]
-    JSR $&sub_0B9CE8
+    JSR $&mtA0_skulker.code_0B9CE8
     CLC 
     ADC $7F100C, X
     STA $14
@@ -1588,32 +1589,5 @@ code_0B8BCB {
     ADC $14
     STA $14
     STA $24
-    RTS 
-}
----------------------------------------------
-
-sub_0B9CE8 {
-    LDA $orbitAngle, X
-    TAY 
-    SEP #$20
-    CLC 
-    LDA $&math_lookup_tables.sine_table_8bit, Y
-    BPL loc_0B9CF9
-    EOR #$FF
-    INC 
-    SEC 
-
-  loc_0B9CF9:
-    XBA 
-    LDA $orbitDiameter, X
-    JSL $@hardware_math.Multiply8x8Unsigned
-    REP #$20
-    XBA 
-    AND #$00FF
-    BCC loc_0B9D0E
-    EOR #$FFFF
-    INC 
-
-  loc_0B9D0E:
     RTS 
 }

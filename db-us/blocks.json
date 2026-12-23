@@ -499,11 +499,10 @@
         "dark_castoth_layer_config": { "start": 49016, "end": 49033, "type": "thinker-def", "scene": "dark_castoth_lair", "movable": true },
         "btE3_dao_travel_spirit": { "start": 622592, "end": 622787, "type": "actor-def", "scene": "babel_upper_floors", "movable": true },
         "btDC_plane_jumping": { "start": 622918, "end": 623893, "type": "actor-def", "scene": "babel_flight", "movable": true },
-        "btE3_kara": { "scene": "babel_upper_floors", "movable": true, "parts": {
-            "btE3_kara": { "start": 623893, "end": 624160, "type": "actor-def" },
-            "btE3_kara_destroy": { "start": 624351, "end": 624353, "type": "Code" }
+        "btE3_kara": { "scene": "babel_upper_floors", "parts": {
+            "btE3_kara": { "start": 623893, "end": 624160, "type": "actor-def" }
         } },
-        "btDE_kara_missing": { "start": 624160, "end": 624408, "type": "actor-def", "scene": "babel_entrance", "movable": true },
+        "btDE_kara_missing": { "start": 624160, "end": 624408, "type": "actor-def", "scene": "babel_entrance" },
         "btE0_crystal_gate_a": { "start": 624408, "end": 624456, "type": "actor-def", "scene": "babel_middle_floors", "movable": true },
         "btE0_crystal_gate_b": { "start": 624456, "end": 624504, "type": "actor-def", "scene": "babel_middle_floors", "movable": true },
         "btE0_crystal_gate_c": { "start": 624504, "end": 624552, "type": "actor-def", "scene": "babel_middle_floors", "movable": true },
@@ -594,34 +593,29 @@
         "st68_mushrooms": { "start": 440384, "end": 440631, "type": "actor-def", "scene": "undersea_tunnel", "movable": true },
         "st68_ambient_bubbles": { "start": 440631, "end": 440818, "type": "actor-def", "scene": "undersea_tunnel", "movable": true },
         "av69_signs": { "start": 440841, "end": 440965, "type": "actor-def", "scene": "angel_entrance", "movable": true },
-        "av69_lance": { "start": 440965, "end": 441327, "type": "actor-def", "scene": "angel_entrance", "movable": true },
-        "av6A_lance": { "scene": "angel_annex", "movable": true, "parts": {
-            "av6A_lance": { "start": 441327, "end": 442362, "type": "actor-def" },
-            "av6A_lance_destroy": { "start": 441080, "end": 441082, "order": 441331, "type": "Code" }
+        "av69_lance": { "start": 440965, "end": 441327, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_lance": { "scene": "angel_annex", "parts": {
+            "av6A_lance": { "start": 441327, "end": 442362, "type": "actor-def" }
         } },
-        "av69_neil": { "start": 442362, "end": 442424, "type": "actor-def", "scene": "angel_entrance", "movable": true },
-        "av6A_neil": { "scene": "angel_annex", "movable": true, "parts": {
-            "av6A_neil": { "start": 442424, "end": 442802, "type": "actor-def" },
-            "av6A_neil_destroy": { "start": 442422, "end": 442424, "order": 442428, "type": "Code" }
+        "av69_neil": { "start": 442362, "end": 442424, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_neil": { "scene": "angel_annex", "parts": {
+            "av6A_neil": { "start": 442424, "end": 442802, "type": "actor-def" }
         } },
-        "av69_lily": { "start": 442802, "end": 443022, "type": "actor-def", "scene": "angel_entrance", "movable": true },
-        "av6A_lily": { "scene": "angel_annex", "movable": true, "parts": {
-            "av6A_lily": { "start": 443022, "end": 443208, "type": "actor-def" },
-            "av6A_lily_destroy": { "start": 442914, "end": 442916, "order": 443026, "type": "Code" }
+        "av69_lily": { "start": 442802, "end": 443022, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_lily": { "scene": "angel_annex", "parts": {
+            "av6A_lily": { "start": 443022, "end": 443208, "type": "actor-def" }
         } },
-        "av69_kara": { "scene": "angel_entrance", "movable": true, "parts": {
+        "av69_kara": { "scene": "angel_entrance", "parts": {
             "av69_kara": { "start": 443208, "end": 443266, "type": "actor-def" },
             "dialogstring_06C3B1": { "start": 443313, "end": 443415, "type": "DialogString" }
         } },
-        "av6A_kara": { "scene": "angel_annex", "movable": true, "parts": {
+        "av6A_kara": { "scene": "angel_annex", "parts": {
             "av6A_kara": { "start": 443266, "end": 443313, "type": "actor-def" },
-            "av6A_kara_destroy": { "start": 443264, "end": 443266, "order": 443270, "type": "Code" },
             "dialogstring_06C417": { "start": 443415, "end": 443498, "order": 443271, "type": "DialogString" }
         } },
-        "av69_erik": { "start": 443498, "end": 443577, "type": "actor-def", "scene": "angel_entrance", "movable": true },
-        "av6A_erik": { "scene": "angel_annex", "movable": true, "parts": {
-            "av6A_erik": { "start": 443577, "end": 444122, "type": "actor-def" },
-            "av6A_erik_destroy": { "start": 443575, "end": 443577, "order": 443581, "type": "Code" }
+        "av69_erik": { "start": 443498, "end": 443577, "type": "actor-def", "scene": "angel_entrance" },
+        "av6A_erik": { "scene": "angel_annex", "parts": {
+            "av6A_erik": { "start": 443577, "end": 444122, "type": "actor-def" }
         } },
         "av6B_ocean_ache": { "start": 444122, "end": 444245, "type": "actor-def", "scene": "angel_village", "movable": true },
         "av6B_villagers1": { "start": 444245, "end": 444944, "type": "actor-def", "scene": "angel_village", "movable": true },
@@ -836,7 +830,7 @@
         "nvAD_erik": { "start": 560031, "end": 560142, "type": "actor-def", "scene": "vacant_hut", "movable": true },
         "nvAD_hamlet": { "start": 560142, "end": 560209, "type": "actor-def", "scene": "vacant_hut", "movable": true },
         "nvAC_bonfire": { "start": 560209, "end": 560237, "type": "actor-def", "scene": "native_village", "movable": true },
-        "nvAC_hand_man": { "scene": "native_village", "movable": true, "parts": {
+        "nvAC_hand_man": { "scene": "native_village", "parts": {
             "nvAC_hand_man1": { "start": 560237, "end": 560491, "type": "actor-def" },
             "nvAC_hand_man2": { "start": 561736, "end": 561756, "type": "actor-def" }
         } },
@@ -844,10 +838,9 @@
             "nvAC_dumpling_man1": { "start": 560491, "end": 560774, "type": "actor-def" },
             "nvAC_dumpling_man2": { "start": 561664, "end": 561736, "type": "actor-def" }
         } },
-        "nvAC_staring_man": { "scene": "native_village", "movable": true, "parts": {
+        "nvAC_staring_man": { "scene": "native_village", "parts": {
             "nvAC_staring_man1": { "start": 560774, "end": 561032, "type": "actor-def" },
-            "nvAC_staring_man2": { "start": 561756, "end": 561826, "type": "actor-def" },
-            "nvAC_staring_man2_destroy": { "start": 560324, "end": 560326, "order": 561760, "type": "Code" }
+            "nvAC_staring_man2": { "start": 561756, "end": 561826, "type": "actor-def" }
         } },
         "nvAC_map_kid": { "start": 561032, "end": 561290, "type": "actor-def", "scene": "native_village", "movable": true },
         "nvAC_beckon_kid": { "start": 561290, "end": 561664, "type": "actor-def", "scene": "native_village", "movable": true },
@@ -867,23 +860,21 @@
             }
         },
         "mtA0_intro": { "start": 517981, "end": 518128, "type": "actor-def", "scene": "kress_entrance", "movable": true },
-        "mtA2_mushroom_drop_gate": { "scene": "kress_crossroads", "movable": true, "parts": {
+        "mtA2_mushroom_drop_gate": { "scene": "kress_crossroads", "parts": {
             "mtA2_mushroom_drop_gate": { "start": 518128, "end": 518209, "type": "actor-def" },
             "f_mtA2_actor_07E7F0_destroy": { "start": 518209, "end": 518211, "type": "Code" }
         } },
-        "mtA5_mushroom_drop_gate_a": { "scene": "kress_circuit", "movable": true, "parts": {
-            "mtA5_mushroom_drop_gate_a": { "start": 518211, "end": 518294, "type": "actor-def" },
-            "f_mtA5_actor_07E843_destroy": { "start": 518209, "end": 518211, "order": 518215, "type": "Code" }
+        "mtA5_mushroom_drop_gate_a": { "scene": "kress_circuit", "parts": {
+            "mtA5_mushroom_drop_gate_a": { "start": 518211, "end": 518294, "type": "actor-def" }
         } },
-        "mtA5_mushroom_drop_gate_b": { "scene": "kress_circuit", "movable": true, "parts": {
-            "mtA5_mushroom_drop_gate_b": { "start": 518294, "end": 518401, "type": "actor-def" },
-            "f_mtA5_actor_07E896_destroy": { "start": 518209, "end": 518211, "order": 518298, "type": "Code" }
+        "mtA5_mushroom_drop_gate_b": { "scene": "kress_circuit", "parts": {
+            "mtA5_mushroom_drop_gate_b": { "start": 518294, "end": 518401, "type": "actor-def" }
         } },
         "mtA1_fire_sprite": { "movable": true, "parts": {
             "mtA1_fire_sprite": { "start": 759867, "end": 760738, "type": "actor-def" },
             "sub_0BA5D5": { "start": 763349, "end": 763359, "type": "Code" }
         } },
-        "mtA0_skulker": { "movable": true, "parts": {
+        "mtA0_skulker": { "parts": {
             "mtA0_skulker1": { "start": 760738, "end": 760748, "type": "actor-def" },
             "mtA0_skulker_ns": { "start": 760748, "end": 760900, "type": "actor-def" },
             "mtA0_skulker2": { "start": 760900, "end": 760910, "type": "actor-def" },
@@ -1208,14 +1199,12 @@
     "diamond_mine": {
         "dm3F_switch": { "start": 380960, "end": 381030, "type": "actor-def", "scene": "mine_main", "movable": true },
         "dm3F_mine_collapse_trigger": { "start": 381030, "end": 381070, "type": "actor-def", "scene": "mine_main", "movable": false },
-        "dm47_imas": { "start": 381070, "end": 381274, "type": "actor-def", "scene": "mine_inner", "movable": true },
-        "dm47_remus": { "scene": "mine_inner", "movable": true, "parts": {
-            "dm47_remus": { "start": 381274, "end": 381475, "type": "actor-def" },
-            "dm47_remus_destroy": { "start": 381117, "end": 381119, "order": 381278, "type": "Code" }
+        "dm47_imas": { "start": 381070, "end": 381274, "type": "actor-def", "scene": "mine_inner" },
+        "dm47_remus": { "scene": "mine_inner", "parts": {
+            "dm47_remus": { "start": 381274, "end": 381475, "type": "actor-def" }
         } },
-        "dm47_sam": { "scene": "mine_inner", "movable": true, "parts": {
-            "dm47_sam": { "start": 381475, "end": 382110, "type": "actor-def" },
-            "dm47_sam_destroy": { "start": 381117, "end": 381119, "order": 381479, "type": "Code" }
+        "dm47_sam": { "scene": "mine_inner", "parts": {
+            "dm47_sam": { "start": 381475, "end": 382110, "type": "actor-def" }
         } },
         "dm_mine_static_prop": { "start": 382110, "end": 382127, "type": "Code", "scene": "mine_inner", "movable": true },
         "dm45_key": { "start": 382127, "end": 382248, "type": "actor-def", "scene": "mine_morgue", "movable": true },
@@ -1283,9 +1272,8 @@
         "gw83_switch": { "start": 507300, "end": 507368, "type": "actor-def", "scene": "wall_dive", "movable": true },
         "gw88_tomb_dark_space": { "start": 507368, "end": 507426, "type": "actor-def", "scene": "wall_tomb", "movable": true },
         "gw85_spin_dash_gate": { "start": 518401, "end": 518439, "type": "actor-def", "scene": "wall_rampway", "movable": true },
-        "gw8A_sand_fanger": { "scene": "sand_fanger_lair", "movable": true, "parts": {
-            "btF5_neo_fanger": { "start": 753664, "end": 756728, "type": "actor-def" },
-            "sub_0B9CE8": { "start": 761064, "end": 761103, "type": "Code" }
+        "gw8A_sand_fanger": { "scene": "sand_fanger_lair", "parts": {
+            "btF5_neo_fanger": { "start": 753664, "end": 756728, "type": "actor-def" }
         } },
         "gw88_short_wall_spear": { "start": 756728, "end": 756784, "type": "actor-def", "scene": "wall_tomb", "movable": true },
         "gw82_wall_spear": { "start": 756784, "end": 756848, "type": "actor-def", "movable": true },
@@ -1326,14 +1314,12 @@
         "eu91_book": { "start": 517308, "end": 517387, "type": "actor-def", "scene": "euro", "movable": true },
         "eu93_found": { "start": 517387, "end": 517485, "type": "actor-def", "scene": "power_house", "movable": true },
         "eu9D_altar": { "start": 517485, "end": 517636, "type": "actor-def", "scene": "dark_chapel", "movable": true },
-        "eu9A_friezer": { "start": 517636, "end": 517782, "type": "actor-def", "scene": "friezers_house", "movable": true },
-        "eu9A_max": { "scene": "friezers_house", "movable": true, "parts": {
-            "eu9A_max": { "start": 517782, "end": 517907, "type": "actor-def" },
-            "eu9A_max_destroy": { "start": 517654, "end": 517656, "order": 517786, "type": "Code" }
+        "eu9A_friezer": { "start": 517636, "end": 517782, "type": "actor-def", "scene": "friezers_house" },
+        "eu9A_max": { "scene": "friezers_house", "parts": {
+            "eu9A_max": { "start": 517782, "end": 517907, "type": "actor-def" }
         } },
-        "eu9A_rudy": { "scene": "friezers_house", "movable": true, "parts": {
-            "eu9A_rudy": { "start": 517907, "end": 517981, "type": "actor-def" },
-            "eu9A_rudy_destroy": { "start": 517654, "end": 517656, "order": 517911, "type": "Code" }
+        "eu9A_rudy": { "scene": "friezers_house", "parts": {
+            "eu9A_rudy": { "start": 517907, "end": 517981, "type": "actor-def" }
         } }
     },
     "pyramid": {

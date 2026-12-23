@@ -5,6 +5,9 @@
 ; wandering off. Story continuity with the Mu vampires.
 ---------------------------------------------
 
+?BANK 09
+
+?INCLUDE 'btDE_kara_missing'
 ?INCLUDE 'EscortFollowPathTracker'
 
 !joypadMaskStd                  065A
@@ -17,9 +20,9 @@ btE3_kara [
   actor-def < #1C, #00, #03, {
 
   code_098518:
-    COP [BranchOnFlagByte] ( #D4, #01, &btE3_kara_destroy )
+    COP [BranchOnFlagByte] ( #D4, #01, &btDE_kara_missing.btDE_kara_missing_destroy )
     COP [BranchIfPlayerAt] ( #$0080, #$01A0, &code_098529 )
-    JMP $&btE3_kara_destroy
+    JMP $&btDE_kara_missing.btDE_kara_missing_destroy
 } >
 ]
 
@@ -57,8 +60,3 @@ code_098529 {
 }
 
 dialogstring_098577 `[TPL:A][TPL:0]Will: [N]Kara! [N]Where did you go?! [FIN][TPL:1]Kara: There was talk [N]that the vampire [N]woman had come... [FIN]They say that her body [N]is eternal... [FIN]They say that once the[N]comet is gone,[FIN]she'll be able to[N]rest in peace.[END]`
----------------------------------------------
-
-btE3_kara_destroy {
-    COP [Die]
-}

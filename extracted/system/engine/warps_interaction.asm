@@ -46,7 +46,7 @@
 ; ChestOpeningActor runs the fanfare for chests whose record has byte 3 bit 7 set. The music value it handles is the one in musicParentActor ($06F2); other code calls that word the original music ID, so the name is a misnomer. The sequence:
 ; 1. Saves $06F2 in orbitAngle (per-actor scratch) and spawns SpcTransferMusicData (async SPC upload) as a child; the pool-full result ($1FC0) jumps to the cleanup.
 ; 2. Gives the child its track number (the $26 field set by HandleChestInteraction, #$17, plus 1) in chatPtr and flags it $1000 so it still runs while the world is frozen.
-; 3. Masks the joypad ($CFFC into joypadMaskStd: every button except Select/Start), flags the player $1000, points the player's state at PlayerIdleAnimLoop and sets playerFlags $0800 (script lock).
+; 3. Masks the joypad ($CFF0 into joypadMaskStd: every button except Select/Start), flags the player $1000, points the player's state at PlayerIdleAnimLoop and sets playerFlags $0800 (script lock).
 ; 4. Yields until musicTransitionState == $FFFF (upload finished), then spawns ChestDialogueActor with the dialogue pointer ($24) and the item ID ($20).
 ; 5. Yields until APUIO1 reads $FF, then releases the player (RestorePlayerControlDirect, clears the $1000 flag) and unmasks the joypad.
 ; 6. Spawns a second SpcTransferMusicData whose track value is the saved $06F2 (restoring the scene music), waits for $FFFF again, WaitByte #0B (12 ticks), clears displayModeFlags bit 7 and dies.
@@ -416,7 +416,7 @@ HandleChestInteraction {
 ---------------------------------------------
 ; Chest fanfare actor: item chests whose record has byte 3 bit 7 set are opened by this actor while the world is frozen (displayModeFlags bit 7), see the block note for the 6-step sequence.
 ; 
-; Spawned by HandleChestInteraction with $26 = #$17 (track number), $24 = the dialogue string pointer from GiveItemToPlayer, $20 = the item ID, and flagged $1000. It spawns two SpcTransferMusicData children with SpawnAfterFlags: the first plays the track in $26 (+1) and the second restores the scene music saved from musicParentActor ($06F2) in orbitAngle. Registers are rotated with TXA/TYX/TAY so that X addresses the child while it is configured. Both spawns check for pool exhaustion (Y = $1FC0) and jump to code_02A88B. Yields use COP SetEntryHere with polling of musicTransitionState and APUIO1; the player is locked ($1000 flag, idle animation state, playerFlags $0800, joypad masked with $CFFC) until the SPC replies $FF.
+; Spawned by HandleChestInteraction with $26 = #$17 (track number), $24 = the dialogue string pointer from GiveItemToPlayer, $20 = the item ID, and flagged $1000. It spawns two SpcTransferMusicData children with SpawnAfterFlags: the first plays the track in $26 (+1) and the second restores the scene music saved from musicParentActor ($06F2) in orbitAngle. Registers are rotated with TXA/TYX/TAY so that X addresses the child while it is configured. Both spawns check for pool exhaustion (Y = $1FC0) and jump to code_02A88B. Yields use COP SetEntryHere with polling of musicTransitionState and APUIO1; the player is locked ($1000 flag, idle animation state, playerFlags $0800, joypad masked with $CFF0) until the SPC replies $FF.
 ; 
 ; code_02A88B: cleanup, clears displayModeFlags bit 7 and dies.
 
@@ -441,7 +441,7 @@ ChestOpeningActor {
     TXA 
     TYX 
     TAY 
-    LDA #$CFF0            ; Mask $CFFC in joypadMaskStd: every button except Select/Start
+    LDA #$CFF0            ; Mask $CFF0 in joypadMaskStd: every button except Select/Start
     TSB $joypadMaskStd
     LDY $playerActor      ; Player: flag $1000 (keeps running) and switch to the idle animation state
     LDA $0012, Y
@@ -486,7 +486,7 @@ ChestOpeningActor {
     STA $0002, Y
     LDA #$&player_transition_handlers.RestorePlayerControlDirect
     JSR $&SetAnimStatePointer
-    LDA #$CFF0            ; Unmask the joypad ($CFFC)
+    LDA #$CFF0            ; Unmask the joypad ($CFF0)
     TRB $joypadMaskStd
     COP [SpawnAfterFlags] ( @hdma_dma_spc.SpcTransferMusicData, #$2000 ) ; Child 2: SpcTransferMusicData for the saved scene music
     CPY #$1FC0

@@ -2,7 +2,7 @@
 ; 
 ; === TIMELINE ===
 ; 
-; Frame 0: player $10 |= $0040 (dead; shadow_shimmer reads it) and joypadMaskStd |= $FFFC (every button and the D-pad, Start and Select included).
+; Frame 0: player $10 |= $0040 (dead; shadow_shimmer reads it) and joypadMaskStd |= $FFF0 (every button and the D-pad, Start and Select included).
 ; After 33 ticks (WaitByte #20): spawn DeathPaletteFadeThinker (palette bundles $10, then $0E) and GameOverCutsceneSprites (the sparkles).
 ; After 120 more ticks (WaitByte #77): clear player $10 bit $8000 (the player stops using DecomposePlayerSprites), SFX $0C on both channels (the same SFX as the Dark Space warp) and play animation #1C of spriteset_pickups_effects once (also used by the Dark Space warp).
 ; Fade: orbitAngle starts at 15; every pass writes counter - 1 to INIDISP (brightness 14 down to 0) and waits 4 ticks (WaitByte #03), 60 ticks in all. Forced blank is never set.
@@ -19,11 +19,11 @@
 ; 
 ; === WAKE-UP MESSAGE ===
 ; 
-; player_character spawns DeathWakeupMessage (SpawnAfterFlags $2000) at the start of the next scene when gameOverWakeupFlag ($0AF8) is set. It masks the joypad with $CFFC (Select and Start stay live), clears the flag, waits 3 ticks (WaitByte #02), prints one of three strings chosen by characterForm (0 Will, 1 Freedan, 2 Shadow), unmasks and dies. The message follows a revive as well as a real game over. After a real game over the form is Will (Shadow in $E8), so the Freedan line appears only after a revive as Freedan.
+; player_character spawns DeathWakeupMessage (SpawnAfterFlags $2000) at the start of the next scene when gameOverWakeupFlag ($0AF8) is set. It masks the joypad with $CFF0 (Select and Start stay live), clears the flag, waits 3 ticks (WaitByte #02), prints one of three strings chosen by characterForm (0 Will, 1 Freedan, 2 Shadow), unmasks and dies. The message follows a revive as well as a real game over. After a real game over the form is Will (Shadow in $E8), so the Freedan line appears only after a revive as Freedan.
 ; 
 ; === JOYPAD MASKS AND SOUND ===
 ; 
-; The ROM masks the joypad with $FFF0 (and $CFF0 in DeathWakeupMessage); db-us/transforms.json (block game_over_sequence) widens both to $FFFC / $CFFC so the software-only buttons $0004 and $0008 are masked too, and the extracted asm shows the transformed values. 'sound #$0C' is the 16-bit pair $0C0C on both channels.
+; The joypad is masked with $FFF0 (and $CFF0 in DeathWakeupMessage). baserom/player-input/InputMasks.patch.asm widens both so that the software-only buttons $0004 and $0008 are masked too. 'sound #$0C' is the 16-bit pair $0C0C on both channels.
 ---------------------------------------------
 
 ?INCLUDE 'actor_pool'
@@ -253,7 +253,7 @@ GameOverSparkleOrbitB {
   DeathWakeupShadowLine:
     COP [PrintDialogString] ( &dialogstring_00D848 )
 
-; Unmask the joypad ($CFFC) and die.
+; Unmask the joypad ($CFF0) and die.
 
   DeathWakeupUnmask:
     LDA #$CFF0            ; Unmask

@@ -3,7 +3,7 @@
 ; This is the largest player actor file — the actor-def that instantiates the player and contains the complete movement FSM, traversal systems (ledge jump, ladders, shimmy), combat (melee, run attack, lunge), and related helpers. The actor-def's init code spawns four companion actors: attack_ability_system (charged attacks), player_move_controller (per-frame physics), slope_ramp_physics (slope tile handling), and shadow_shimmer (Shadow's palette shimmer).
 ; 
 ; === BUTTON AND FLAG CONVENTIONS USED IN THIS FILE ===
-; Logical button masks (after the remap): attack $0080, use-item $0008, L $0020, R $0010 (L/R together $0030), D-pad $0F00 (R $0100, L $0200, Dn $0400, Up $0800). BranchIfPressed/BranchIfNotPressed take a mask word: bit 0 clear tests joypadCurrent (held buttons minus the ones consumed in joypadHeld or hidden by joypadMaskStd), bit 0 set tests joypadRaw (no consumption, no masking). TSB joypadHeld therefore CONSUMES a button (joypadCurrent stops reporting it); it does not inject one. TSB joypadMaskStd with $CFFC hides everything except Start/Select ($3000) and bits 0-1 from joypadCurrent, D-pad included; the ladder and shimmy code reads Up/Down through joypadRaw masks such as $0801 / $0401.
+; Logical button masks (after the remap): attack $8000, use-item $4000, L $0020, R $0010 (L/R together $0030), D-pad $0F00 (R $0100, L $0200, Dn $0400, Up $0800). BranchIfPressed/BranchIfNotPressed take a mask word: bit 0 clear tests joypadCurrent (held buttons minus the ones consumed in joypadHeld or hidden by joypadMaskStd), bit 0 set tests joypadRaw (no consumption, no masking). TSB joypadHeld therefore CONSUMES a button (joypadCurrent stops reporting it); it does not inject one. TSB joypadMaskStd with $CFF0 hides everything except Start/Select ($3000) and bits 0-3 from joypadCurrent, D-pad included; the ladder and shimmy code reads Up/Down through joypadRaw masks such as $0801 / $0401.
 ; Actor flag word $10 (this file): $0008 normal collision-aware movement (cleared during a ledge jump, a ladder climb or a shimmy, restored on exit), $0020 block marker (set by the block loop, cleared by PlayerIdleEntry), $0080 hit-reaction counter active (actor_execution), $0200 ignore enemy contact (set while the Psycho Slider, the lunge, the Aura Barrier and the Spin Dash run, and on death), $4000 off-screen (set by sprite_composition), $0100 vulnerable stance (set by PlayerIdleEntry; while it is set the player is skipped as attacker source and enemy contact hurts it; block, attack and run-attack clear it, and in a forced run with it cleared the enemy took the hit and Will none), $2000 hidden (set on the player by StartForcedWalk, DarkSpaceMonitorStartWarp, PlayerFallFromHeight, PlayerSkyGardenJumpLanding and PlayerAuraDescendToFloor; cleared by SyncPlayerToCamera, by the player_transition_handlers routines that set it, and by the actor pool rebuild).
 ; 
 ; 1. CORE IDLE + WALKING (181132–181790)
@@ -17,7 +17,7 @@
 ; 
 ; 3. LADDER SYSTEM (182198–182461)
 ;    LadderClimbSouth/North, LadderMoveDown/Up, LadderIdleSouth/North (+ Flagged variants), LadderLandBottom, LadderReachTop.
-;    Bi-directional ladder traversal. Entry sets joypadMaskStd |= $CFFC (all of joypadCurrent hidden except Start/Select) and reads Up/Down through raw masks ($0801 / $0401); exit clears the same bits. LadderMoveDown/Up check solid tiles at 16-pixel boundaries for exit transitions. When scratch flag byte #00 is set the idle poses use the alternate animations (#10-#13 standing, #2F / #2E ladder idle south / north, #35 / #34 shimmy detach right / left). The test does not look at characterForm: Will, Freedan and Shadow each carry real multi-frame animations at those indices (spriteset_will, spriteset_freedan, spriteset_shadow). The scenes and scripts that set the flag are listed in the scene_flag_init block note; what the alternate pose depicts is not established.
+;    Bi-directional ladder traversal. Entry sets joypadMaskStd |= $CFF0 (all of joypadCurrent hidden except Start/Select) and reads Up/Down through raw masks ($0801 / $0401); exit clears the same bits. LadderMoveDown/Up check solid tiles at 16-pixel boundaries for exit transitions. When scratch flag byte #00 is set the idle poses use the alternate animations (#10-#13 standing, #2F / #2E ladder idle south / north, #35 / #34 shimmy detach right / left). The test does not look at characterForm: Will, Freedan and Shadow each carry real multi-frame animations at those indices (spriteset_will, spriteset_freedan, spriteset_shadow). The scenes and scripts that set the flag are listed in the scene_flag_init block note; what the alternate pose depicts is not established.
 ; 
 ; 4. SHIMMY SYSTEM (182461–182818)
 ;    ShimmyRightEntry, ShimmyRightCheckWall, ShimmyRightLoop, ShimmyRightUpCheck, ShimmyRightDownCheck, ShimmyLeftEntry, ShimmyLeftCheckWall, ShimmyLeftLoop, ShimmyLeftUpCheck, ShimmyLeftDownCheck, ShimmyDetachRight/Left (+ Flagged variants), ShimmyTopCorner.
@@ -29,7 +29,7 @@
 ; 
 ; 6. PSYCHO SLIDER / RUN ATTACK (183186–183514)
 ;    CheckRunAttack, RunAttackSpeedCheck, SpeedThresholdEW, SpeedThresholdNS, RunAttackNS, RunAttackEW, FreezeCameraForAttack, RunAttackFlagSetup, UnfreezeCameraAfterAttack, RunAttackCleanup.
-;    The Psycho Slider — Will's running slide attack (abilityBitmask bit 1, $0002). Acquired in Mu West (scene $62). While moving at |speed| >= 3, pressing attack ($0080) initiates a damaging slide that can pass through narrow passages. RunAttackSpeedCheck routes to EW or NS based on which axis has sufficient speed. Both directions use LoadAbilityDamageA entry 1, stage a looping sprite move, then clean up flags. FreezeCameraForAttack / UnfreezeCameraAfterAttack are entered from attack_ability_system only; they set and clear layerPriorityFlag $0200, the bit that freezes camera_scroll_controller.
+;    The Psycho Slider — Will's running slide attack (abilityBitmask bit 1, $0002). Acquired in Mu West (scene $62). While moving at |speed| >= 3, pressing attack ($8000) initiates a damaging slide that can pass through narrow passages. RunAttackSpeedCheck routes to EW or NS based on which axis has sufficient speed. Both directions use LoadAbilityDamageA entry 1, stage a looping sprite move, then clean up flags. FreezeCameraForAttack / UnfreezeCameraAfterAttack are entered from attack_ability_system only; they set and clear layerPriorityFlag $0200, the bit that freezes camera_scroll_controller.
 ; 
 ; 7. BASIC MELEE ATTACK (183514–184138)
 ;    AttackSouth/North/West/East, AttackRedirect, AttackFinish, AttackInit.
@@ -280,7 +280,7 @@ IdleStandEastFlagged {
     LDA $playerSpeedEw    ; Check if player has started moving (speed nonzero) → restore saved ptr to re-dispatch
     ORA $playerSpeedNs
     BNE IdleAnimReturn
-    COP [BranchIfPressed] ( #$8F30, &IdleAnimReturn ) ; Attack ($0080), D-pad ($0F00) or L/R ($0030) down and not consumed (mask $0FB0, bit 0 clear = joypadCurrent) -> back to idle re-dispatch
+    COP [BranchIfPressed] ( #$8F30, &IdleAnimReturn ) ; Attack ($8000), D-pad ($0F00) or L/R ($0030) down and not consumed (mask $8F30, bit 0 clear = joypadCurrent) -> back to idle re-dispatch
     DEC $24
     BMI loc_02C4BD
     RTL 
@@ -448,14 +448,14 @@ WalkEast {
 ; Check for attack or speed-zero conditions during walking.
 ; 
 ; Called via JSR from WalkSouth/North/West/East per-frame loops. Checks:
-; 1. Attack button (mask $0080) down → WalkAbortToIdle (pop return, restore saved ptr)
+; 1. Attack button (mask $8000) down → WalkAbortToIdle (pop return, restore saved ptr)
 ; 2. Both EW and NS speed zeroed (external stop) → WalkAbortToIdle
 ; 3. If neither: test playerFlags bit 12 ($1000, on-slope flag) and return the result in Z
 ; 
 ; Returns: Z = 0 means the on-slope flag is set, and every caller then branches over its L/R block check (BNE); Z = 1 (not on a slope) lets the caller test L/R for the block stance.
 
 CheckAttackWhileWalking {
-    COP [BranchIfPressed] ( #$8000, &WalkAbortToIdle ) ; Attack button down (mask $0080) -> abort the walk; zero speed on both axes below aborts it too
+    COP [BranchIfPressed] ( #$8000, &WalkAbortToIdle ) ; Attack button down (mask $8000) -> abort the walk; zero speed on both axes below aborts it too
     LDA $playerSpeedEw
     ORA $playerSpeedNs
     BNE WalkAbortToIdle
@@ -601,7 +601,7 @@ CheckLedgeJumpAttack {
 }
 
 ---------------------------------------------
-; Freedan drop attack in the middle of a ledge jump (CheckLedgeJumpAttack: the attack button pressed while falling, logical $0080, physical A in this build) — triggers ground impact effects.
+; Freedan drop attack in the middle of a ledge jump (CheckLedgeJumpAttack: the attack button pressed while falling, logical $8000) — triggers ground impact effects.
 ; 
 ; Pops the ledge-jump loop return address, sets body sprite #06 with hitbox #00. Falls with force Y movement until hitting solid ground (16-pixel boundary check). On landing, loads anim table B entry 2, spawns ImpactTerrainShake and CameraShakeActor (scene $DD skips terrain shake), then plays 39-frame recovery animation before returning to idle.
 
@@ -727,14 +727,14 @@ CameraShakeFrame {
     BRA loc_02C771
 
   LadderClimbSouth:
-    LDA #$0028            ; Ladder entry south: clear $0028 in actor flags, set $0100 and playerFlags $0800, then hide all buttons but Start/Select ($CFFC)
+    LDA #$0028            ; Ladder entry south: clear $0028 in actor flags, set $0100 and playerFlags $0800, then hide all buttons but Start/Select ($CFF0)
     TRB $10
     LDA #$0100
     TSB $10
     LDA #$0800
     TSB $playerFlags
     LDA #$CFF0
-    TSB $joypadMaskStd    ; Mask $CFFC hides the D-pad too: Up/Down are read from joypadRaw with the bit-0 masks $0801 / $0401 below
+    TSB $joypadMaskStd    ; Mask $CFF0 hides the D-pad too: Up/Down are read from joypadRaw with the bit-0 masks $0801 / $0401 below
     COP [StagePlayerMoveXY] ( #26, #00, #1B )
     COP [AnimOnce]
     COP [BranchIfPressed] ( #$0801, &LadderMoveUp )
@@ -844,7 +844,7 @@ LadderIdleNorthFlagged {
 }
 
 LadderLandBottom {
-    COP [StagePlayerMoveY] ( #29, #1A ) ; Ladder bottom landing: animate exit #29, unhide the buttons ($CFFC), restore $0008 in actor flags, return to the saved ptr
+    COP [StagePlayerMoveY] ( #29, #1A ) ; Ladder bottom landing: animate exit #29, unhide the buttons ($CFF0), restore $0008 in actor flags, return to the saved ptr
     COP [AnimOnce]
     LDA #$CFF0
     TRB $joypadMaskStd
@@ -854,7 +854,7 @@ LadderLandBottom {
 }
 
 LadderReachTop {
-    COP [StagePlayerMoveY] ( #27, #1C ) ; Ladder top exit: animate exit #27, unhide the buttons ($CFFC), restore $0008 in actor flags, return to the saved ptr
+    COP [StagePlayerMoveY] ( #27, #1C ) ; Ladder top exit: animate exit #27, unhide the buttons ($CFF0), restore $0008 in actor flags, return to the saved ptr
     COP [AnimOnce]
     LDA #$CFF0
     TRB $joypadMaskStd
@@ -1282,7 +1282,7 @@ MovingToSouth {
 ; 
 ; The Psycho Slider is Will's sliding attack ability (abilityBitmask bit 1, $0002), acquired in Mu West. When moving fast enough, pressing the attack button initiates a damaging slide that can pass through narrow passages.
 ; 
-; Conditions (all must be true): actor flag $0080 clear (no hit-reaction counter active), characterForm == 0 (Will), abilityBitmask bit 1 ($0002) set (Psycho Slider learned), playerFlags bit 12 ($1000) clear (not on a slope). If all pass and the attack button (mask $0080) is down, branches to RunAttackSpeedCheck.
+; Conditions (all must be true): actor flag $0080 clear (no hit-reaction counter active), characterForm == 0 (Will), abilityBitmask bit 1 ($0002) set (Psycho Slider learned), playerFlags bit 12 ($1000) clear (not on a slope). If all pass and the attack button (mask $8000) is down, branches to RunAttackSpeedCheck.
 
 CheckRunAttack {
     LDA $10               ; Psycho Slider gate: actor $0080 clear (no hit reaction), Will only, abilityBitmask $0002, playerFlags $1000 clear (not on a slope)
@@ -1296,7 +1296,7 @@ CheckRunAttack {
     LDA $playerFlags
     BIT #$1000            ; Skip on a slope (playerFlags $1000 set)
     BNE loc_02CBB4
-    COP [BranchIfPressed] ( #$8000, &RunAttackSpeedCheck ) ; Attack button down (mask $0080) -> RunAttackSpeedCheck, which needs |speed| >= 3 on either axis
+    COP [BranchIfPressed] ( #$8000, &RunAttackSpeedCheck ) ; Attack button down (mask $8000) -> RunAttackSpeedCheck, which needs |speed| >= 3 on either axis
 
   loc_02CBB4:
     RTS 
@@ -1550,7 +1550,7 @@ AttackSouthWallPush {
     RTL 
 
   loc_02CD52:
-    COP [BranchIfPressed] ( #$8000, &AttackSouth ) ; Animation ended: attack button pressed again ($0080) restarts AttackSouth (combo); otherwise AttackFinish
+    COP [BranchIfPressed] ( #$8000, &AttackSouth ) ; Animation ended: attack button pressed again ($8000) restarts AttackSouth (combo); otherwise AttackFinish
     JMP $&AttackFinish
 }
 
@@ -1744,10 +1744,10 @@ AttackEastWallPush {
 ---------------------------------------------
 ; Mid-attack direction change — allows Will to redirect attacks.
 ; 
-; Checks joypadCurrent for any D-pad direction ($0F00). If none is held it branches to AttackFinish. Otherwise it clears the attack bit ($0080) from joypadHeld (un-consuming the button) and falls into AttackFinish, which clears the D-pad bits of joypadHeld and returns to idle for a new dispatch.
+; Checks joypadCurrent for any D-pad direction ($0F00). If none is held it branches to AttackFinish. Otherwise it clears the attack bit ($8000) from joypadHeld (un-consuming the button) and falls into AttackFinish, which clears the D-pad bits of joypadHeld and returns to idle for a new dispatch.
 
 AttackRedirect {
-    LDA $joypadCurrent    ; Any D-pad direction held ($0F00)? If none go to AttackFinish; else un-consume the attack bit ($0080) in joypadHeld, then fall into AttackFinish
+    LDA $joypadCurrent    ; Any D-pad direction held ($0F00)? If none go to AttackFinish; else un-consume the attack bit ($8000) in joypadHeld, then fall into AttackFinish
     BIT #$0F00
     BEQ AttackFinish
     LDA #$8000
@@ -1763,7 +1763,7 @@ AttackFinish {
 ---------------------------------------------
 ; Shared melee attack initialization for all four directions.
 ; 
-; Keeps only the D-pad bits of joypadCurrent (AND #$0F00), then sets joypadHeld = D-pad | attack ($0080) so the attack button and the held directions read as consumed. Clears actor flag $0100. Plays character-form-specific SFX: Will = sound #01, Freedan/Shadow = sound #02.
+; Keeps only the D-pad bits of joypadCurrent (AND #$0F00), then sets joypadHeld = D-pad | attack ($8000) so the attack button and the held directions read as consumed. Clears actor flag $0100. Plays character-form-specific SFX: Will = sound #01, Freedan/Shadow = sound #02.
 
 AttackInit {
     LDA $joypadCurrent    ; Keep only the D-pad bits of joypadCurrent, set joypadHeld = D-pad | attack (both consumed), clear actor $0100, play the form SFX

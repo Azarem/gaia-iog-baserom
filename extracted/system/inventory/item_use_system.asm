@@ -13,7 +13,7 @@
 ; 4. Dialogue option items: Herb (yes/no heal), Journal (3 topics), Hieroglyph Plates (6-slot puzzle with swap logic).
 ; 
 ; === BUTTON AND DISPLAY CONVENTIONS ===
-; The use-item button is logical bit $0008 (db-us/transforms.json rewrites the vanilla $4000 constants of this block to $0008, and the vanilla $CFF0 joypadMaskStd constants to $CFFC). TSB joypadHeld consumes a button (joypadCurrent stops reporting it); TSB joypadMaskStd with $CFFC hides everything except Start/Select and bits 0-1 from joypadCurrent, D-pad included. Neither concerns the Start button.
+; The use-item button is logical bit $4000 (baserom/player-input/InputMasks.patch.asm changes it, and the joypadMaskStd masks of this block). TSB joypadHeld consumes a button (joypadCurrent stops reporting it); TSB joypadMaskStd with $CFF0 hides everything except Start/Select and bits 0-3 from joypadCurrent, D-pad included. Neither concerns the Start button.
 ; displayModeFlags $0080 is the display-filter mode: actor_execution then runs RunActors_DisplayFiltered, which only processes actors with $1000 set in $10 or $12, so the rest of the world is frozen while the melody plays. It does not suppress rendering.
 ; 
 ; === SHARED HELPERS ===
@@ -34,7 +34,7 @@
 ; 
 ; Gorgon Flower: Three independent petal flags ($BF/$C0/$C1). Item is only removed when all three are set — partial placement persists across visits.
 ; 
-; Inca Statues A/B: two mantels in scene $1E, statue A at tiles ($37-$38, $12-$13) and statue B at ($26-$27, $15-$16); standing on the other statue's mantel prints the shape-mismatch message. db-us/transforms.json (block item_use_system) repairs four vanilla branch quirks: (1) the four branches in the primary tile checks (two to loc_0386EA in A, two to loc_038800 in B) jumped into the middle of the CheckAlt routine, past its Y test, and now target the start of UseItem_IncaStatueA_CheckAlt / UseItem_IncaStatueB_CheckAlt; (2) the last X test of each CheckAlt routine (CMP #$27 in A, CMP #$38 in B) used a BNE whose target was the very next instruction, so the second tile of the mantel never reported a mismatch; it becomes BEQ to the mismatch message (UseItem_IncaStatueA_Mismatch / UseItem_IncaStatueB_Mismatch). The two rewrites in (2) apply to the plain and to the line-tracked extraction alike: the rules accept address tags and comments between the two lines, so both texts show the BEQ.
+; Inca Statues A/B: two mantels in scene $1E, statue A at tiles ($37-$38, $12-$13) and statue B at ($26-$27, $15-$16); standing on the other statue's mantel prints the shape-mismatch message. The ROM has two branch quirks, which baserom/fixes-tweaks/IncaStatueTiles.patch.asm repairs: (1) the four branches in the primary tile checks (two to loc_0386EA in A, two to loc_038800 in B) jump into the middle of the CheckAlt routine, past its Y test; (2) the last X test of each CheckAlt routine (CMP #$27 in A, CMP #$38 in B) uses a BNE whose target is the very next instruction, so the second tile of the mantel never reports a mismatch.
 ; 
 ; === WRAM VARIABLES ===
 ; 
@@ -98,7 +98,7 @@ ItemUseDispatch {
     AND #$003F
     ASL 
     TAX 
-    LDA #$4000            ; Consume the use-item button ($0008 in joypadHeld) so holding it does not re-trigger the item
+    LDA #$4000            ; Consume the use-item button ($4000 in joypadHeld) so holding it does not re-trigger the item
     TSB $joypadHeld
     JMP ($&ItemHandlerJumpTable, X) ; Dispatch to item handler via indirect JMP through the 64-entry table
 }
@@ -334,7 +334,7 @@ dialogstring_038680 `[DEF]The door is open. [END]`
 ---------------------------------------------
 ; Inca Statue A — place on the mantel in Inca Ruins (scene $1E).
 ; 
-; Checks primary mantel position at tiles ($37–$38, $12–$13). If correct, places the statue (removes item, sets flag $30). A wrong Y or X tile branches to UseItem_IncaStatueA_CheckAlt (vanilla branched into the middle of it, past the Y test; transforms.json retargets it).
+; Checks primary mantel position at tiles ($37–$38, $12–$13). If correct, places the statue (removes item, sets flag $30). A wrong Y or X tile branches into the middle of UseItem_IncaStatueA_CheckAlt, past its Y test (baserom/fixes-tweaks/IncaStatueTiles.patch.asm corrects the target).
 
 UseItem_IncaStatueA {
     LDA $sceneCurrent
@@ -344,14 +344,14 @@ UseItem_IncaStatueA {
     CMP #$0012
     BEQ loc_0386A6
     CMP #$0013
-    BNE UseItem_IncaStatueA_CheckAlt        ; Wrong Y: transforms.json retargets the vanilla branch (to loc_0386EA, the X test without a Y test) to the start of CheckAlt
+    BNE loc_0386EA        ; Wrong Y: goes to the X test of CheckAlt, without its Y test
 
   loc_0386A6:
     LDA $playerXTile
     CMP #$0037
     BEQ loc_0386B3
     CMP #$0038
-    BNE UseItem_IncaStatueA_CheckAlt        ; Wrong X: same retargeted branch (vanilla target loc_0386EA)
+    BNE loc_0386EA        ; Wrong X: same branch
 
   loc_0386B3:
     COP [PrintDialogString] ( &dialogstring_0386BE )
@@ -365,7 +365,7 @@ dialogstring_0386BE `[DEF]He set Inca Statue [N]A on the mantel. [END]`
 ---------------------------------------------
 ; Alternate position check for Inca Statue A.
 ; 
-; Checks tiles ($26–$27, $15–$16), the mantel statue B belongs on. If the Y tile is $15/$16 and X is $26, or (after the transforms.json fix) $27, it prints the shape mismatch message (UseItem_IncaMantelMismatch). Otherwise, if flag $44 is set it prints the spirits hint; if not it prints a generic query about the Inca secret.
+; Checks tiles ($26–$27, $15–$16), the mantel statue B belongs on. If the Y tile is $15/$16 and X is $26 (or $27 with baserom/fixes-tweaks/IncaStatueTiles.patch.asm), it prints the shape mismatch message (UseItem_IncaMantelMismatch). Otherwise, if flag $44 is set it prints the spirits hint; if not it prints a generic query about the Inca secret.
 
 UseItem_IncaStatueA_CheckAlt {
     LDA $playerYTile
@@ -386,7 +386,7 @@ UseItem_IncaStatueA_CheckAlt {
 
   loc_0386F5:
     CMP #$0027
-    BEQ UseItem_IncaStatueA_Mismatch        ; Vanilla BNE branched to the next instruction; transforms.json makes it a BEQ to the mismatch message, in the plain and in the line-tracked extraction
+    BNE loc_0386FA        ; Branches to the next instruction, so this test has no effect
 
   loc_0386FA:
     COP [BranchOnFlagByte] ( #44, #00, &code_038705 )
@@ -416,7 +416,7 @@ dialogstring_038772 `[DEF]The shape of the mantel [N]doesn't match the [N]shape 
 ---------------------------------------------
 ; Inca Statue B — place on the alternate mantel in Inca Ruins (scene $1E).
 ; 
-; Mirror structure of UseItem_IncaStatueA but checks the alternate mantel position first ($26–$27, $15–$16). If correct, places the statue (removes item, sets flag $31). A wrong Y or X tile branches to UseItem_IncaStatueB_CheckAlt (transforms.json retargets the vanilla branch into the middle of it).
+; Mirror structure of UseItem_IncaStatueA but checks the alternate mantel position first ($26–$27, $15–$16). If correct, places the statue (removes item, sets flag $31). A wrong Y or X tile branches into the middle of UseItem_IncaStatueB_CheckAlt, past its Y test (baserom/fixes-tweaks/IncaStatueTiles.patch.asm corrects the target).
 
 UseItem_IncaStatueB {
     LDA $sceneCurrent
@@ -426,14 +426,14 @@ UseItem_IncaStatueB {
     CMP #$0015
     BEQ loc_0387BC
     CMP #$0016
-    BNE UseItem_IncaStatueB_CheckAlt        ; Wrong Y: transforms.json retargets the vanilla branch (to loc_038800, the X test without a Y test) to the start of CheckAlt
+    BNE loc_038800        ; Wrong Y: goes to the X test of CheckAlt, without its Y test
 
   loc_0387BC:
     LDA $playerXTile
     CMP #$0026
     BEQ loc_0387C9
     CMP #$0027
-    BNE UseItem_IncaStatueB_CheckAlt        ; Wrong X: same retargeted branch (vanilla target loc_038800)
+    BNE loc_038800        ; Wrong X: same branch
 
   loc_0387C9:
     COP [PrintDialogString] ( &dialogstring_0387D4 )
@@ -447,7 +447,7 @@ dialogstring_0387D4 `[DEF]He set Inca Statue [N]B on the mantel. [END]`
 ---------------------------------------------
 ; Alternate position check for Inca Statue B. Same logic as UseItem_IncaStatueA_CheckAlt but with swapped mantel positions.
 ; 
-; Tiles ($37–$38, $12–$13), statue A's mantel: X = $37, or (after the transforms.json fix) $38, prints the shape mismatch message (UseItem_IncaStatueB_Mismatch); otherwise the spirits hint (flag $44) or the generic Inca-secret query.
+; Tiles ($37–$38, $12–$13), statue A's mantel: X = $37 (or $38 with baserom/fixes-tweaks/IncaStatueTiles.patch.asm) prints the shape mismatch message (UseItem_IncaStatueB_Mismatch); otherwise the spirits hint (flag $44) or the generic Inca-secret query.
 
 UseItem_IncaStatueB_CheckAlt {
     LDA $playerYTile
@@ -461,7 +461,7 @@ UseItem_IncaStatueB_CheckAlt {
     CMP #$0037
     BEQ UseItem_IncaStatueB_Mismatch
     CMP #$0038
-    BEQ UseItem_IncaStatueB_Mismatch        ; Vanilla BNE branched to the next instruction; transforms.json makes it a BEQ to the mismatch message, in the plain and in the line-tracked extraction
+    BNE loc_03880D        ; Branches to the next instruction, so this test has no effect
 
   loc_03880D:
     COP [BranchOnFlagByte] ( #44, #00, &code_038705 )
@@ -581,7 +581,7 @@ dialogstring_03897C `[DEF]He fit the block[N]into the tile![END]`
 ; 
 ; First of three melody item handlers sharing FluteMusicActorController. Requires Will (form 0) — Freedan/Shadow cannot play. Checks IsMusicPlaying to prevent concurrent melody actors.
 ; 
-; In scene $24, if scratch flag $01 is not yet set (no actor of the scene reads it; it only stops a second playing in the same visit): enters display-filter mode (displayModeFlags $0080), spawns FluteMusicActorController at the player's position with flags $2000, and configures the spawned actor with music track $19 and melody index 0. If the actor pool is full (Y=$1FC0), jumps to the no-input-lock path: the controller never runs, so no music plays, displayModeFlags keeps $0080 and nothing clears it, the buttons stay shown, and the player does not leave its idle entry when the D-pad is held (measured with the free list emptied at the use: displayModeFlags still $0080 after 1800 frames; with the right button held for 150 frames the player stays in entry PlayerIdleEntry, while without the use the same input moves it to the walk entry). The configure stores of the music actor land in the sentinel slot at $1FC0-$1FEF. Otherwise hides the buttons via joypadMaskStd |= $CFFC.
+; In scene $24, if scratch flag $01 is not yet set (no actor of the scene reads it; it only stops a second playing in the same visit): enters display-filter mode (displayModeFlags $0080), spawns FluteMusicActorController at the player's position with flags $2000, and configures the spawned actor with music track $19 and melody index 0. If the actor pool is full (Y=$1FC0), jumps to the no-input-lock path: the controller never runs, so no music plays, displayModeFlags keeps $0080 and nothing clears it, the buttons stay shown, and the player does not leave its idle entry when the D-pad is held (measured with the free list emptied at the use: displayModeFlags still $0080 after 1800 frames; with the right button held for 150 frames the player stays in entry PlayerIdleEntry, while without the use the same input moves it to the walk entry). The configure stores of the music actor land in the sentinel slot at $1FC0-$1FEF. Otherwise hides the buttons via joypadMaskStd |= $CFF0.
 ; 
 ; Outside scene $24, prints 'nothing happened.' If not Will, prints 'doesn't have the Flute.'
 
@@ -608,7 +608,7 @@ UseItem_WindFlute {
     JMP $&UseItem_FluteConfigureController
 
   loc_0389D3:
-    LDA #$CFF0            ; Hide all buttons but Start/Select ($CFFC) from joypadCurrent during the melody
+    LDA #$CFF0            ; Hide all buttons but Start/Select ($CFF0) from joypadCurrent during the melody
     TSB $joypadMaskStd
 }
 
@@ -1738,7 +1738,7 @@ RemoveEquippedItem {
 ; 
 ; Orchestrates the complete melody playback lifecycle shared by Wind Melody, Lola's Melody, and Memory Melody:
 ; 
-; Phase 1 — Setup: Enter display-filter mode (displayModeFlags $0080), store the original music ID from musicParentActor into DP $24, spawn SpcTransferMusicData to upload the melody's music data to the SPC700. If spawn fails (Y=$1FC0 = pool full), jump to FluteControllerExit and die. Otherwise swap X/Y registers to configure the spawned music actor: store track number (+1) in chatPtr, set the display-filter bit ($1000 in $12). Give the player actor the same bit, override it to a static idle pose (PlayerStaticBodyPose via SetPlayerTransition), set playerFlags $0800 (script/ability lock), and hide the buttons (joypadMaskStd |= $CFFC). Yield and poll each frame until musicTransitionState == $FFFF.
+; Phase 1 — Setup: Enter display-filter mode (displayModeFlags $0080), store the original music ID from musicParentActor into DP $24, spawn SpcTransferMusicData to upload the melody's music data to the SPC700. If spawn fails (Y=$1FC0 = pool full), jump to FluteControllerExit and die. Otherwise swap X/Y registers to configure the spawned music actor: store track number (+1) in chatPtr, set the display-filter bit ($1000 in $12). Give the player actor the same bit, override it to a static idle pose (PlayerStaticBodyPose via SetPlayerTransition), set playerFlags $0800 (script/ability lock), and hide the buttons (joypadMaskStd |= $CFF0). Yield and poll each frame until musicTransitionState == $FFFF.
 ; 
 ; Phase 2 — Playback: Poll APUIO1 ($2141) each frame. When the SPC signals $FF (track finished), clear the display-filter bit from the player actor, restore the player to normal pose (PlayerWalkingIdlePose), unhide the buttons, and dispatch to the melody-specific *_Effect handler via SwitchCase on DP $20 (melody index 0/1/2).
 ; 
@@ -1779,7 +1779,7 @@ FluteMusicActorController {
     JSR $&SetPlayerTransition
     LDA #$0800            ; playerFlags $0800 = special movement lock, prevents walking
     TSB $playerFlags
-    LDA #$CFF0            ; Hide all buttons but Start/Select ($CFFC) from joypadCurrent
+    LDA #$CFF0            ; Hide all buttons but Start/Select ($CFF0) from joypadCurrent
     TSB $joypadMaskStd
     COP [SetEntryHere]    ; Yield — re-enter each frame to poll music upload state
     LDA $musicTransitionState ; Wait for musicTransitionState == $FFFF (music upload complete, track started)
@@ -1808,7 +1808,7 @@ FluteMusicActorController {
     STA $0002, Y
     LDA #$&player_transition_handlers.PlayerWalkingIdlePose
     JSR $&SetPlayerTransition
-    LDA #$CFF0            ; Unhide the buttons: remove $CFFC from joypadMaskStd
+    LDA #$CFF0            ; Unhide the buttons: remove $CFF0 from joypadMaskStd
     TRB $joypadMaskStd
     COP [SetSavedPtr] ( &FluteRestoreMusicPhase ) ; Set return point for after the melody-specific effect handler runs
     LDA $20               ; Dispatch to effect handler: DP $20 = melody index (0=Wind, 1=Lola, 2=Memory)

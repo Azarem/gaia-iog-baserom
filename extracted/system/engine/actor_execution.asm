@@ -6,7 +6,7 @@
 ; 
 ; Five actor processing modes selected by game state flags:
 ; 
-; 1. RunActors_Normal (248565): Standard gameplay. Strips the attack button ($0080) from joypadCurrent while playerFlags bit 3 (combat lock, $0008) is set, then checks playerFlags for terrain shake ($0010) → PauseFiltered, or displayModeFlags ($0080) → DisplayFiltered. Processes each actor in the linked list ($56 head → $06 next). For each actor: sets DP/X to slot, runs either the script-driven path ($10 bit 13 set) or the iframe-managed path (bit 13 clear), dispatches to the actor's script via the RTL trick ($00:$02), then applies post-tick movement. Callers: main loop (system_core), scene_lifecycle (two settle ticks) and inventory_overlay (two layout ticks).
+; 1. RunActors_Normal (248565): Standard gameplay. Strips the attack button ($8000) from joypadCurrent while playerFlags bit 3 (combat lock, $0008) is set, then checks playerFlags for terrain shake ($0010) → PauseFiltered, or displayModeFlags ($0080) → DisplayFiltered. Processes each actor in the linked list ($56 head → $06 next). For each actor: sets DP/X to slot, runs either the script-driven path ($10 bit 13 set) or the iframe-managed path (bit 13 clear), dispatches to the actor's script via the RTL trick ($00:$02), then applies post-tick movement. Callers: main loop (system_core), scene_lifecycle (two settle ticks) and inventory_overlay (two layout ticks).
 ; 
 ; 2. RunActors_DisplayFiltered (248739): Active when displayModeFlags bit 7 set. Only processes actors with bit 12 ($1000) set in primary ($10) or secondary ($12) flags.
 ; 
@@ -96,7 +96,7 @@
 ; Standard actor execution loop — primary gameplay processing mode.
 ; 
 ; Entry point for actor updates during normal gameplay. Saves processor state (PHP/PHD), switches to 16-bit mode, then checks game state flags to determine processing mode:
-; - playerFlags bit 3 ($0008): Combat lock — clears the attack button ($0080) from joypadCurrent
+; - playerFlags bit 3 ($0008): Combat lock — clears the attack button ($8000) from joypadCurrent
 ; - playerFlags bit 4 ($0010): Terrain shake (landing of the Freedan ledge-jump drop attack) — redirects to RunActors_PauseFiltered
 ; - displayModeFlags bit 7 ($0080): Display filter — redirects to RunActors_DisplayFiltered
 ; 
@@ -115,7 +115,7 @@ RunActors_Normal {
     PHD 
     REP #$20
     LDA $playerFlags
-    BIT #$0008            ; Bit 3 ($0008) = combat lock; strip the attack button ($0080) from joypadCurrent while set
+    BIT #$0008            ; Bit 3 ($0008) = combat lock; strip the attack button ($8000) from joypadCurrent while set
     BEQ loc_03CB07
     LDA #$8000
     TRB $joypadCurrent

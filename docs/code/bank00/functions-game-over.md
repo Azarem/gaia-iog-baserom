@@ -39,7 +39,7 @@ CheckPlayerDeath (combat_collision, each frame after collision)
             ▼  (next player actor tick)
 GameOverSequence  [LIVE — player script entry]
     ├─ player $10 |= $0040  (dead / orb draw path; shadow_shimmer reads this)
-    ├─ joypadMaskStd |= $FFFC  (full input mask; see transforms note in asm)
+    ├─ joypadMaskStd |= $FFF0  (full input mask)
     ├─ wait → SpawnThinker DeathPaletteFadeThinker + SpawnAfter GameOverCutsceneSprites
     ├─ wait → metasprite pickups_effects anim $1C + INIDISP brightness fade (15→0)
     ├─ palette reset thinkers (bundles $0B, $0D)
@@ -61,7 +61,7 @@ Next scene — PlayerCharacter init  [LIVE]
     └─ if gameOverWakeupFlag != 0 → SpawnAfterFlags DeathWakeupMessage ($2000)
 
 DeathWakeupMessage  [LIVE — cutscene script only; cosmetic text]
-    mask joypad ($CFFC); clear gameOverWakeupFlag; PrintDialogString by characterForm; Die
+    mask joypad ($CFF0); clear gameOverWakeupFlag; PrintDialogString by characterForm; Die
 ```
 
 Parts marked **cutscene script only** (`GameOverCutsceneSprites`, `GameOverSparkleOrbitA/B`, `DeathWakeupMessage`) do not choose the respawn target; they only affect presentation after `GameOverSequence` has already queued the warp transition.
@@ -185,7 +185,7 @@ Waits `#62` (99 ticks), then `Die` (marked children end with it).
 
 Spawned from **`player_character` init** when **`gameOverWakeupFlag` (`$0AF8`)** is nonzero — after **both** revive and real game over. Not chained directly from `GameOverCutsceneSprites`.
 
-Uses **`characterForm` (`$0AD4`)**: 0 → Will string; 1 → Freedan; 2 → Shadow (Freedan and Shadow share the same line text in ROM). Masks joypad with **`$CFFC`** (Select/Start stay live), clears **`gameOverWakeupFlag`**, waits, prints, unmasks with **`$CFFC` TRB**, `Die`.
+Uses **`characterForm` (`$0AD4`)**: 0 → Will string; 1 → Freedan; 2 → Shadow (Freedan and Shadow share the same line text in ROM). Masks joypad with **`$CFF0`** (Select/Start stay live), clears **`gameOverWakeupFlag`**, waits, prints, unmasks with **`$CFF0` TRB**, `Die`.
 
 After a **real** game over, form is forced to Will (or Shadow in scene `$E8`), so the **Freedan** line appears only when the player **revived** while still Freedan (`characterForm == 1`).
 

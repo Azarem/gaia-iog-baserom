@@ -60,7 +60,7 @@ Index 1, byte `$0A00` mask `$02`, D1 scene scratch, scope: scenes $2D, grade **V
 Will has talked to the Queen's mummy; Lilly and Lance start their part of the ring cutscene.
 
 - **Set:** gs2D_lily leaves WaitOnFlagByte(#01, #01), is placed at tile (1D,0D) and walks; gs2D_lance leaves its wait and moves to tile (0F,0D); the mummy handler skips the joypad lock on later talks.
-- **Clear:** Lilly and Lance stay at their spawn tiles; the first talk with the mummy locks the joypad ($CFFC) and sets the flag.
+- **Clear:** Lilly and Lance stay at their spawn tiles; the first talk with the mummy locks the joypad ($CFF0) and sets the flag.
 - **Evidence:**
   - extracted/gold_ship/ship_wreck_interior/gs2D_mummy.asm:31 {363320}
   - extracted/gold_ship/ship_wreck_interior/gs2D_mummy.asm:34 {363332}
@@ -275,7 +275,7 @@ Index 80, byte `$0A0A` mask `$01`, D2 story / world events, scope: everywhere, g
 Lilly has woken Will in the wrecked ship interior (scene $2D).
 
 - **Set:** gs2D_lily skips the wake-up and runs its ring-cutscene script (code_058CFF) directly: no joypad lock, no pose hold, no 'Will! Wake up!'.
-- **Clear:** gs2D_lily sets the flag, locks the joypad ($CFFC), holds Will in PlayerPoseHold, prints 'Will! Wake up!' and returns Will to PlayerIdleEntry, then falls into code_058CFF.
+- **Clear:** gs2D_lily sets the flag, locks the joypad ($CFF0), holds Will in PlayerPoseHold, prints 'Will! Wake up!' and returns Will to PlayerIdleEntry, then falls into code_058CFF.
 - **Runtime:** FR40_20261106: FL32-24 scene $2D set: Scene $2D: arrival free (mask $0000, moves d+0+16 u+8-40 l-8+8 r+40+0) | clear: Scene $2D: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 21 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/gold_ship/ship_wreck_interior/gs2D_lily.asm:26 {363691}

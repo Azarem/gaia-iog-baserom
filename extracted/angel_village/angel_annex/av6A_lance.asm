@@ -5,13 +5,17 @@
 ; subplot about Lance's growing feelings and his necklace.
 ---------------------------------------------
 
+?BANK 06
+
+?INCLUDE 'av69_lance'
+
 ---------------------------------------------
 
 av6A_lance [
   actor-def < #04, #00, #10, {
 
   code_06BBF2:
-    COP [BranchOnFlagByte] ( #8D, #01, &av6A_lance_destroy )
+    COP [BranchOnFlagByte] ( #8D, #01, &av69_lance.av69_lance_destroy )
     COP [BranchOnFlagByte] ( #8C, #01, &code_06BC07 )
     COP [SetInteractHandler] ( &code_06BC19 )
     COP [MarkSolidHere]
@@ -99,8 +103,3 @@ dialogstring_06BF0A `[CLR][TPL:0]Will: [N]That's the only thing [N]she'd like, r
 dialogstring_06BF7C `[TPL:A][TPL:4]Lance: Thanks for [N]the advice. [FIN]I'll think about it.[N]It's good to[N]have friends.[PAL:0][END]`
 
 dialogstring_06BFBE `[TPL:B][TPL:4]Lance: [N]Lilly will have her [N]birthday while we're in [N]the Floating City...[PAL:0][END]`
----------------------------------------------
-
-av6A_lance_destroy {
-    COP [Die]
-}

@@ -30,8 +30,8 @@
 ; 
 ; === BUTTON TYPES ===
 ; 
-; ApplySoundAndRemap (run when a game starts) reads sound $0B24 and button type $0B26. Type 1 (0) sets remapA = $8000, remapB = $4000, remapX = 0, remapY = $0040; Type 2 (1) only sets remapX = 0 and leaves the other remaps at their current values (the engine defaults). The on-screen legend (dialogstring_0BF63F / 0BF653) reads 'Type 1: A, B, SEL, Y' and 'Type 2: B, Y, SEL, A' against the rows Attack/Talk, Item/Cancel, Item palette, Not used. This baserom's system_init transform changes the default remaps (remapA $8080, remapB $4008, remapY $0040, remapX $0004) and the menu's own button tests ($8000 confirm, $4000 cancel), so the results differ from the vanilla ones above. Measured per physical button (logical word that button feeds): the OptionsMenu patch replaces both tails with JSL ApplyButtonMapping; with all six saved button-map bytes zero, Type 1 keeps the defaults (physical B $4008, A $8080, Y $0040, X $0004) and Type 2 gives B $8080, A $0040, Y $4008, X $0004. In the diary menu itself physical A confirms and physical B cancels with either type.
-; The erase prompt temporarily remaps B/Y in vanilla; transforms.json strips those stubs from the plain and from the line-tracked extraction alike (the rules accept address tags and comments between the lines).
+; ApplySoundAndRemap (run when a game starts) reads sound $0B24 and button type $0B26. Type 1 (0) sets remapA = $8000, remapB = $4000, remapX = 0, remapY = $0040; Type 2 (1) only sets remapX = 0 and leaves the other remaps at their current values (the engine defaults). The on-screen legend (dialogstring_0BF63F / 0BF653) reads 'Type 1: A, B, SEL, Y' and 'Type 2: B, Y, SEL, A' against the rows Attack/Talk, Item/Cancel, Item palette, Not used. The menu itself tests $0080 for confirm (physical A in the identity map) and $8000 for cancel (physical B). baserom/player-input/InputMasks.patch.asm changes the default remaps (remapA $8080, remapB $4008, remapY $0040, remapX $0004) and these tests, so a patched build differs from the above. Measured there per physical button (logical word that button feeds): the OptionsMenu patch replaces both tails with JSL ApplyButtonMapping; with all six saved button-map bytes zero, Type 1 keeps the defaults (physical B $4008, A $8080, Y $0040, X $0004) and Type 2 gives B $8080, A $0040, Y $4008, X $0004. In the diary menu physical A confirms and physical B cancels with either type.
+; The erase prompt remaps B to $4000 and Y to nothing while it is open; both exits restore remapB = $8000 and remapY = $4000. baserom/player-input/DiaryRemap.patch.asm removes this.
 ; 
 ; === UNREFERENCED CODE ===
 ; 
@@ -1398,6 +1398,9 @@ DiaryEraseSlotConfirm {
     STA $0D9C
     COP [PrintDialogStringAlt] ( &dialogstring_0BF6A4 ) ; Stat line of the slot being erased
     COP [RunBg3Script] ( @system_strings.consolestring_01EADC )
+    LDA #$4000
+    STA $remapB
+    STZ $remapY
     COP [DialogueOptions] ( #02, #03, &diary_erase_confirm_table ) ; Yes / No prompt: index + 1 returned (0 = cancel)
 }
 
@@ -1411,18 +1414,26 @@ diary_erase_confirm_table [
 ]
 
 ---------------------------------------------
-; No / cancel: consume the press and return to the Erase tab. The vanilla button-remap restore that follows in the line-tracked text is stripped from the plain extraction by transforms.json.
+; No / cancel: consume the press, restore remapB = $8000 and remapY = $4000, and return to the Erase tab.
 
 DiaryEraseDecline {
     LDA #$8000
     TSB $joypadHeld
+    LDA #$8000
+    STA $remapB
+    LDA #$4000
+    STA $remapY
     JMP $&DiaryEraseTab
 }
 
 ---------------------------------------------
-; Yes: erase SFX #13, ClearSaveSlot for the slot in $0D94, wait 30 ticks (WaitByte #1D), rescan the slots, clear the text and return to the Erase list. The LDA $1C / STA $1A / STZ $1C trio acts on the diary actor (slot $1000): measured $1A $0048 -> $0038 and $1C $0038 -> $0000, once per erase; of the actor's extents only $18 and $1C are read afterwards (every frame by the sprite cull in SortActors) and the actor draws no sprite, so nothing visible changes. $0D94 keeps the erased slot until the next write; no read of the stale value happens before that write. The vanilla remap-restore stub at the top is stripped from the plain extraction by transforms.json.
+; Yes: erase SFX #13, ClearSaveSlot for the slot in $0D94, wait 30 ticks (WaitByte #1D), rescan the slots, clear the text and return to the Erase list. The LDA $1C / STA $1A / STZ $1C trio acts on the diary actor (slot $1000): measured $1A $0048 -> $0038 and $1C $0038 -> $0000, once per erase; of the actor's extents only $18 and $1C are read afterwards (every frame by the sprite cull in SortActors) and the actor draws no sprite, so nothing visible changes. $0D94 keeps the erased slot until the next write; no read of the stale value happens before that write. The first four lines restore remapB = $8000 and remapY = $4000 after the prompt's temporary remap.
 
 DiaryEraseExecute {
+    LDA #$8000
+    STA $remapB
+    LDA #$4000
+    STA $remapY
     COP [PlaySoundCh2] ( #13 ) ; Erase SFX
     COP [SetEntryHere]
     LDA $0D94
@@ -1508,7 +1519,7 @@ DiaryMenuClearVram {
 }
 ---------------------------------------------
 
-; Unreferenced BG3 cursor engine entry (DP $14 = menu index into diary_cursor_menu_table, $18 = blink counter, $1A = cursor position). A confirms, $0020 cancels, Up / Down move by one, Left / Right move by two when the menu index is below 2. Returns A = position with carry clear while choosing, carry set once confirmed (or cancelled with A = $FFFF).
+; Unreferenced BG3 cursor engine entry (DP $14 = menu index into diary_cursor_menu_table, $18 = blink counter, $1A = cursor position). A confirms, $6040 cancels, Up / Down move by one, Left / Right move by two when the menu index is below 2. Returns A = position with carry clear while choosing, carry set once confirmed (or cancelled with A = $FFFF).
 
 DiaryCursorNav_noref {
     COP [BranchIfPressed] ( #$8000, &DiaryCursorConfirm )

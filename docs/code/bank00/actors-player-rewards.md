@@ -249,7 +249,7 @@ else  tier = enemy_clear_reward_table[scene] & 3
 
 Flags **`$F8`–`$FD`** are **`SetFlagRaw`** → bits 0–5 of byte **`$0A1F`**.
 
-**Ceremony (summary):** hide input (`joypadMaskStd |= $FFFC`), VRAM/register setup, **`SetFlagRaw`** on success path, **8** `StatueRewardOrbitalSparkle` children (angles `$21`, `$41`, … `$E1`, loop until angle word `$0101`), fanfare wait reusing **`globalScriptIndex` as 180-frame countdown**, then up to **60** `StatueRewardConfettiBurst` spawns (~**15** visible due to `frameCounter AND 3` gate). Exit: restore `sourceSceneId`, warp coords, `gfxCacheIdxA` `$0002`, `gfxCacheIdxB` `$0303`.
+**Ceremony (summary):** hide input (`joypadMaskStd |= $FFF0`), VRAM/register setup, **`SetFlagRaw`** on success path, **8** `StatueRewardOrbitalSparkle` children (angles `$21`, `$41`, … `$E1`, loop until angle word `$0101`), fanfare wait reusing **`globalScriptIndex` as 180-frame countdown**, then up to **60** `StatueRewardConfettiBurst` spawns (~**15** visible due to `frameCounter AND 3` gate). Exit: restore `sourceSceneId`, warp coords, `gfxCacheIdxA` `$0002`, `gfxCacheIdxB` `$0303`.
 
 **Placements:** `scene_actors.asm` scene `$FD` records `#00`–`#05` → `@statue_inventory_reward`.
 

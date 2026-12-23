@@ -7,7 +7,7 @@
 ; - StageSprAndHitbox (#8D) stages the animation and calls UpdateActorAnimation at once (no yield) to set the first frame's sprite and hitbox, then clears $2A again: it poses an actor without playing it.
 ; 
 ; === Entry address and bank ===
-; SetTileStreamAnim and every StageSprite* op store the address after the op in $00 and so act like SetEntryHere: the actor re-enters at the next op. The Anim* ops yield WITHOUT touching $00, so a Stage* op before them makes the same Anim* op run again every time the actor runs until the animation finishes. The two lines LDA $0C / STA $02 in front of each such store have no address tag because db-us/transforms.json (cop_handlers_sprite) inserts them: they also store the script bank in $02, so the entry bank follows the op (the original ROM saved only $00).
+; SetTileStreamAnim and every StageSprite* op store the address after the op in $00 and so act like SetEntryHere: the actor re-enters at the next op. The Anim* ops yield WITHOUT touching $00, so a Stage* op before them makes the same Anim* op run again every time the actor runs until the animation finishes. Only $00 is saved, so the entry bank in $02 stays what it was. baserom/fixes-tweaks/ScriptBank.patch.asm also stores the script bank ($0C) in $02.
 ; 
 ; === TILE-STREAMING ANIMATION (#55 SetTileStreamAnim, #56 AdvanceSpriteAnim, 4 script sites) ===
 ; Used by four effect actors (awB4_snake_pit_fx, fr32_laborer_npc ×2, dc2F_adrift_fx): a script runs SetScratchPointer (art source: word in animScratch, bank in animScratch+2), SetMetasprite, SetTileStreamAnim (animation index, VRAM word address in $24), then AdvanceSpriteAnim in a loop. Each AdvanceSpriteAnim call waits while the previous DMA is pending ($B2 nonzero), stages one frame (32 bytes, or 128 when the byte at +$0D of the frame's sprite data is nonzero) taken from animScratch + 32 × (byte at +$12) to the VRAM word address in $24 (the NMI performs the DMA), loads the hold time into $08 and yields. At the end of a list the counter restarts and the script continues past the op.
@@ -44,8 +44,6 @@ SetTileStreamAnim {
     INC $0A
     INC $0A
     STA $24               ; $24 = VRAM word address that AdvanceSpriteAnim streams the tiles to (it is copied to $B0)
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00               ; Save script pointer to actor $00 (entry point cache)
     STA $02, S
@@ -132,8 +130,6 @@ StageSpriteFrame {
     INC $0A
     AND #$00FF
     JSR $&ProcessAnimFlag ; Interpret anim flag: handle flip and store to $28
-    LDA $0C
-    STA $02
     LDA $0A               ; Update script pointer for entry point cache
     STA $00
     STA $02, S
@@ -155,8 +151,6 @@ StageSpriteMoveX {
     STA $moveXAlt, X      ; X movement index (move_chain_table), not a distance
     JSR $&actor_pool.AnimFrameLookup ; A = head pointer of the X delta chain for that index (not a duration)
     STA $2C               ; $2C = X delta chain pointer
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -178,8 +172,6 @@ StageSpriteMoveY {
     STA $moveYAlt, X      ; Y movement index (move_chain_table), not a distance
     JSR $&actor_pool.AnimFrameLookup ; A = head pointer of the Y delta chain for that index
     STA $2E               ; $2E = Y delta chain pointer
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -207,8 +199,6 @@ StageSpriteMoveXY {
     STA $moveYAlt, X
     JSR $&actor_pool.AnimFrameLookup
     STA $2E
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -228,8 +218,6 @@ StageSpriteLoop {
     INC $0A
     AND #$00FF
     STA $sprTimer, X      ; Store loop/repeat count in sprTimer ($7F0016)
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -255,8 +243,6 @@ StageSpriteLoopMoveX {
     STA $moveXAlt, X
     JSR $&actor_pool.AnimFrameLookup
     STA $2C
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -282,8 +268,6 @@ StageSpriteLoopMoveY {
     STA $moveYAlt, X
     JSR $&actor_pool.AnimFrameLookup
     STA $2E
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -315,8 +299,6 @@ StageSpriteLoopMoveXY {
     STA $moveYAlt, X
     JSR $&actor_pool.AnimFrameLookup
     STA $2E
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S
@@ -488,8 +470,6 @@ StageSprAndHitbox {
     JSR $&ProcessAnimFlag ; Interpret anim flag: handle flip and store to $28
     JSL $@sprite_composition.UpdateActorAnimation ; Immediately update sprite+hitbox (doesn't yield — single-frame staging)
     STZ $2A               ; Reset frame counter after staging (staging only, not advancing)
-    LDA $0C
-    STA $02
     LDA $0A
     STA $00
     STA $02, S

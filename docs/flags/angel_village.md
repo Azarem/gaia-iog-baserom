@@ -123,7 +123,7 @@ Index 1, byte `$0A00` mask `$02`, D1 scene scratch, scope: scenes $68, grade **V
 Neil's narration for the current phase of the tunnel journey is finished ('Five days have passed...' in phase 0, 'Two weeks since entering the tunnel...' in phase 2).
 
 - **Set:** Phase 0 ($0AA6 = 0): st68_erik, st68_lance and st68_kara leave their first wait and walk to their camp positions; st68_lily waits #3F ticks and changes frame; all four install their interact handlers. Phase 2 ($0AA6 = 2): st68_kara leaves its first wait and starts the Morse-code finale (sound #1E taps, music #06, dialog, ClearAllWramFlags, QueueMapChange #69).
-- **Clear:** The NPCs wait; the joypad stays locked ($CFFC) in the narrating phase.
+- **Clear:** The NPCs wait; the joypad stays locked ($CFF0) in the narrating phase.
 - **Evidence:**
   - extracted/angel_village/undersea_tunnel/st68_neil.asm:34 {436985}
   - extracted/angel_village/undersea_tunnel/st68_neil.asm:69 {437064}
@@ -154,7 +154,7 @@ Index 1, byte `$0A00` mask `$02`, D1 scene scratch, scope: scenes $69, grade **V
 The arrival dialog at the Angel Village entrance (Lance's sign speech) is finished; Lilly, Neil and Erik start walking.
 
 - **Set:** av69_lily, av69_neil and av69_erik leave their third wait and run their movement; av69_lily then speaks 'Will, let's go' and sets scratch $02.
-- **Clear:** The three NPCs wait; the joypad is locked ($CFFC) by av69_lance until $75 is set.
+- **Clear:** The three NPCs wait; the joypad is locked ($CFF0) by av69_lance until $75 is set.
 - **Evidence:**
   - extracted/angel_village/angel_entrance/av69_lance.asm:29 {441015}
   - extracted/angel_village/angel_entrance/av69_lily.asm:18 {442817}
@@ -296,7 +296,7 @@ After the mushrooms, Neil saw the player enter tiles (0B,00)-(0C,10) and posed; 
   - extracted/angel_village/undersea_tunnel/st68_neil.asm:50 {437027}
   - extracted/angel_village/undersea_tunnel/st68_kara.asm:40 {438106}
 
-Notes: Neil locks the joypad ($CFFC) at st68_neil.asm line 49 (ROM offset 437024) immediately before setting the byte; the lock is released by the actor that ends the day (st68_erik) through the map change, because scene load clears joypadMaskStd.
+Notes: Neil locks the joypad ($CFF0) at st68_neil.asm line 49 (ROM offset 437024) immediately before setting the byte; the lock is released by the actor that ends the day (st68_erik) through the map change, because scene load clears joypadMaskStd.
 
 Sites (2):
 
@@ -357,7 +357,7 @@ Index 4, byte `$0A00` mask `$10`, D1 scene scratch, scope: scenes $69, grade **V
 
 Lilly's last line at the entrance is finished; Lance and Erik finish the arrival scene.
 
-- **Set:** av69_lance leaves its wait at :34, sets persistent $75 and unlocks ($CFFC); av69_erik leaves its wait at :28.
+- **Set:** av69_lance leaves its wait at :34, sets persistent $75 and unlocks ($CFF0); av69_erik leaves its wait at :28.
 - **Clear:** Lance and Erik wait.
 - **Evidence:**
   - extracted/angel_village/angel_entrance/av69_lily.asm:31 {442858}
@@ -402,7 +402,7 @@ Index 117, byte `$0A0E` mask `$20`, D2 story / world events, scope: everywhere, 
 The arrival cutscene at the Angel Village entrance (the sign, Lilly's urge, Kara and Lilly's quarrel) has been shown.
 
 - **Set:** av69_lance, av69_lily, av69_kara, av69_neil and av69_erik die at spawn: the entrance has no party NPCs and no joypad lock.
-- **Clear:** The five actors run the arrival chain (scratch $01-$04) with the joypad locked ($CFFC) by Lance.
+- **Clear:** The five actors run the arrival chain (scratch $01-$04) with the joypad locked ($CFF0) by Lance.
 - **Excludes:** `wa_arrival_cutscene_started`
 - **Runtime:** FR40_20261106: FL32-30 scene $69 set: Scene $69: arrival free (mask $0000, moves d+0+13 u+0+5 l-256-32 r+0+0) | clear: Scene $69: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 21 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
@@ -460,7 +460,7 @@ Index 138, byte `$0A11` mask `$04`, D2 story / world events, scope: everywhere, 
 
 Will kissed Kara's picture after spreading Magic Dust on it; the rescue cutscene starts.
 
-- **Set:** av74_kara leaves its second wait: locks $FFFC, fades the backdrop twice, loads the Nazca sprite set, animates Kara, runs three dialogs, sets $8C and queues scene $6A.
+- **Set:** av74_kara leaves its second wait: locks $FFF0, fades the backdrop twice, loads the Nazca sprite set, animates Kara, runs three dialogs, sets $8C and queues scene $6A.
 - **Clear:** The main script keeps waiting.
 - **Requires:** `av_ishtar_riddles_solved`
 - **Evidence:**
@@ -545,7 +545,7 @@ The reunion cutscene in the guest annex is finished; the party stands at its fin
   - extracted/angel_village/angel_annex/av6A_neil.asm:17 {442433}
   - extracted/angel_village/angel_annex/av6A_kara.asm:19 {443288}
 
-Notes: Erik locks $CFFC at av6A_erik.asm line 30 (ROM offset 443616) before the reunion and unlocks at line 45 (ROM offset 443661). Other users of index 169: none (inventory: 4 sites, all in this scope). FR40: FR40_20261106.md section Verdicts, scene rows $6A
+Notes: Erik locks $CFF0 at av6A_erik.asm line 30 (ROM offset 443616) before the reunion and unlocks at line 45 (ROM offset 443661). Other users of index 169: none (inventory: 4 sites, all in this scope). FR40: FR40_20261106.md section Verdicts, scene rows $6A
 
 Sites (4):
 

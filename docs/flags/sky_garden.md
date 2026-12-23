@@ -251,7 +251,7 @@ Index 107, byte `$0A0D` mask `$08`, D2 story / world events, scope: everywhere, 
 Will's 'strange garden floating in the sky over Nazca' narration at the Sky Garden entrance (scene 76) has played.
 
 - **Set:** dm3E_intro dies at spawn in scene 76 without a dialog and without locking the joypad for longer than the spawn frame.
-- **Clear:** dm3E_intro locks the joypad ($CFFC), sets the flag, waits #1D ticks and prints the narration, then unlocks and dies.
+- **Clear:** dm3E_intro locks the joypad ($CFF0), sets the flag, waits #1D ticks and prints the narration, then unlocks and dies.
 - **Runtime:** FR40_20261106: FL32-27 scene $4C set: Scene $4C: arrival free (mask $0000, moves d+0+8 u+0-16 l-40+0 r+40+0) | clear: Scene $4C: The arrival locks the joypad (joypadMaskStd $065A = $CFF0) for 29 frames; a message box ($09EC bit $2000) then holds the player and does not close by itself ... (O)
 - **Evidence:**
   - extracted/diamond_mine/mine_entrance/dm3E_intro.asm:40 {391628}
