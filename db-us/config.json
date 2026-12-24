@@ -1,9 +1,5 @@
 {
   "compression": "QuintetLZ",
-  "sfxLocation": 327680,
-  "sfxCount": 60,
-  "sfxType": "Striped",
-  "sfxPack": "Individual",
   "uncompress": true,
   "keepPacked": true,
   "allowCrossBank": ["unused_follow_chain"],

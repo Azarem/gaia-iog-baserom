@@ -221,7 +221,6 @@ export async function rebuildJp(inPath: string, outPath: string, baseRomPath: st
 
 /** What the US asm cannot express exactly */
 const BYTE_EXACT_US: ByteExactOptions = {
-    config: { sfxPack: undefined }, // sound effects as one striped run
     rawRanges: {
         // Commands $6E-$7F do not exist: the pointer table holds code bytes there (`#$0000` in the asm) and goes on after them
         cop_dispatch: [[0x008561, 0x008585, '&Code']],
